@@ -27,7 +27,7 @@ Double-click the downloaded file and click *Install Certificate*.
 
 ### 3. Choose the certificate store
 
-:::note
+:::caution
 
 The certificate must go into *Trusted Root Certification Authorities*, not into *Trusted Publishers*. In any other store it will not help.
 
