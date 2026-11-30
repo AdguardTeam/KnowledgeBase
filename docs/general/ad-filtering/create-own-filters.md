@@ -5250,6 +5250,7 @@ Filter URL: `https://example.org/path/filter.txt`
 Filter maintainers can use conditions to supply different rules depending on the ad blocker type.
 A conditional directive beginning with an `!#if` directive must explicitly be terminated with an `!#endif` directive.
 Conditions support all basic logical operators.
+Both operands of `&&` and `||` must be non-empty. An empty operand makes the condition invalid, for example `!#if adguard ||`.
 
 There are two possible scenarios:
 
@@ -5339,6 +5340,12 @@ domain.com##div.ad
 ||subdomain.example.org^$third-party
 !#endif
 ```
+
+:::info Compatibility
+
+An `!#if` condition with an empty operand, for example `!#if adguard||` or `!#if unknown_platform&&`, is rejected by the [FiltersDownloader][gh-filters-downloader] v3.2.0 or later. Earlier versions may resolve the condition to `true` or `false`, or throw an error, depending on the other operand.
+
+:::
 
 :::info Compatibility
 
