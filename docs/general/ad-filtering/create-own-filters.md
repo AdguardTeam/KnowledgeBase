@@ -5216,11 +5216,19 @@ A relative or root-absolute include must stay inside the directory of the file t
 
 An absolute URL from the same origin is allowed from any folder.
 
+An absolute `file:` URL target is a local source. It follows the same containment rule: the ad blocker resolves it inside the directory of the file that contains the directive, and ignores a target outside this directory without downloading it. A `file:` target is resolved only when the filter itself is loaded from a `file:` URL. In a filter that is loaded from another URL, the ad blocker ignores the include without a request.
+
 If an included file inside this directory is not found or unavailable, the whole filter update should fail.
 
 :::info Compatibility
 
 Ignoring an `!#include` that points outside the directory of the file that contains the directive is supported by the [FiltersDownloader][gh-filters-downloader] v3.1.0 or later. Earlier versions may download such an include or fail the filter update.
+
+:::
+
+:::info Compatibility
+
+An absolute `file:` URL target in `!#include` is supported by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions may build a doubled path and fail the filter update, or reject such an include.
 
 :::
 
@@ -5343,7 +5351,7 @@ domain.com##div.ad
 
 :::info Compatibility
 
-An `!#if` condition with an empty operand, for example `!#if adguard||` or `!#if unknown_platform&&`, is rejected by the [FiltersDownloader][gh-filters-downloader] v3.2.0 or later. Earlier versions may resolve the condition to `true` or `false`, or throw an error, depending on the other operand.
+An `!#if` condition with an empty operand, for example `!#if adguard||` or `!#if unknown_platform&&`, is rejected by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions may resolve the condition to `true` or `false`, or throw an error, depending on the other operand.
 
 :::
 
@@ -5358,6 +5366,12 @@ The following products will support it in the mentioned versions or later:
 - AdGuard for Windows, Mac, and Android with [CoreLibs] v1.13;
 - AdGuard Browser Extension v4.2.208;
 - AdGuard Mini for Mac v1.11.16.
+
+:::
+
+:::info Compatibility
+
+Unspaced `&&` and `||` operators in `!#if` conditions are supported by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions remove the last character of the left operand when the operator has no spaces, for example `!#if adguard&&adguard_ext_chromium` may drop the block.
 
 :::
 
