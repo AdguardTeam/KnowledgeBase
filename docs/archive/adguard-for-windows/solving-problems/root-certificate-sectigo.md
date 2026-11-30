@@ -3,17 +3,29 @@ title: How to restore AdGuard for Windows on Windows 7 after the root certificat
 sidebar_position: 2
 ---
 
+:::info
+
+This article covers AdGuard for Windows, a multifunctional ad blocker that protects your device at the system level. To see how it works, [download the AdGuard app](https://agrd.io/download-kb-adblock)
+
+:::
+
+:::tip
+
+You can find information on other [Certificate-related issues](/archive/adguard-for-windows/solving-problems/connection-not-trusted/) in a dedicated article of the AdGuard Knowledge Base.
+
+:::
+
 On Windows 7, AdGuard may not start after the October 2026 Windows update: the app fails to verify the signature of its files and shows error 0x800B0109.
 
 This is not a bug in AdGuard for Windows: the certificate chain that v7.x relies on is no longer trusted by Windows.
 
 ## Why this happens
 
-AAA Certificate Services, a legacy root certificate authority operated by Sectigo, uses an older SHA-1 signature algorithm, and is set to expire in January 2028. Despite being nominally still in use, it is already being removed from major platform trust stores.
+AAA Certificate Services, a legacy root certificate authority operated by Sectigo, uses an older SHA-1 signature algorithm, and is valid until December 31, 2028. Despite being nominally still in use, it is already being removed from major platform trust stores.
 
-On October 26, 2026, Microsoft removed the AAA Certificate Services root certificate from its trust list in an out-of-band update. This move, in turn, disrupted the correct functioning of AdGuard on Windows 7. AdGuard's signature chain terminates at Sectigo Public Code Signing Root R46, and reaches Windows 7 only through a cross-certificate issued by AAA, so installing R46 supplies a path that no longer runs through AAA at all.
+On October 26, 2026, Microsoft removed the AAA Certificate Services certificate from the Windows trust list in an out-of-band update. That removal broke AdGuard for Windows 7.x on Windows 7: component signature validation failed with `CERT_E_UNTRUSTEDROOT`, and the app would not start. AdGuard’s code-signing certificate is issued by Sectigo Public Code Signing CA R36 and is rooted in Sectigo Public Code Signing Root R46, but Windows 7 had no R46 trust anchor, so the only valid path ran through the cross-certificate of R46 signed by AAA — and the chain therefore ended at AAA. Installing the self-signed R46 root creates a path that terminates at R46 and never touches AAA, which restores the app.
 
-## How to restore AdGuard's functionality on Windows 7
+## How to restore AdGuard’s functionality on Windows 7
 
 To install the certificate, you need administrator rights on the computer and AdGuard for Windows v7.x.
 
@@ -35,10 +47,10 @@ The certificate must go into *Trusted Root Certification Authorities*, not into 
 
 Windows will warn that it cannot verify the publisher of the certificate. This is expected for a root certificate — you can carry on with the installation.
 
-If a User Account Control (UAC) prompt appears, allow the installation.
-Select *Place all certificates in the following store* and click *Browse*.
-Choose *Trusted Root Certification Authorities* → *OK*.
-Click *Next* → *Finish*.
+1. If a User Account Control (UAC) prompt appears, allow the installation.
+2. Select *Place all certificates in the following store* and click *Browse*.
+3. Choose *Trusted Root Certification Authorities* → *OK*.
+4. Click *Next* → *Finish*.
 
 ### 4. Restart your computer
 
@@ -46,16 +58,22 @@ After the restart, AdGuard should launch normally.
 
 ## How to check that the certificate is installed
 
-Click *Start*, type *certmgr.msc* in the search field and press *Enter*.
-Open *Trusted Root Certification Authorities* → *Certificates*.
-The list should contain *Sectigo Public Code Signing Root R46*.
+1. Click *Start*, type *certmgr.msc* in the search field and press *Enter*.
+2. Open *Trusted Root Certification Authorities* → *Certificates*.
+3. The list should contain *Sectigo Public Code Signing Root R46*.
 
 ## If AdGuard still doesn't start
 
-Reinstalling the app or rolling back Windows updates won't solve the problem: a rollback only helps until the next update. If AdGuard still doesn't start after installing the certificate and restarting, please contact support at support@adguard.com and attach the logs. You can find them in *C* → *ProgramData* → *AdGuard*. Note that those folders are hidden, you have to make them accessible first.
+If AdGuard still doesn’t start after installing the certificate, contact support at support@adguard.com and attach the logs: you can find them in *C:\ProgramData\AdGuard*.
 
-To do that, open *Start* → *Control Panel* → *Appearance and Personalization* → *Folder Options* → *View tab*
-Then, in the *Advanced settings* list, find *Hidden files and folders* → *Show hidden files, folders, and drives* → *OK*
+:::caution 
+
+Those folders are hidden, you have to make them accessible first.
+
+:::
+
+- To do that, open *Start* → *Control Panel* → *Appearance and Personalization* → *Folder Options* → *View tab*
+- Then, in the *Advanced settings* list, find *Hidden files and folders* → *Show hidden files, folders, and drives* → *OK*
 
 ## For administrators
 
