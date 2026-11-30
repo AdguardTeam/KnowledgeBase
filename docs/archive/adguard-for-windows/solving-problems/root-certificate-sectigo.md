@@ -72,8 +72,9 @@ Those folders are hidden, you have to make them accessible first.
 
 :::
 
-- To do that, open *Start* → *Control Panel* → *Appearance and Personalization* → *Folder Options* → *View tab*
-- Then, in the *Advanced settings* list, find *Hidden files and folders* → *Show hidden files, folders, and drives* → *OK*
+To do that, open *Start* → *Control Panel* → *Appearance and Personalization* → *Folder Options* → *View*.
+Then, in the *Advanced settings* list, find *Hidden files and folders* → *Show hidden files, folders, and drives* → *OK*.
+
 
 ## For administrators
 
