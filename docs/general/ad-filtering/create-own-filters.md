@@ -5343,7 +5343,7 @@ domain.com##div.ad
 
 :::info Compatibility
 
-An `!#if` condition with an empty operand, for example `!#if adguard||` or `!#if unknown_platform&&`, is rejected by the [FiltersDownloader][gh-filters-downloader] v3.2.0 or later. Earlier versions may resolve the condition to `true` or `false`, or throw an error, depending on the other operand.
+An `!#if` condition with an empty operand, for example `!#if adguard||` or `!#if unknown_platform&&`, is rejected by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions may resolve the condition to `true` or `false`, or throw an error, depending on the other operand.
 
 :::
 
