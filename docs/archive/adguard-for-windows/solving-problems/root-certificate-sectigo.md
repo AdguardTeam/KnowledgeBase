@@ -48,9 +48,9 @@ The certificate must go into *Trusted Root Certification Authorities*, not into 
 Windows will warn that it cannot verify the publisher of the certificate. This is expected for a root certificate — you can carry on with the installation.
 
 1. If a User Account Control (UAC) prompt appears, allow the installation.
-2. Select *Place all certificates in the following store* and click *Browse*.
-3. Choose *Trusted Root Certification Authorities* → *OK*.
-4. Click *Next* → *Finish*.
+1. Select *Place all certificates in the following store* and click *Browse*.
+1. Choose *Trusted Root Certification Authorities* → *OK*.
+1. Click *Next* → *Finish*.
 
 ### 4. Restart your computer
 
@@ -59,22 +59,20 @@ After the restart, AdGuard should launch normally.
 ## How to check that the certificate is installed
 
 1. Click *Start*, type *certmgr.msc* in the search field and press *Enter*.
-2. Open *Trusted Root Certification Authorities* → *Certificates*.
-3. The list should contain *Sectigo Public Code Signing Root R46*.
+1. Open *Trusted Root Certification Authorities* → *Certificates*.
+1. The list should contain *Sectigo Public Code Signing Root R46*.
 
-## If AdGuard still doesn't start
+## If AdGuard still doesn’t start
 
 If AdGuard still doesn’t start after installing the certificate, contact support at support@adguard.com and attach the logs: you can find them in *C:\ProgramData\AdGuard*.
 
-:::caution 
+:::caution
 
 Those folders are hidden, you have to make them accessible first.
 
 :::
 
-To do that, open *Start* → *Control Panel* → *Appearance and Personalization* → *Folder Options* → *View*.
-Then, in the *Advanced settings* list, find *Hidden files and folders* → *Show hidden files, folders, and drives* → *OK*.
-
+To do that, open *Start* → *Control Panel* → *Appearance and Personalization* → *Folder Options* → *View*. Then, in the *Advanced settings* list, find *Hidden files and folders* → *Show hidden files, folders, and drives* → *OK*.
 
 ## For administrators
 
