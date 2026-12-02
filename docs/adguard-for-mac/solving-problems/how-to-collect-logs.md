@@ -35,7 +35,6 @@ For less complex issues, the logs the app collects at the *Default* level may be
 
 1. Save the archive and send it to [support@adguard.com](mailto:support@adguard.com), describing the problem.
 
-
 ## Debug logs {#debug-logs}
 
 1. Open AdGuard, click the gear icon, and select *Advanced*.
