@@ -64,7 +64,7 @@ After the restart, AdGuard should launch normally.
 
 ## If AdGuard still doesn’t start
 
-If AdGuard still doesn’t start after installing the certificate, contact support at support@adguard.com and attach the logs: you can find them in *C:\ProgramData\AdGuard*.
+If AdGuard still doesn’t start after installing the certificate, contact support at [support@adguard.com](mailto:support@adguard.com) and attach the logs: you can find them in `C:\ProgramData\AdGuard`.
 
 :::caution
 
