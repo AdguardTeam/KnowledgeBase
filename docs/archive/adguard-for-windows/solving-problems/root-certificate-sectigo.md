@@ -80,8 +80,7 @@ You can install the same certificate from an administrator command prompt:
 
 `certutil -addstore -f Root "SectigoPublicCodeSigningRootR46.crt"`
 
-To deploy it across multiple computers, use Group Policy:
-*Computer Configuration* → *Policies* → *Windows Settings* → *Security Settings* → *Public Key Policies* → *Trusted Root Certification Authorities*.
+To deploy it across multiple computers, use Group Policy: *Computer Configuration* → *Policies* → *Windows Settings* → *Security Settings* → *Public Key Policies* → *Trusted Root Certification Authorities*.
 
 ## How to remove the certificate
 
