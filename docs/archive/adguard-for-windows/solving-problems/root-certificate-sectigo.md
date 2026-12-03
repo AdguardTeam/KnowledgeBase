@@ -1,6 +1,6 @@
 ---
 title: How to restore AdGuard on Windows 7 after the root certificate update
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 :::info
