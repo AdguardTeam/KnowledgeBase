@@ -41,9 +41,9 @@ For less complex issues, the logs the app collects at the *Default* level may be
 
 1. In the *Logging level* section, select *Debug*.
 
-1. Reproduce the issue. Note the exact time — it will help our support team find the relevant log entries and solve the problem faster.
-
 1. If you want the archive to contain only the events around the issue, click *Reset logs*. This deletes the log entries collected so far.
+
+1. Reproduce the issue. Note the exact time — it will help our support team find the relevant log entries and solve the problem faster.
 
 1. Click *Export logs and system info*.
 
