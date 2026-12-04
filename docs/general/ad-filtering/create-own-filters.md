@@ -5375,6 +5375,12 @@ Unspaced `&&` and `||` operators in `!#if` conditions are supported by the [Filt
 
 :::
 
+:::info Compatibility
+
+A conditional block with a nested `!#if` and an outer `!#else` is resolved correctly by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions can drop the rules between `!#else` and `!#endif`, or stop the resolution with an error.
+
+:::
+
 #### Safari affinity {#safari-affinity-directive}
 
 Safari’s limit for each content blocker is 150,000 active rules. But in AdGuard Mini for Mac and AdGuard for iOS, we’ve split the rules into 6 content blockers, thus increasing the rule limit to 900,000.
