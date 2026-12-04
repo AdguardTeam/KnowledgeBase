@@ -5051,6 +5051,12 @@ An absolute `file:` URL target in `!#include` is supported by the [FiltersDownlo
 
 :::
 
+:::info Kompatibilität
+
+A cyclic `!#include`, where a filter includes itself directly or through another file, is rejected with the `Cyclic include detected` error by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions may repeat the download until it fails.
+
+:::
+
 Same-origin limitation should be disabled for local custom filters.
 
 **Beispiele**
@@ -5181,6 +5187,12 @@ It is already supported for filter lists compiled by the [FiltersRegistry][], bu
 :::info Kompatibilität
 
 Unspaced `&&` and `||` operators in `!#if` conditions are supported by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions remove the last character of the left operand when the operator has no spaces, for example `!#if adguard&&adguard_ext_chromium` may drop the block.
+
+:::
+
+:::info Kompatibilität
+
+A conditional block with a nested `!#if` and an outer `!#else` is resolved correctly by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions can drop the rules between `!#else` and `!#endif`, or stop the resolution with an error.
 
 :::
 
