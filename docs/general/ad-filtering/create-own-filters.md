@@ -5240,6 +5240,12 @@ A scheme-less `!#include` target whose first path segment has the `userinfo@host
 
 :::
 
+:::info Compatibility
+
+A cyclic `!#include`, where a filter includes itself directly or through another file, is rejected with the `Cyclic include detected` error by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions may repeat the download until it fails.
+
+:::
+
 Same-origin limitation should be disabled for local custom filters.
 
 **Examples**
