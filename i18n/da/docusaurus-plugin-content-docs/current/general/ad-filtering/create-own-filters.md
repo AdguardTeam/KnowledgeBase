@@ -580,7 +580,7 @@ I de følgende eksempler er det underforstået, at forespørgsler sendes fra `ht
 
 :::caution Begrænsninger
 
-In [AdGuard for Chromium MV3][ext-mv3], `regexp` and `any_tld_domain` entries and the `$removeparam` modifier are not supported.
+I [AdGuard til Chromium MV3][ext-mv3] understøttes `regexp` og `any_tld_domain` angivelser samt modifikatoren `$removeparam` ikke.
 
 AdGuard til iOS og AdGuard Mini til Mac understøtter modifikatoren `$domain`, men med visse begrænsninger. For flere detaljer, se afsnittet [SafariConverterLib](#safari-converter--basic--supported-with-limitations).
 
@@ -590,9 +590,9 @@ Regler med `regexp` i modifikatoren `$domain` understøttes ikke af AdGuard Mini
 
 :::info Kompatibilitet
 
-Rules with regular expressions in the `$domain` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.11 or later, and AdGuard Browser Extension with [TSUrlFilter][] v3.0.0 or later.
+Regler med regulære udtryk i modifikatoren `$domain` understøttes af AdGuard til Windows, Mac, Android og Linux [CoreLins][] fra v1.11 samt AdGuard Browser Extension med [TSUrlFilter][] fra v3.0.0.
 
-In AdGuard for Windows, Mac and Android with [CoreLibs][] v1.12 or later the `$domain` modifier can be alternatively spelled as `$from`.
+I AdGuard til Windows, Mac og Android med [CoreLibs][] fra v1.12, kan modifikatoren `$domain` alternativt staves som `$from`.
 
 :::
 
@@ -637,7 +637,7 @@ Modifikatordelen `":" h_value` kan udelades. I så tilfælde matcher modifikator
 
 :::info Kompatibilitet
 
-Rules with the `$header` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.11 or later, AdGuard Browser Extension with [TSUrlFilter][] v3.0.0 or later, and AdGuard Browser Extension MV3 v5.3 or later.
+Regler med modifikatoren `$header` understøttes af AdGuard til Windows, Mac, Android og Linux med [CoreLins][] fra v1.11 samt AdGuard Browser Extension med [TSUrlFilter][] fra v3.0.0 og AdGuard Browser Extension MV3 fra v5.3.
 
 :::
 
@@ -698,7 +698,7 @@ Denne modifikator begrænser regelomfanget til forespørgsler, som bruger det an
 
 :::info Kompatibilitet
 
-Rules with `$method` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.12 or later, and AdGuard Browser Extension for Chrome, Firefox, and Edge with [TSUrlFilter][] v2.1.1 or later.
+Regler med modifikatoren `$method` understøttes af AdGuard til Windows, Mac, Android og Linus med <a href="https://adguard.com/en/blog/introducing-corelibs.html" for="17">CoreLibs</a> fra v1.12 samt AdGuard Browser Extension til Chrome, Firefox og Edge med [TSUrlFilter][] fra v2.1.1.
 
 I AdGuard til iOS (fra v4.5.15) og AdGuard Mini til Mac (fra v2.1) understøttes modifikatoren `$method` med begrænsninger.
 
@@ -717,7 +717,7 @@ AdGuard vil forsøge at lukke en webbrowserfane med enhver adresse matchende en 
 :::caution Begrænsninger
 
 1. Modifikatoren `$popup` fungerer bedst i AdGuard Browser Extension til Chromium-baserede webbrowsere samt Firefox.
-1. In [AdGuard for Chromium MV3][ext-mv3], rules with the [`$popup`][popup-in-mv3] modifier would not work, so we disable converting them to declarative rules. We will try to use them only in our [TSUrlFilter][] engine and close new tabs programmatically.
+1. I [AdGuard til Chromium MV3][ext-mv3] ville regler med modifikatoren [`$popup`][popup-in-mv3] ikke fungere, så vi deaktiverer konvertering af dem til deklarative regler. Vi vil forsøge kun at bruge dem i vores [TSUrlFilter][]-motor og lukke nye faner programmatisk.
 1. I AdGuard til iOS og AdGuard Mini til Mac blokerer `$popup`-regler simpelthen siden omgående.
 1. I AdGuard til Windows, Mac, Android og Linux detekterer modifikatoren `$popup` muligvis ikke altid en pop op, der derfor ikke blokeres. Modifkatoren `$popup` anvender indholdstypen `document` med et særligt flag, der sendes til en blokeringsside. Blokeringssiden selv kan foretage nogle tjek og lukke vinduet, hvis det reelt er en pop op. Ellers bør siden indlæses. Det kan kombineres med andre forespørgselstypemodifikatorer, såsom `$third-part`, `$strict-third-party`, `$strict-first-party`og `$important`.
 
@@ -747,9 +747,9 @@ Et kortere navn (alias) kan bruges i stedet for det fulde modifikatornavn: `$str
 
 :::info Kompatibilitet
 
-Rules with the `$strict-first-party` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.16 or later.
+Regler med modifikatoren `$strict-first-party` understøttes af AdGuard til Windows, Mac, Android og Linux med [CoreLibs][] fra v1.16.
 
-Requests without a referrer are matched by rules with `$strict-first-party` in AdGuard for Windows, AdGuard for Mac, and AdGuard for Android with [CoreLibs][] v1.18 or later.
+Forespørgsler uden en referrer matches af regler med `$strict-first-party` i AdGuard til Windows, Mac, Android med [CoreLibs][] fra v1.18.
 
 :::
 
@@ -769,7 +769,7 @@ Et kortere navn (alias) kan bruges i stedet for det fulde modifikatornavn: `$str
 
 :::info Kompatibilitet
 
-Rules with the `$strict-third-party` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.16 or later.
+Regler med modifikatoren `$strict-third-party` understøttes af AdGuard til Windows, Mac, Android og Linux med [CoreLibs][] fra v1.16.
 
 :::
 
@@ -808,7 +808,7 @@ Et kortere navn (alias) kan bruges i stedet for det fulde modifikatornavn: `$3p`
 
 :::info Kompatibilitet
 
-Requests without a referrer are matched by rules with `$~third-party` in AdGuard for Windows, AdGuard for Mac, and AdGuard for Android with [CoreLibs][] v1.18 or later.
+Forespørgsler uden en referrer matches af regler med `$~third-party` i AdGuard til Windows, Mac, Android med [CoreLibs][] fra v1.18.
 
 :::
 
@@ -830,7 +830,7 @@ Requests without a referrer are matched by rules with `$~third-party` in AdGuard
 
 :::info Kompatibilitet
 
-Rules with the `$to` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.12 or later, and AdGuard Browser Extension with [TSUrlFilter][] v2.1.3 or later.
+Regler med modifikatoren `$to` understøttes af AdGuard til Windows, Mac, Android og Linux med [CoreLins][] fra v1.12 samt AdGuard Browser Extension med [TSUrlFilter][] fra v2.1.3.
 
 :::
 
@@ -897,45 +897,45 @@ Bruges modifikatoren med en undtagelsesregel (`@@`), deaktiverer den fuldstændi
 
 :::note
 
-You may use a shorter name (alias) instead of using the full modifier name: `$doc`.
+Et kortere navn (alias) kan bruges i stedet for det fulde modifikatornavn: `$doc`.
 
 :::
 
 #### **`$font`** {#font-modifier}
 
-The rule corresponds to requests for fonts, e.g. `.woff` filename extension.
+Reglen modsvarer forespørgsler om skrifttyper, f.eks. `.woff`-filtypenavnet.
 
 #### **`$image`** {#image-modifier}
 
-The rule corresponds to images requests.
+Reglen modsvarer billedforespørgsler.
 
 #### **`$media`** {#media-modifier}
 
-The rule corresponds to requests for media files — music and video, e.g. `.mp4` files.
+Reglen modsvarer mediefilforespørgsler — musik og video, såsom `.mp4`-filer.
 
 #### **`$object`** {#object-modifier}
 
-The rule corresponds to browser plugins resources, e.g. Java or Flash.
+Reglen modsvarer webbrowser-plugins ressourcer, såsom. Java eller Flash.
 
 :::info Kompatibilitet
 
-Rules with `$object` modifier are not supported by AdGuard Mini for Mac and AdGuard for iOS.
+Regler med modifikatoren `$object` understøttes ikke af AdGuard Mini til Mac og AdGuard til iOS.
 
 :::
 
 #### **`$other`** {#other-modifier}
 
-The rule applies to requests for which the type has not been determined or does not match the types listed above.
+Reglen gælder for forespørgsler, som ikke er typebestemte eller ikke matcher ovenfor anførte typer.
 
 #### **`$ping`** {#ping-modifier}
 
-The rule corresponds to requests caused by either `navigator.sendBeacon()` or the `ping` attribute on links.
+Reglen modsvarer forespørgsler udløst af enten `navigator.sendBeacon()` eller `ping`-attributten på links.
 
-##### `$ping` modifier limitations {#ping-modifier-limitations}
+##### `$ping`-modifikatorbegrænsninger {#ping-modifier-limitations}
 
 :::caution Begrænsninger
 
-AdGuard for Windows, Mac, and Android often cannot accurately detect `navigator.sendBeacon()`. Using `$ping` is not recommended in the filter lists that are supposed to be used by CoreLibs-based AdGuard products.
+AdGuard til Windows, Mac og Android kan ofte ikke detektere `navigator.sendBeacon()` præcist. Det anbefales ikke at bruge `$ping` i de filterlister, som skal bruges af CoreLibs-baserede AdGuard-produkter.
 
 :::
 
@@ -947,82 +947,82 @@ Regler med `$ping` (herunder `$~ping`) understøttes af AdGuard til iOS og AdGua
 
 #### **`$script`** {#script-modifier}
 
-The rule corresponds to script requests, e.g. JavaScript, VBScript.
+Reglen modsvarer script-forespørgsler, f.eks. javascript, vbscript.
 
 #### **`$stylesheet`** {#stylesheet-modifier}
 
-The rule corresponds to CSS files requests.
+Reglen modsvarer CSS-filforespørgsler.
 
 :::note
 
-You may use a shorter name (alias) instead of using the full modifier name: `$css`.
+Et kortere navn (alias) kan bruges i stedet for det fulde modifikatornavn: `$css`.
 
 :::
 
 #### **`$subdocument`** {#subdocument-modifier}
 
-The rule corresponds to requests for built-in pages — HTML tags `frame` and `iframe`.
+Reglen modsvarer forespørgsler om indlejrede sider — HTML-tags `frame` og `iframe`.
 
 **Eksempler**
 
-- `||example.com^$subdocument` blocks built-in page requests (`frame` and `iframe`) to `example.com` and all its subdomains anywhere.
-- `||example.com^$subdocument,domain=domain.com` blocks built-in page requests (`frame` и `iframe`) to `example.com` (and its subdomains) from `domain.com` and all its subdomains.
+- `||example.com^$subdocument` blokerer indlejrede sideforespørgsels-(`frame` og -`iframe`) til `example.com` inkl. underdomæner overalt.
+- `||example.com^$subdocument,domain=domain.com` blokerer indlejrede sideforespørgsels-(`frame` и -`iframe`) til `example.com` (inkl. underdomæner) fra `domain.com` inkl. underdomæner.
 
 :::note
 
-You may use a shorter name (alias) instead of using the full modifier name: `$frame`.
+Et kortere navn (alias) kan bruges i stedet for det fulde modifikatornavn: `$frame`.
 
 :::
 
-##### `$subdocument` modifier limitations {#subdocument-modifier-limitations}
+##### `$subdocument`-modifikatorbegrænsninger {#subdocument-modifier-limitations}
 
 :::caution Begrænsninger
 
-In AdGuard for Windows, Mac, and Android subdocuments are being detected by the [Sec-Fetch-Dest header][] if it is present. Otherwise, some main pages may be treated as subdocuments.
+I AdGuard til Windows, Mac og Android registreres underdokumenter af [Sec-Fetch-Dest-headeren][], hvis den er til stede. Ellers kan nogle hovedsider blive behandlet som underdokumenter.
 
 :::
 
 :::info Kompatibilitet
 
-Rules with `$subdocument` modifier are not supported by AdGuard Mini for Android.
+Regler med modifikatoren `$subdocument` understøttes ikke af AdGuard Mini til Android.
 
 :::
 
 #### **`$websocket`** {#websocket-modifier}
 
-The rule applies only to WebSocket connections.
+Reglen gælder kun for WebSocket-forbindelser.
 
-##### `$websocket` modifier limitations {#websocket-modifier-limitations}
+##### `$websocket`-modifikatorbegrænsninger {#websocket-modifier-limitations}
 
 :::caution Begrænsninger
 
-For AdGuard Mini for Mac and AdGuard for iOS, it is supported on devices with macOS Monterey (version 12) and iOS 16 or higher respectively.
+For AdGuard til Safari og iOS understøttes den på enheder med hhv. macOS Monterey (version 12) og fra og med iOS 16.
 
 :::
 
 :::info Kompatibilitet
 
-`$websocket` modifier is supported in all AdGuard products except AdGuard Mini for Android.
+`$websocket`-modifikatoren understøttes i alle AdGuard-produkter undtagen AdGuard Mini til Android.
 
 :::
 
 #### **`$xmlhttprequest`** {#xmlhttprequest-modifier}
 
-The rule applies only to ajax requests (requests sent via the JavaScript object `XMLHttpRequest`).
+Reglen gælder kun ajax-forespørgsler (forespørgsler sendt via javascript-objektet `XMLHttpRequest`).
 
 :::note
 
-You may use a shorter name (alias) instead of using the full modifier name: `$xhr`.
+Et kortere navn (alias) kan bruges i stedet for det fulde modifikatornavn: `$xhr`.
 
 :::
 
 :::info Kompatibilitet
 
-AdGuard for Windows, Mac, Android when filtering older browsers cannot accurately detect this type and sometimes detects it as [`$other`](#other-modifier) or [`$script`](#script-modifier). They can only reliably detect this content type when filtering modern browsers that support [Fetch metadata request headers](https://developer.mozilla.org/en-US/docs/Glossary/Fetch_metadata_request_header).
+AdGuard til Windows, Mac og Android kan ved filtrering af ældre webbrowsere ikke detektere denne type præcist, men detekterer den nogle gange som [`$other`](#other-modifier) eller [`$script`](#script-modifier). De kan kun detektere denne indholdstype pålideligt, når de filtrerer moderne webbrowsere, som understøtter [Fetch metadata request-headere](https://developer.mozilla.org/en-US/docs/Glossary/Fetch_metadata_request_header).
 
 :::
 
-#### **`$object-subrequest` (removed)** {#object-subrequest-modifier}
+#### **`$object-subrequest` (fjernet)** {#object-subrequest-modifier}
 
 :::danger Removal notice
 
@@ -1159,51 +1159,51 @@ $extension="userscript name\, with \"quote\""
 :::info Kompatibilitet
 
 - Only AdGuard for Windows, Mac, Android are technically capable of using rules with `$extension` modifier.
-- Rules with `$extension` modifier with specific userscript name are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.13 or later.
+- Regler med modifikatoren `$extension` med et bestemt userscript-navn understøttes af AdGuard til Windows, Mac, Android og Linux med [CoreLibs][] fra v1.13.
 
 :::
 
 #### **`$jsinject`** {#jsinject-modifier}
 
-Forbids adding of JavaScript code to the page. You can read about scriptlets and javascript rules further.
+Forbyder tilføjelse af javascript-kode på siden. Der kan læses mere om scriptlets og javascript-regler.
 
 **Eksempler**
 
-- `@@||example.com^$jsinject` disables javascript on pages at `example.com` and all subdomains.
+- `@@||example.com^$jsinject` deaktiverer javascript på sider på `example.com` inkl. underdomæner.
 
-##### `$jsinject` modifier limitations {#jsinject-modifier-limitations}
+##### `$jsinject`-modifikatorbegrænsninger {#jsinject-modifier-limitations}
 
 :::caution Begrænsninger
 
-Rules with the [`$jsinject`][jsinject-in-mv3] modifier cannot be converted to DNR in [AdGuard for Chromium MV3][ext-mv3]. We only use them in the [TSUrlFilter][] engine to disable some cosmetic rules.
+Regler med modifikatoren [`$jsinject`][jsinject-in-mv3] kan ikke konverteres til DNR i [AdGuard til Chromium MV3][ext-mv3]. Vi bruger dem kun i [TSUrlFilter][]-motoren for at deaktivere visse kosmetiske regler.
 
 :::
 
 :::info Kompatibilitet
 
-The `$jsinject` modifier is not supported by AdGuard for Chromium MV3 ([yet][jsinject-in-mv3]) and AdGuard Mini for Android.
+Modifikatoren `$jsinject` understøttes ikke af AdGuard til Chromium MV3 ([endnu][jsinject-in-mv3]) samt AdGuard Mini til Android.
 
 :::
 
 #### **`$stealth`** {#stealth-modifier}
 
-Disables the Tracking protection (formerly Stealth Mode) module for all corresponding pages and requests.
+Deaktiverer Sporingsbeskyttelsesmodul (tidligere Stealth Mode) for alle korresponderende sider og forespørgsler.
 
 **Syntaks**
 
 ```text
-$stealth [= opt1 [| opt2 [| opt3 [...]]]]
+$stealth [= mulighed1 [| mulighed2 [| mulighed3 [...]]]]
 ```
 
-`opt(i)` stand for certain Tracking protection options disabled by the modifier. The modifier can contain any number of specific options (see below) or none. In the latter case the modifier disables all the Tracking protection features.
+`opt(i)` står for visse Sporingsbeskyttelsesindstillinger deaktiveret af modifikatoren. Modifikatoren kan indeholde et vilkårligt antal muligheder (se nedenfor) eller ingen. I sidstnævnte tilfælde deaktiverer modifikationen alle funktionerne i Sporingsbeskyttelse.
 
-The list of the available modifier options:
+Liste over tilgængelige modifikatormuligheder:
 
 - `fingerprinting` slår indstillingen [**Blokér fingerprinting**](../../stealth-mode#fingerprinting) fra
-- `searchqueries` disables [**Hide your search queries**](../../stealth-mode#searchqueries) option
-- `donottrack` disables [**Ask websites not to track you**](../../stealth-mode#donottrack) option
-- `3p-cookie` disables [**Self-destructing third-party cookies**](../../stealth-mode#3p-cookie) option
-- `1p-cookie` disables [**Self-destructing first-party cookies**](../../stealth-mode#1p-cookie) option
+- `searchqueries` deaktiverer indstillingen [**Skjul søgeforespørgsler**](../../stealth-mode#searchqueries)
+- `donottrack` deaktiverer indstillingen [**Bed websteder om at undlade sporing**](../../stealth-mode#donottrack)
+- `3p-cookie` deaktiverer indstillingen [**Selvdestruerende tredjepartscookies**](../../stealth-mode#3p-cookie)
+- `1p-cookie` deaktiverer indstillingen [**Selvdestruerende førstepartscookies**](../../stealth-mode#1p-cookie)
 - `3p-cache` disables [**Disable cache for third-party requests**](../../stealth-mode#3p-cache) option
 - `3p-auth` disables [**Block third-party Authorization header**](../../stealth-mode#3p-auth) option
 - `webrtc` disables [**Block WebRTC**](../../stealth-mode#webrtc) option
@@ -5051,6 +5051,12 @@ Et absolut `file:` URL-mål i `!#include` understøttes af [FiltersDownloader][g
 
 :::
 
+:::info Kompatibilitet
+
+A cyclic `!#include`, where a filter includes itself directly or through another file, is rejected with the `Cyclic include detected` error by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions may repeat the download until it fails.
+
+:::
+
 Same-origin limitation should be disabled for local custom filters.
 
 **Eksempler**
@@ -5162,7 +5168,7 @@ domain.com##div.ad
 
 :::info Kompatibilitet
 
-En `!#if`-betingelse med en tom operand, f.eks. `!#if adguard||` eller `!#if unknown_platform&&`, afvises af [FiltersDownloader][gh-filters-downloader] fra v4.0.0. Earlier versions may resolve the condition to `true` or `false`, or throw an error, depending on the other operand.
+An `!#if` condition with an empty operand, for example `!#if adguard||` or `!#if unknown_platform&&`, is rejected by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions may resolve the condition to `true` or `false`, or throw an error, depending on the other operand.
 
 :::
 
@@ -5180,7 +5186,13 @@ It is already supported for filter lists compiled by the [FiltersRegistry][], bu
 
 :::info Kompatibilitet
 
-`&&`- og `||`-operatorer uden mellemrum i `!#if`-betingelser understøttes af [FiltersDownloader][gh-filters-downloader] fra v4.0.0. Tidligere versioner fjerner det sidste tegn i den venstre operand, når operatoren ikke har mellemrum, f.eks. kan `!#if adguard&&adguard_ext_chromium` droppe blokken.
+Unspaced `&&` and `||` operators in `!#if` conditions are supported by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions remove the last character of the left operand when the operator has no spaces, for example `!#if adguard&&adguard_ext_chromium` may drop the block.
+
+:::
+
+:::info Kompatibilitet
+
+A conditional block with a nested `!#if` and an outer `!#else` is resolved correctly by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions can drop the rules between `!#else` and `!#endif`, or stop the resolution with an error.
 
 :::
 
@@ -5519,7 +5531,7 @@ The following scriptlets also may be used for debug purposes:
 
 [popup-in-mv3]: https://github.com/AdguardTeam/tsurlfilter/tree/master/packages/dnr-converter/src/examples/README.md#basic_modifiers__$popup
 
-[Sec-Fetch-Dest header]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-Fetch-Dest
+[Sec-Fetch-Dest-headeren]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-Fetch-Dest
 
 [jsinject-in-mv3]: https://github.com/AdguardTeam/tsurlfilter/tree/master/packages/dnr-converter/src/examples/README.md#exception_rules_modifiers__$jsinject
 
@@ -5536,6 +5548,7 @@ The following scriptlets also may be used for debug purposes:
 [ext-chr]: #what-product "AdGuard Browser Extension for Chrome and other Chromium-based browsers"
 [ext-mv3]: #what-product "MV3-versioner af AdGuard Browser Extension til Chrome, Microsoft Edge og Opera"
 [ext-mv3]: #what-product "MV3 versions of AdGuard Browser Extension for Chrome, Microsoft Edge, and Opera"
+[ext-mv3]: #what-product "MV3 versions of AdGuard Browser Extension for Chrome, Microsoft Edge, and Opera"
 [ext-ff]: #what-product "AdGuard Browserudvidelse til Firefox"
 [ios-app]: #what-product "AdGuard til iOS og AdGuard til iOS Pro"
 [ios-app]: #what-product "AdGuard for iOS and AdGuard Pro for iOS"
@@ -5547,5 +5560,6 @@ The following scriptlets also may be used for debug purposes:
 [gh-filters-downloader]: https://github.com/AdguardTeam/FiltersDownloader
 [FiltersRegistry]: https://github.com/AdguardTeam/FiltersRegistry
 [CoreLibs]: https://adguard.com/en/blog/introducing-corelibs.html
+[CoreLins]: https://adguard.com/en/blog/introducing-corelibs.html
 [TSUrlFilter]: https://github.com/AdguardTeam/tsurlfilter/tree/master/packages/tsurlfilter#tsurlfilter
 [TSWebExtension]: https://github.com/AdguardTeam/tsurlfilter/tree/master/packages/tswebextension#tswebextension
