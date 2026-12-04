@@ -5218,6 +5218,8 @@ An absolute URL from the same origin is allowed from any folder.
 
 An absolute `file:` URL target is a local source. It follows the same containment rule: the ad blocker resolves it inside the directory of the file that contains the directive, and ignores a target outside this directory without downloading it. A `file:` target is resolved only when the filter itself is loaded from a `file:` URL. In a filter that is loaded from another URL, the ad blocker ignores the include without a request.
 
+A scheme-less target whose first path segment has the `userinfo@host` shape, for example `user:pass@example.org/path/includedfile.txt`, is invalid. The ad blocker rejects it with an error before it reads a file or makes a request. The error hides the username and the password. The query and the fragment are not part of the path, so a colon and an at sign in them are ignored. Both `/` and `\` separate path segments here. A colon in a later path segment is not userinfo, so `sub/file:name@2x.txt` stays a path. An at sign without a userinfo colon also stays a path, for example `file@2x.txt`. An absolute Windows path stays a path, for example `C:\filters\include.txt`, and the same target is ignored for a URL origin. A drive-relative path such as `C:file@2x.txt` is rejected because it has the userinfo shape.
+
 If an included file inside this directory is not found or unavailable, the whole filter update should fail.
 
 :::info Compatibility
@@ -5229,6 +5231,12 @@ Ignoring an `!#include` that points outside the directory of the file that conta
 :::info Compatibility
 
 An absolute `file:` URL target in `!#include` is supported by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions may build a doubled path and fail the filter update, or reject such an include.
+
+:::
+
+:::info Compatibility
+
+A scheme-less `!#include` target whose first path segment has the `userinfo@host` shape is rejected by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions may resolve it as a path, drop the include, or fail with a different error.
 
 :::
 
@@ -5251,6 +5259,9 @@ Filter URL: `https://example.org/path/filter.txt`
 !
 ! Invalid (another origin):
 !#include https://domain.com/path/includedfile.txt
+!
+! Invalid (scheme-less userinfo):
+!#include user:pass@example.org/path/includedfile.txt
 ```
 
 #### Conditions {#conditions-directive}
