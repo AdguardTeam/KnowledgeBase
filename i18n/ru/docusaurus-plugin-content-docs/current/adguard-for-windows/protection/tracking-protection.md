@@ -5,7 +5,7 @@ sidebar_position: 2
 
 Многие сайты собирают данные о своих посетителях, включая IP-адреса, информацию о браузере и операционной системе, разрешение экрана и даже страницу, с которой вы пришли. Куки могут использоваться для идентификации вашего браузера, запоминания предпочтений или распознавания вас при повторном посещении сайта. Защита от трекинга предотвращает сбор ваших личных данных такими системами. Подробнее в нашей [статье о Защите от трекинга в AdGuard](https://adguard.com/kb/general/stealth-mode/)
 
-![Tracking protection \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/tracking_protection.png)
+![Защита от трекинга \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/tracking_protection.png)
 
 Если вы не хотите тратить время на ручную настройку фильтров, вы можете просто выбрать один из готовых уровней защиты:
 
@@ -27,7 +27,7 @@ sidebar_position: 2
 
 ## Основные настройки
 
-![General settings \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/custom_general_settings.png)
+![Общие настройки \*рамка](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/custom_general_settings.png)
 
 ### Блокировать трекеры
 
@@ -47,11 +47,11 @@ sidebar_position: 2
 
 ### Другие фильтры защиты от трекинга
 
-Applies a set of additional privacy protection filters. The number next to _Enabled in Filters_ shows how many filters are currently active.
+Применяет набор дополнительных фильтров для защиты конфиденциальности. Число рядом с пунктом _Включено в фильтрах_ показывает, сколько фильтров активно в данный момент.
 
 ## Методы отслеживания
 
-![Tracking methods \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/custom_settings_tracking_methods.png)
+![Методы отслеживания \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/custom_settings_tracking_methods.png)
 
 ### Удалять сторонние файлы куки
 
@@ -61,7 +61,7 @@ Applies a set of additional privacy protection filters. The number next to _Enab
 
 С помощью этой функции вы можете задать ограничение по времени (в минутах), по истечении которого все сторонние куки будут удалены. Если установить таймер на 0, такие файлы будут полностью заблокированы.
 
-![Time-to-live \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/delete_third_party.png)
+![Время жизни \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/delete_third_party.png)
 
 :::caution
 
@@ -93,13 +93,13 @@ Applies a set of additional privacy protection filters. The number next to _Enab
 
 ## API браузера
 
-![Browser API \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/custom_settings_browser_api.png)
+![API браузера \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/custom_settings_browser_api.png)
 
-### Prevent IP address leaks through WebRTC
+### Предотвращать утечки IP-адреса через WebRTC
 
-Makes WebRTC use a stricter IP address policy to prevent your real IP address from being exposed, even if you use a proxy or VPN.
+Заставляет WebRTC использовать более строгую политику в отношении IP-адресов, чтобы предотвратить раскрытие вашего реального IP-адреса, даже если вы используете прокси-сервер или VPN.
 
-WebRTC (Web Real-Time Communications) — технология, которая разрешает прямой стриминг данных между браузерами и приложениями. By default, it can reveal your true IP address even when a proxy or VPN is active. This option enforces a stricter IP address policy instead of blocking WebRTC entirely, so browser applications such as messengers, chats, and games are less likely to be affected.
+WebRTC (Web Real-Time Communications) — технология, которая разрешает прямой стриминг данных между браузерами и приложениями. По умолчанию он может раскрыть ваш настоящий IP-адрес, даже если используется прокси-сервер или VPN. Этот параметр применяет более строгую политику в отношении IP-адресов вместо полной блокировки WebRTC, поэтому вероятность того, что это повлияет на работу браузерных приложений, таких как мессенджеры, чаты и игры, снижается.
 
 ### Блокировать Push API
 
@@ -111,7 +111,7 @@ Push API позволяет серверам отправлять сообщен
 
 ## Windows-трекинг
 
-![Windows tracking \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/custom_settings_windows_tracking.png)
+![Windows-трекинг \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/custom_settings_windows_tracking.png)
 
 ### Отключить телеметрию Windows
 
@@ -119,7 +119,7 @@ Push API позволяет серверам отправлять сообщен
 
 ### Отключить Windows Recall
 
-Disables the Windows Recall feature, which periodically takes snapshots of your screen and stores them locally. This prevents sensitive information visible on your screen from being captured and saved.
+Отключает функцию Windows Recall, которая периодически делает снимки экрана и сохраняет их локально. Это предотвращает захват и сохранение конфиденциальной информации, отображаемой на вашем экране.
 
 ### Выключить рекламные идентификаторы
 
@@ -131,17 +131,17 @@ Disables the Windows Recall feature, which periodically takes snapshots of your 
 
 ### Отключить WAP Push
 
-Disables data collection about Windows component problems.
+Отключает сбор данных о проблемах с компонентами Windows.
 
 ## Разное
 
-![Miscellaneous \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/custom_settings_miscellaneous.png)
+![Прочее \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/custom_settings_miscellaneous.png)
 
 ### Скрывать Referer от сторонних ресурсов
 
 Referer — это HTTP-заголовок, включаемый в запросы от браузера к серверу. Он содержит URL-адрес источника запроса. Когда вы переходите с одной страницы на другую, Referer сохраняет URL начальной страницы. Часто на сервере, где размещена веб-страница, устанавливается программное обеспечение, которое анализирует Referer и извлекает из него различную информацию.
 
-Enabling the _Hide Referer from third parties_ option prevents third-party websites from seeing this information by altering or removing the header.
+Включение параметра _Скрывать Referer от третьих сторон_ не позволяет сторонним веб-сайтам видеть эту информацию за счёт изменения или удаления заголовка.
 
 Вы также можете ввести своё значение в поле _Пользовательский Referer_. Оставьте поле пустым, чтобы использовать Referer по умолчанию.
 
@@ -167,29 +167,29 @@ AdGuard не может полностью скрыть ваш реальный 
 
 ### Защита от DPI
 
-![Protect against DPI \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/protect_against_dpi.png)
+![Защита от DPI \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/protect_against_dpi.png)
 
-Deep Packet Inspection (DPI) is a technology that allows ISPs to analyze and filter traffic based on packet content. With this option enabled, AdGuard modifies outgoing packet data to make it harder for DPI systems to identify and analyze your traffic, helping protect your connection privacy.
+Глубокий анализ пакетов (DPI) — это технология, которая позволяет интернет-провайдерам анализировать и фильтровать трафик на основе содержимого пакетов. Если эта опция включена, AdGuard изменяет данные исходящих пакетов, чтобы системам DPI было сложнее идентифицировать и анализировать ваш трафик, помогая защитить конфиденциальность вашего соединения.
 
-When you click on _Protect against DPI_, a separate screen opens with three groups of settings:
+При нажатии на _Защита от DPI_ открывается отдельный экран с тремя группами настроек:
 
-**ClientHello split** — modifies the TLS ClientHello message to make it harder for DPI systems to detect and block encrypted connections. The following strategies are available:
+**Разделение ClientHello** — изменяет сообщение TLS ClientHello, затрудняя системам DPI обнаружение и блокировку зашифрованных соединений. Доступны следующие стратегии:
 
-- _Split TCP packet at fixed position_ — splits the ClientHello TCP packet at a specified byte position.
-- _Split TLS record at fixed position_ — splits the TLS record containing the ClientHello at a specified byte position.
-- _Split TLS before SNI_ — splits the ClientHello before the Server Name Indication field.
-- _Split TLS after SNI_ — splits the ClientHello after the Server Name Indication field.
-- _Split TLS in the middle of SNI_ — splits the ClientHello in the middle of the Server Name Indication field.
-- _Split TLS randomly within SNI_ — splits the ClientHello at a random position within the Server Name Indication field.
+- _Разделение TCP-пакета в фиксированной позиции_ — разделяет TCP-пакет ClientHello в указанной позиции байта.
+- _Разделение записи TLS в фиксированной позиции_ — разделяет запись TLS, содержащую ClientHello, в указанной позиции байта.
+- _Разделение TLS перед SNI_ — разделяет ClientHello перед полем индикации имени сервера (Server Name Indication).
+- _Разделение TLS после SNI_ — разделяет ClientHello после поля индикации имени сервера.
+- _Разделение TLS в середине SNI_ — разделяет ClientHello в середине поля Server Name Indication.
+- _Случайное разделение TLS внутри SNI_ — разделяет ClientHello в случайной позиции внутри поля Server Name Indication.
 
-When using a fixed-position strategy, set the _Split byte position_ (1–1500) to specify where the split occurs.
+При использовании стратегии с фиксированной позицией задайте параметр _Позиция разделения в байтах_ (1–1500), чтобы указать место разделения.
 
-**HTTP request split** — splits HTTP requests into multiple TCP packets to bypass DPI systems that rely on inspecting complete HTTP requests.
+**Разбиение HTTP-запросов** — разделяет HTTP-запросы на несколько TCP-пакетов для обхода систем DPI, анализирующих полные HTTP-запросы.
 
-**HTTP space juggling** — manipulates whitespace in HTTP requests to confuse DPI systems that parse HTTP headers, making it harder for them to identify and block specific traffic.
+**Манипуляции с пробелами в HTTP** — изменяют пробельные символы в HTTP-запросах, чтобы запутать системы DPI, анализирующие HTTP-заголовки, и затруднить им выявление и блокировку определённого трафика.
 
 :::caution
 
-This feature can break access to some unencrypted websites. If this feature is enabled in AdGuard for Windows, it may also interfere with the ESET antivirus — ESET will not be able to filter traffic, leaving some malicious or blocked websites accessible.
+Эта функция может нарушить доступ к некоторым незашифрованным веб-сайтам. Если эта функция включена в AdGuard для Windows, она также может мешать работе антивируса ESET: он не сможет фильтровать трафик, в результате чего некоторые вредоносные или заблокированные сайты останутся доступными.
 
 :::

@@ -11,27 +11,27 @@ sidebar_position: 2
 
 ## Системные требования
 
-**Operating system:** Microsoft Windows 11, 10, 8.1, 8.
+**Операционные системы:** Microsoft Windows 11, 10, 8.1, 8.
 
-**RAM:** at least 1 GB.
+**ОЗУ:** не менее 1 ГБ.
 
-**Free disk space:** 150 Mbytes.
+**Свободное место на диске:** 150 Мбайт.
 
-**Browsers:** Microsoft Edge, Microsoft Internet Explorer (all versions), Opera, Google Chrome, Yandex.Browser, Mozilla Firefox, and many other browsers.
+**Браузеры:** Microsoft Edge, Microsoft Internet Explorer (все версии), Opera, Google Chrome, Яндекс Браузер, Mozilla Firefox и многие другие браузеры.
 
 ## Установка AdGuard
 
 Чтобы установить AdGuard на ПК или планшет с Windows, выполните следующие действия:
 
-1. Go to the [AdGuard website](https://adguard.com) and click _Download_. You can also get the installation program from the [download page](https://adguard.com/download.html?auto=1) — the download will start automatically.
+1. Перейдите на [сайт AdGuard](https://adguard.com) и нажмите _Скачать_. Вы также можете скачать установочную программу со [страницы загрузки](https://adguard.com/download.html?auto=1) — загрузка начнётся автоматически.
 
    ![Download AdGuard \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/installation/installation_new/website_en.png)
 
-2. Once the download is complete, open the file _adguardInstaller.exe_.
+2. После завершения загрузки откройте файл _adguardInstaller.exe_.
 
    ![Downloaded file](https://cdn.adtidy.org/content/kb/ad_blocker/windows/installation/installation_new/download_en.png)
 
-3. Вы увидите окно Контроля учётных записей, запрашивающее разрешение вносить изменения в ваш компьютер. Click _Yes_.
+3. Вы увидите окно Контроля учётных записей, запрашивающее разрешение вносить изменения в ваш компьютер. Нажмите _Да_.
 
    ![Allow changes \*mobile](https://cdn.adtidy.org/content/kb/ad_blocker/windows/installation/allow-changes.png)
 
@@ -39,49 +39,49 @@ sidebar_position: 2
 
    ![Choose folder \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/installation/installation_new/installer1_en.png)
 
-   If you want to select a different location, click _Browse_, choose the folder, and click _OK_. You can also create a new folder by clicking _Make New Folder_ and naming it. If you’d like a desktop shortcut, check the box _Create a desktop shortcut_. Then click _Install_ to start the installation.
+   Если вы хотите выбрать другое расположение, нажмите _Обзор_, выберите папку и нажмите _ОК_. Вы также можете создать новую папку, нажав _Создать новую папку_ и указав её имя. Если вы хотите создать ярлык на рабочем столе, установите флажок _Создать ярлык на рабочем столе_. Затем нажмите _Установить_, чтобы начать установку.
 
    ![Start installation \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/installation/installation_new/installer2_en.png)
 
-5. Wait for the installation to complete and click _Finish_.
+5. Дождитесь завершения установки и нажмите _Готово_.
 
    ![Complete installation \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/installation/installation_new/installer3_en.png)
 
-   Поздравляем! AdGuard has been successfully installed. Вам будет предложено настроить защиту в соответствии с вашими предпочтениями.
+   Поздравляем! Вы установили AdGuard. Вам будет предложено настроить защиту в соответствии с вашими предпочтениями.
 
    ![Setting up protection \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/installation/installation_new/setting_up_protection_en.png)
 
    После этого откроется главное окно приложения, где вы сможете настроить параметры.
 
-## How to uninstall AdGuard for Windows {#uninstall}
+## Как удалить AdGuard для Windows {#uninstall}
 
 ### Обычный способ
 
-If you need to uninstall or reinstall AdGuard, do the following:
+Если вам необходимо удалить или переустановить AdGuard, сделайте следующее:
 
-- For Microsoft Windows 10 & 11: Open the _Start Menu_ by clicking _Start_, then select _Settings_. In the window that opens, click  _Apps_ → _Installed apps_. Select _AdGuard_ from the list of your installed apps, click the three-dot menu, and select _Uninstall_.
+- Для Microsoft Windows 10 и 11: откройте _меню «Пуск»_, нажав _«Пуск»_, затем выберите _«Параметры»_. В открывшемся окне выберите _Приложения_ → _Установленные приложения_. Выберите _AdGuard_ в списке установленных приложений, нажмите кнопку меню с тремя точками и выберите _Удалить_.
 
   ![Windows 10 & 11 uninstallation \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/installation/installation_new/win11_uninstall_adguard.png)
 
-- For Microsoft Windows 8: Right-click the _empty space_ in the lower left corner of the task bar and select _Control Panel_. Click _Uninstall a program_ in the _Programs_ section, then select _AdGuard_ from the list of installed apps and press the _Uninstall_ button located right above the list. Confirm the action by clicking _Uninstall AdGuard_ in the window that opens.
+- Для Microsoft Windows 8: щёлкните правой кнопкой мыши _пустое место_ в левом нижнем углу панели задач и выберите _Панель управления_. В разделе _Программы_ нажмите _Удаление программы_, затем выберите _AdGuard_ в списке установленных приложений и нажмите кнопку _Удалить_, расположенную непосредственно над списком. Подтвердите действие, нажав _Удалить AdGuard_ в открывшемся окне.
 
-- For Microsoft Windows 8.1: Right-click the _Start button_ and select _Control Panel_. Click _Uninstall a program_ in the _Programs_ section, then select _AdGuard_ from the list of installed apps and press the _Uninstall_ button located right above the list. Confirm the action by clicking _Uninstall AdGuard_ in the window that opens.
+- Для Microsoft Windows 8.1: щёлкните правой кнопкой мыши _кнопку «Пуск»_ и выберите _Панель управления_. Нажмите _Удаление программы_ в разделе _Программы_, затем выберите _AdGuard_ в списке установленных приложений и нажмите кнопку _Удалить_, расположенную прямо над списком. Подтвердите действие, нажав _Удалить AdGuard_ в открывшемся окне.
 
-- For Microsoft Windows 7: Open _Start Menu_. In the search box, type _Control Panel_. Click _Uninstall a program_ in the _Programs_ section, then select _AdGuard_ from the list of installed apps and press the _Uninstall_ button located right above the list. Confirm the action by clicking _Uninstall AdGuard_ in the window that opens.
+- Для Microsoft Windows 7: откройте _меню «Пуск»_. В поле поиска введите _Панель управления_. Нажмите _Удаление программы_ в разделе _Программы_, затем выберите _AdGuard_ в списке установленных приложений и нажмите кнопку _Удалить_, расположенную прямо над списком. Подтвердите действие, нажав _Удалить AdGuard_ в открывшемся окне.
 
-### Advanced method {#advanced}
+### Расширенный метод {#advanced}
 
-Если по какой-либо причине обычное удаление не работает, вы можете попробовать продвинутый способ. First of all, you need to [download the uninstaller tool](https://static.adtidy.org/windows/uninstaller/uninstall_utility.zip) created by our developers. Extract the archive to any folder on your PC and run the **Adguard.UninstallUtility.exe** file, and allow the app to make changes to your device. Затем следуйте инструкции ниже:
+Если по какой-либо причине обычное удаление не работает, вы можете попробовать продвинутый способ. Прежде всего необходимо [скачать утилиту удаления](https://static.adtidy.org/windows/uninstaller/uninstall_utility.zip), созданную нашими разработчиками. Распакуйте скачанный архив в любую папку на компьютере, запустите файл AdGuard_Uninstall_Utility.exe и разрешите приложению вносить изменения на вашем устройстве. Затем следуйте инструкции ниже:
 
-- Select _AdGuard Ad Blocker_ and _Standard_ uninstall type, then click _Uninstall_.
+- Выберите _AdGuard Ad Blocker_ и _Стандартный_ тип удаления, затем нажмите _Удалить_.
 
   ![Standard uninstall \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/installation/ab_standard.jpg)
 
-- Click _OK_ once the warning window pops up:
+- Нажмите _ОК_, когда появится окно с предупреждением:
 
   ![Standard uninstall warning \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/installation/ab_extended_warning.jpg)
 
-- Wait until uninstall is finished — there will be a phrase **Uninstall complete** and a prompt to restart your computer:
+- Дождитесь завершения удаления — появится фраза **Удаление завершено** и предложение перезагрузить компьютер:
 
   ![Uninstall finished \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/installation/ab_standard_complete.jpg)
 
@@ -91,36 +91,36 @@ If you need to uninstall or reinstall AdGuard, do the following:
 
 :::
 
-- Select _AdGuard Ad Blocker_ and _Extended_ uninstall type, then click _Uninstall_. Click _Yes, continue_ in the window prompt.
+- Выберите _AdGuard Ad Blocker_ и тип удаления _Расширенный_, затем нажмите _Удалить_. Нажмите _Да, продолжить_ в появившемся окне.
 
   ![Extended uninstall \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/installation/ab_extended.jpg)
 
-- Click _OK_ once the warning window pops up:
+- Нажмите _ОК_, когда появится окно с предупреждением:
 
   ![Extended uninstall warning \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/installation/ab_extended_warning.jpg)
 
-- Wait until uninstall is finished — there will be a phrase **Uninstall complete** and a prompt to restart your computer:
+- Дождитесь завершения удаления — появится фраза **Удаление завершено** и предложение перезагрузить компьютер:
 
   ![Extended uninstall finished \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/installation/ab_extended_complete.jpg)
 
 AdGuard успешно удалён!
 
-#### Running the uninstaller in console mode
+#### Запуск инструмента удаления в консольном режиме
 
 Вы также можете использовать командную строку, чтобы запустить программу удаления AdGuard для Windows. Чтобы это сделать, следуйте инструкции ниже:
 
-1. Open Command Prompt by typing _cmd_ from the Start menu.
+1. Откройте командную строку, введя _cmd_ в меню «Пуск».
 
-2. Use `/console` to run the uninstaller in console mode, without the interactive UI. All the command-line parameters below will be ignored if the `/console` mode is not activated.
+2. Используйте `/console`, чтобы запустить программу удаления в консольном режиме без интерактивного пользовательского интерфейса. Все указанные ниже параметры командной строки будут проигнорированы, если режим `/console` не активирован.
 
-3. Use `/adblocker` to uninstall AdGuard for Windows. Это должно выглядеть так:
+3. Используйте `/adblocker`, чтобы удалить AdGuard для Windows. Это должно выглядеть так:
 
    `Adguard.UninstallUtility.exe /console /adblocker`
 
-4. You can also use `/advanced` to force the uninstaller to run in _Advanced mode_ and `/settings` to force the uninstaller to remove user settings along with the application.
+4. Вы также можете использовать `/advanced`, чтобы принудительно запустить деинсталлятор в _расширенном режиме_, и `/settings`, чтобы деинсталлятор удалил пользовательские настройки вместе с приложением.
 
 :::note
 
-The use of the parameters `/console` and `/adblocker` is necessary for a successful uninstall. The parameters `/advanced` and `/settings` are optional.
+Для успешного удаления необходимо использовать параметры `/console` и `/adblocker`. Параметры `/advanced` и `/settings` являются необязательными.
 
 :::
