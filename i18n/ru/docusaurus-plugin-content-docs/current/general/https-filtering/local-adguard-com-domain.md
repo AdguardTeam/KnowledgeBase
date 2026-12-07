@@ -21,10 +21,10 @@ The content script hides or removes ad content from web pages. Connections to th
 
 **Why do we need to use a real IP address?**
 
-- We cannot use `127.0.0.1` as the browsers won't accept it.
-- Using some IP address from the private subnets is possible, but this solution has two downsides.
-    - First, there is a slight chance of intersecting with an existing intranet service and breaking access to it.
-    - Second, some DNS servers may consider this a DNS rebinding attack and refuse to respond to `local.adguard.org`.
+- Мы не можем использовать `127.0.0.1` для этого, так как браузеры просто не примут его.
+- Использование IP-адресов из частных подсетей возможно, но у этого решения есть два недостатка.
+    - Во-первых, существует небольшая вероятность пересечения с существующей службой интранета и нарушения доступа к ней.
+    - Во-вторых, некоторые DNS-серверы могут посчитать это попыткой атаки перепривязки DNS и отказаться отвечать на запросы к `local.adguard.org`.
 
 ### Проверка
 

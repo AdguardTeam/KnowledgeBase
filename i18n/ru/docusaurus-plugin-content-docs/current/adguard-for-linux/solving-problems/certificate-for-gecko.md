@@ -1,38 +1,38 @@
 ---
-title: Installing the AdGuard certificate in Gecko-based browsers
+title: Установка сертификата AdGuard в браузерах на базе Gecko
 sidebar_position: 2
 ---
 
 :::info
 
-This article is about AdGuard for Linux, a multifunctional ad blocker that protects your device at the system level. To see how it works, [install AdGuard for Linux](https://adguard.com/adguard-linux/overview.html)
+Эта статья посвящена AdGuard для Linux — многофункциональному блокировщику рекламы, который защищает ваше устройство на системном уровне. Чтобы увидеть, как это работает, [установите AdGuard для Linux](https://adguard.com/adguard-linux/overview.html)
 
 :::
 
-To filter HTTPS traffic, AdGuard uses its own certificate. Unlike most browsers, Gecko-based browsers such as Firefox keep a separate certificate store, so you need to add it manually. Otherwise, HTTPS filtering won’t work.
+Для фильтрации HTTPS-трафика AdGuard использует собственный сертификат. В отличие от большинства браузеров, браузеры на базе Gecko, такие как Firefox, используют отдельное хранилище сертификатов, поэтому сертификат необходимо добавить вручную. В противном случае фильтрация HTTPS не будет работать.
 
-We’ll use Firefox as an example. Other Gecko-based browsers work in a similar way, though some menu names may differ.
+В качестве примера мы будем использовать Firefox. Другие браузеры на базе Gecko работают аналогичным образом, хотя названия некоторых пунктов меню могут отличаться.
 
 ## Прежде чем начать
 
-Make sure that:
+Убедитесь, что:
 
-- AdGuard for Linux is running
-- HTTPS filtering is enabled
+- AdGuard для Linux запущен
+- Фильтрация HTTPS включена
 
-**Both are required to open the certificate link in the next step.**
+**Оба параметра необходимы, чтобы открыть ссылку на сертификат на следующем шаге.**
 
-## Install the certificate
+## Установите сертификат
 
-Follow the instructions:
+Следуйте инструкциям:
 
-1. Download the [AdGuard certificate](https://local.adguard.org/cert).
-2. Open Firefox.
-3. Click the menu icon and open _Settings_.
-4. Go to _Privacy and Security_, scroll down to the _Connection and software security_ part, and click _Advanced settings_.
-5. Find the _Certificates_ section and click _Manage certificates_.
-6. Select the _Authorities_ tab and click _Import_.
-7. Select the file you downloaded earlier and click _Open_.
-8. Choose _Trust this CA to identify websites_ and click _OK_.
+1. Скачайте [сертификат AdGuard](https://local.adguard.org/cert).
+2. Откройте Firefox.
+3. Нажмите значок меню и откройте _Настройки_.
+4. Перейдите в раздел _Конфиденциальность и безопасность_, прокрутите страницу вниз до раздела _Безопасность подключения и программного обеспечения_ и нажмите _Расширенные настройки_.
+5. Найдите раздел _Сертификаты_ и нажмите _Управление сертификатами_.
+6. Выберите вкладку _Центры сертификации_ и нажмите _Импортировать_.
+7. Выберите файл, который вы скачали ранее, и нажмите _Открыть_.
+8. Выберите _Доверять этому центру сертификации для идентификации веб-сайтов_ и нажмите _ОК_.
 
-Готово! HTTPS filtering should now work in your Gecko-based browser.
+Готово! Теперь фильтрация HTTPS должна работать в вашем браузере на базе Gecko.

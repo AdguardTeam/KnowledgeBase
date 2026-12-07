@@ -5,7 +5,7 @@ sidebar_position: 1
 
 Раздел _Блокировка рекламы_ отвечает за удаление рекламы с веб-сайтов, которые вы посещаете, и из приложений, установленных на вашем устройстве. Для фильтрации баннеров, всплывающих окон, трекеров и других навязчивых элементов AdGuard использует фильтры — наборы правил, написанных с использованием [специального синтаксиса](/general/ad-filtering/create-own-filters). Чтобы узнать больше о том, как они работают, прочитайте нашу [статью о фильтрах](/general/ad-filtering/how-ad-blocking-works).
 
-![Ad blocking \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/ad_blocking.png)
+![Блокировка рекламы \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/ad_blocking.png)
 
 Здесь вы можете:
 

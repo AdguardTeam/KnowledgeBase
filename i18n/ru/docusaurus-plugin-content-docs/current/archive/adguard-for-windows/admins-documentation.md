@@ -5,30 +5,30 @@ sidebar_position: 5
 
 Эта страница описывает детали централизованного управления настройками и политиками приложений AdGuard.
 
-## 1. Download the MSI {#msi-download}
+## 1. Скачать MSI {#msi-download}
 
-Download the [AdGuard MSI x86](https://agrd.io/adguard_setup86_msi)
+Скачайте [AdGuard MSI x86](https://agrd.io/adguard_setup86_msi)
 
-Download the [AdGuard MSI x64](https://agrd.io/adguard_setup64_msi)
+Скачайте [AdGuard MSI x64](https://agrd.io/adguard_setup64_msi)
 
-## 2. Configure the settings for your network {#settings-configuring}
+## 2. Настройка параметров вашей сети {#settings-configuring}
 
-On machines that are joined to an Active Directory domain, policy settings may also be stored in the registry under `HKEY_LOCAL_MACHINE` in the following path: `Software\Policies\AdGuard\`.
+На компьютерах, присоединённых к домену Active Directory, параметры политики также могут храниться в реестре в разделе `HKEY_LOCAL_MACHINE` по следующему пути: `Software\Policies\AdGuard\`.
 
-The only supported policy is `LicenseKey`. Если выбрана эта политика, AdGuard будет предпочитать эту лицензию всему, что пользователь может ввести через интерфейс. Этот лицензионный ключ будет использоваться для проверки статуса лицензии.
+Единственная поддерживаемая политика — `LicenseKey`. Если выбрана эта политика, AdGuard будет предпочитать эту лицензию всему, что пользователь может ввести через интерфейс. Этот лицензионный ключ будет использоваться для проверки статуса лицензии.
 
-## 3. Make sure that AdGuard servers are available {#servers-available}
+## 3. Убедитесь, что серверы AdGuard доступны {#servers-available}
 
-AdGuard connects to two hosts: `api.adguard.org` and `filters.adtidy.org`. Убедитесь, что оба сервера доступны.
+AdGuard подключается к двум хостам: `api.adguard.org` и `filters.adtidy.org`. Убедитесь, что оба сервера доступны.
 
-## 4. Push the MSI out to your network {#msi-push}
+## 4. Развертывание MSI в вашей сети {#msi-push}
 
 Если вы обычно используете для этого SMS или другие инструменты, можете выкатывать MSI-установщик AdGuard с их помощью, как вы бы делали с любым другим пакетом.
 
-Otherwise, you can run the MSI on the target machine directly (and silently) with this command:
+В противном случае вы можете запустить MSI-файл непосредственно (и в тихом режиме) на целевом компьютере с помощью следующей команды:
 `Msiexec /q /i AdGuard.msi`
 
-If you need to roll out an update, use this command:
+Если вам нужно развернуть обновление, используйте следующую команду:
 `Msiexec /q /i AdGuard.msi REINSTALL=ALL REINSTALLMODE=vomus`
 
 :::note
@@ -43,14 +43,14 @@ If you need to roll out an update, use this command:
 
 Если вы установили AdGuard для Windows из файла MSI, AdGuard не будет обновляться автоматически. Чтобы разрешить обновления вручную:
 
-- In versions released after v7.16, delete the `ForbidCheckUpdates` parameter or set its value to `NO` (case-insensitive) in the registry under `HKEY_LOCAL_MACHINE\SOFTWARE\Adguard`.
+- В версиях, выпущенных после v7.16, удалите параметр `ForbidCheckUpdates` или задайте для него в реестре по пути `HKEY_LOCAL_MACHINE\SOFTWARE\Adguard` значение `NO` (без учёта регистра).
 
-- In v7.16 and earlier versions, set to `YES` (case-insensitive) the `AllowCheckUpdates` parameter for the `HKEY_LOCAL_MACHINE\SOFTWARE\Adguard` key on x86 OS or `HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Adguard` key on x64 OS. Любое другое значение или отсутствие значения для этого параметра отключит автоматические обновления.
+- В версии 7.16 и более ранних версиях задайте для параметра `AllowCheckUpdates` значение `YES` (без учета регистра) в разделе `HKEY_LOCAL_MACHINE\SOFTWARE\Adguard` для ОС x86 или в разделе `HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Adguard` для ОС x64. Любое другое значение или отсутствие значения для этого параметра отключит автоматические обновления.
 
 Обратите внимание, что такая установка приложения и обновление вручную не рекомендуется и может привести к техническим проблемам.
 
 :::
 
-## 5. Test your installation {#installation-test}
+## 5. Проверьте установку {#installation-test}
 
 Запустите AdGuard на нужном устройстве. Откройте экран лицензии, чтобы убедиться, что используется указанная лицензия. Возможно, вам придётся нажать «Обновить статус», чтобы AdGuard проверил лицензионный ключ.
