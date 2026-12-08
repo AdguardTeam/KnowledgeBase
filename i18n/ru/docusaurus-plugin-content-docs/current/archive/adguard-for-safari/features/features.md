@@ -1,24 +1,24 @@
 ---
-title: Features
+title: Функции
 sidebar_position: 1
 ---
 
-- [General](/archive/adguard-for-safari/features/general.md)
+- [Основные](/archive/adguard-for-safari/features/general.md)
 
-  Basic features, including notifications, update intervals, and logging level
+  Основные функции, включая уведомления, интервалы обновления и уровень логирования
 
-- [Filters](/archive/adguard-for-safari/features/filters.md)
+- [Фильтры](/archive/adguard-for-safari/features/filters.md)
 
   Разные фильтры, которые позволяют настраивать блокировку рекламы
 
-- [Content Blockers](/archive/adguard-for-safari/features/content-blockers/content-blockers.md)
+- [Блокировщики контента](/archive/adguard-for-safari/features/content-blockers/content-blockers.md)
 
   Шесть тематических блокировщиков контента, соответствующих требованиям Apple
 
-- [User rules](/archive/adguard-for-safari/features/rules.md)
+- [Пользовательские правила](/archive/adguard-for-safari/features/rules.md)
 
   Пользовательские правила фильтрации для настройки блокировки рекламы
 
-- [About](/archive/adguard-for-safari/features/about.md)
+- [О программе](/archive/adguard-for-safari/features/about.md)
 
   Раздел со ссылками на юридические документы, репозиторий GitHub и историю версий

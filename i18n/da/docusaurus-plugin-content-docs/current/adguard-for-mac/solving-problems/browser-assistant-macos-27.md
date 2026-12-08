@@ -26,7 +26,7 @@ AdGuard tjekker mappeadgang **alene for systems standardwebbrowser**. App-prompt
 1. Åbn _Filer og mapper_
 
    - via AdGuard Opsætningsassistent ved første start: Klik fra installationsskærmen til Browserassistenten på _Tillad adgang…_. Afsnittet _Filer og mapper_ vises herefter
-     ![AdGuard Opsætningsassistent](https://cdn.adtidy.org/content/kb/ad_blocker/mac/setup-assistant-new.png)
+    ![AdGuard Opsætningsassistent](https://cdn.adtidy.org/content/kb/ad_blocker/mac/setup-assistant-new.png)
    - via hovedvinduet i AdGuard:
      - klik på _Tillad adgang til webbrowsermappen for Assistenten_ nederst → _Assistent_ → _Tillad adgang…_. Denne prompt vises kun, hvis Assistenten blev installeret mindst én gang, og adgang på nuværende tidspunkt er nægtet for standardwebbrowseren. Den forsvinder permanent efter første klik. Ses den ikke, brug indstillingen Præferencer nedenfor.
      - eller klik på tandhjulsikonet i øverste højre hjørne → _Præferencer…_ → _Assistent_ → _Tillad adgang…_
@@ -36,7 +36,7 @@ AdGuard tjekker mappeadgang **alene for systems standardwebbrowser**. App-prompt
    | ![AdGuard-pop op](https://cdn.adtidy.org/content/kb/ad_blocker/mac/adguard-popup.png) | ![AdGuard-indstillinger](https://cdn.adtidy.org/content/kb/ad_blocker/mac/adguard-settings-new.png) |
 
    - via _Systemindstillinger_ → _Fortrolighed og Sikkerhed_ → _Filer og mapper_
-     ![Systemindstillinger](https://cdn.adtidy.org/content/kb/ad_blocker/mac/system-settings-new.png)
+    ![Systemindstillinger](https://cdn.adtidy.org/content/kb/ad_blocker/mac/system-settings-new.png)
 2. Find _AdGuard_ på listen og klik på den for at få vist rullemenuen
 3. Find webbrowseren (f.eks. Chrome eller Brave) og slå kontakten ud for den til
 
@@ -67,4 +67,4 @@ Tildeling af _Fuld diskadgang_ er en sidste udvej: Vi anbefaler kraftigt at prø
 
 1. Åbn _Systemindstillinger_ → _Fortrolighed og Sikkerhed_ → _Fuld diskaadgang_
 2. Find _AdGuard_ på listen og slå kontakten til
-   ![Fuld diskadgang](https://cdn.adtidy.org/content/kb/ad_blocker/mac/full-disk-access-new.png)
+![Fuld diskadgang](https://cdn.adtidy.org/content/kb/ad_blocker/mac/full-disk-access-new.png)
