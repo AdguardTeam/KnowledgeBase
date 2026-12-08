@@ -20,32 +20,32 @@ sidebar_position: 10
 Адреса DNS-серверов могут быть записаны как IP-адреса или как доменные имена.
 В случае с IP-адресами сложностей не возникает: AdGuard перенаправляет DNS-запрос непосредственно на сервер, указанный в модуле DNS-защиты. Однако адреса зашифрованных DNS-серверов, таких как DoT или DoH, чаще всего записываются как доменные имена. В этом случае, чтобы сначала разрешить адрес зашифрованного DNS-сервера, AdGuard отправляет DNS-запрос на bootstrap-адрес, который по умолчанию является системным DNS-сервером. Это соединение службы проверки воспринимают как утечку.
 
-**To eliminate this leak:**
+**Для устранения этой утечки:**
 
-- go to the _Advanced settings_
-- scroll down to the _List of custom bootstrap addresses_ section
-- enter the custom bootstrap address in the IP address format (you may use [the list of known DNS providers](https://adguard-dns.io/kb/general/dns-providers/))
-- click _Save_
+- перейдите в раздел _Расширенные настройки_
+- прокрутите вниз до раздела _Список пользовательских bootstrap-адресов_
+- введите пользовательский bootstrap-адрес  в формате IP-адреса (можно использовать [список известных DNS-провайдеров](https://adguard-dns.io/kb/general/dns-providers/))
+- нажмите _Сохранить_
 
 ## Резервный (fallback) DNS-сервер
 
 Иногда AdGuard не может связаться с указанным сервером из-за плохого интернет-соединения, истечения времени ожидания ответа сервера, установленного по умолчанию, или других проблем, связанных с сервером.В этом случае он подключится к резервному серверу, который по умолчанию является системным DNS-сервером. Это соединение также будет рассматриваться службой проверки как утечка.
 
-**To eliminate this leak:**
+**Чтобы устранить эту утечку:**
 
-- go to the _Advanced settings_
-- scroll down to the _Fallback servers_ section
-- check the _Use custom servers_ option
-- then find the _List of custom fallback servers_ section and enter the custom fallback servers one per line
-
-или
-
-- go to the _Advanced settings_
-- scroll down to the _Fallback servers_ section
-- check the _Don’t use fallback servers_ option
+- перейдите в раздел _Расширенные настройки_
+- прокрутите вниз до раздела _Резервные серверы_
+- отметьте параметр _Использовать пользовательские серверы_
+- затем найдите раздел _Список пользовательских резервных серверов_ и введите пользовательские резервные серверы — по одному в каждой строке
 
 или
 
-- go to the _Advanced settings_
-- scroll down to the _DNS server timeout period_ section
+- перейдите в _Расширенные настройки_
+- прокрутите вниз до раздела _Резервные серверы_
+- установите флажок _Не использовать резервные серверы_
+
+или
+
+- перейдите в раздел _Расширенные настройки_
+- прокрутите вниз до раздела _Время ожидания ответа DNS-сервера_
 - введите произвольное большое число

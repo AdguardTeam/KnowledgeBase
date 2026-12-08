@@ -5,7 +5,7 @@ sidebar_position: 7
 
 AdGuard может расширить функциональность сайта, выступая в роли [менеджера пользовательских скриптов](/general/extensions.md). Это позволяет вам добавлять собственные скрипты, а также управлять существующими.
 
-![Extensions \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/extensions.png)
+![Расширения \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/extensions.png)
 
 ## Автоматически определять расширения
 
@@ -22,7 +22,7 @@ AdGuard может расширить функциональность сайт�
 
 ### Помощник AdGuard (Beta)
 
-AdGuard Assistant is the legacy version of Assistant, which you can use if the [new Assistant](/archive/adguard-for-windows/browser-assistant.md) is not available for your browser. Как следует из названия, он помогает управлять основными настройками AdGuard прямо из браузера без необходимости открывать приложение.
+Помощник AdGuard — это устаревшая версия Помощника, который вы можете использовать, если [новый Помощник](/archive/adguard-for-windows/browser-assistant.md) недоступен для вашего браузера. Как следует из названия, он помогает управлять основными настройками AdGuard прямо из браузера без необходимости открывать приложение.
 
 Помощник AdGuard работает со всеми браузерами, совместимыми с Microsoft Windows. Он не будет отображаться на веб-сайтах, исключённых из фильтрации, или на определённых страницах, где это может вызвать проблемы с отображением.
 

@@ -11,7 +11,7 @@ sidebar_position: 13
 
 ## How to switch back to v7 after updating to v8.0
 
-AdGuard for Windows v8.0 introduces significant changes. If you find the new interface uncomfortable or encounter issues, you can switch back to version 7.
+В AdGuard для Windows версии 8.0 внесены значительные изменения. Если новый интерфейс покажется вам неудобным или возникнут проблемы, вы можете вернуться к версии 7.
 
 :::note
 
@@ -19,28 +19,28 @@ If you wish to preserve your settings, it’s recommended that you export them b
 
 :::
 
-1. After upgrading to v8, open the folder `C:\ProgramData\Adguard\Backups` and find a ZIP file with a name similar to `adguard_settings_7.22.5008.0-08-04-2025-13_42_15.276.zip`.
+1. После обновления до версии 8 откройте папку `C:\ProgramData\Adguard\Backups` и найдите ZIP-файл с именем, похожим на `adguard_settings_7.22.5008.0-08-04-2025-13_42_15.276.zip`.
 
-2. Copy this ZIP file somewhere outside `C:\ProgramData\Adguard`, for example, to your Desktop. This is important because the folder will be cleaned during the next step.
+2. Скопируйте этот ZIP-файл в расположение за пределами папки `C:\ProgramData\Adguard`, например на рабочий стол. Это важно, поскольку на следующем этапе папка будет очищена.
 
-3. Uninstall v8.0 via _Settings_ → _Apps_ → _Installed apps_. In the uninstaller dialog, check the box to remove all user settings and data so that no v8 leftovers remain.
+3. Удалите версию 8.0 через _Параметры_ → _Приложения_ → _Установленные приложения_. В диалоговом окне деинсталлятора установите флажок, чтобы удалить все пользовательские настройки и данные, не оставив никаких компонентов версии 8.
 
-   ![Uninstall \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/solving_problems/uninstall.png)
+   ![Удаление \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/solving_problems/uninstall.png)
 
    :::note
 
-   For step-by-step instructions, see [How to uninstall AdGuard for Windows](/adguard-for-windows/installation#uninstall).
+   Пошаговые инструкции см. в статье [Как собрать логи AdGuard](/adguard-for-windows/installation#uninstall).
 
    :::
 
 4. [Install AdGuard for Windows v7.22.10](https://agrd.io/adguardforwindows7).
 
-5. Exit version 7 from the system tray to stop filtering.
+5. Закройте версию 7 через системный трей, чтобы отключить фильтрацию.
 
-6. Extract the contents of the ZIP file from step 2 and replace the following files:
+6. Извлеките содержимое ZIP-файла из шага 2 и замените следующие файлы:
 
-   - `adguard.db` → `C:\ProgramData\Adguard` — main settings database, including filters and custom rules
-   - `agflm_dns.db` → `C:\ProgramData\Adguard\FLM` — DNS filter database
-   - `agflm_standard.db` → `C:\ProgramData\Adguard\FLM` — standard filter database
+   - `adguard.db` → `C:\ProgramData\Adguard` — основная база данных настроек, включая фильтры и пользовательские правила
+   - `agflm_dns.db` → `C:\ProgramData\Adguard\FLM` — база данных DNS-фильтров
+   - `agflm_standard.db` → `C:\ProgramData\Adguard\FLM` — стандартная база данных фильтров
 
-7. Запустите AdGuard. Version 7 will start with your previous settings restored.
+7. Запустите AdGuard. Версия 7 запустится с восстановленными предыдущими настройками.

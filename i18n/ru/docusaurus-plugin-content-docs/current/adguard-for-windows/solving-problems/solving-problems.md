@@ -9,7 +9,7 @@ sidebar_position: 1
 
 :::
 
-Here are some problems you may encounter and workarounds, as well as guides and instructions you may need:
+Вот некоторые проблемы, с которыми вы можете столкнуться, а также обходные пути и инструкции, которые вам могут понадобиться.
 
 - [Filtering issues in Chrome 142+ when using the TDI driver](/adguard-for-windows/solving-problems/tdi-driver-and-Chrome-142.md)
 - [How to back up and restore AdGuard settings](/adguard-for-windows/solving-problems/backup-and-restore.md)

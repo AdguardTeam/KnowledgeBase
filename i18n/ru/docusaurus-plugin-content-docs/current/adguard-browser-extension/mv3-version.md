@@ -1,5 +1,5 @@
 ---
-title: AdGuard Browser Extension MV3
+title: Браузерное расширение AdGuard MV3 для Chrome
 sidebar_position: 5
 ---
 
@@ -12,7 +12,7 @@ sidebar_position: 5
 The **MV3 version** is our primary Chrome extension and is available in the
 [Chrome Web Store](https://chromewebstore.google.com/detail/adguard-adblocker/bgnkhhnnamicmpeenaelnjfhikgbkllg). MV3 builds are also published on [GitHub Releases](https://github.com/AdguardTeam/AdguardBrowserExtension/releases/latest) as `chrome-mv3.zip` for Chrome and `opera-mv3.zip` for Opera.
 
-The **MV3 beta** is available in the [Chrome Web Store](https://chromewebstore.google.com/detail/adguard-adblocker-mv3-exp/apjcbfpjihpedihablmalmbbhjpklbdf).
+**Бета-версия MV3** по-прежнему доступна [в интернет-магазине Chrome](https://chromewebstore.google.com/detail/adguard-adblocker-mv3-exp/apjcbfpjihpedihablmalmbbhjpklbdf).
 
 **AdGuard Ad Blocker MV2** was removed from the Chrome Web Store together with all
 other MV2 extensions. MV2 keeps working in Firefox and in Chromium-based browsers that retained
@@ -20,9 +20,7 @@ support for it — see [How to keep using AdGuard after Chrome removed MV2](/adg
 
 ## Основные изменения в функциях и настройках
 
-- **Filter updates.** The options _Auto-update filters_ and _Check filters update_ are not available
-  in the _Filters_ tab: rules that ship as part of the extension can be updated only together with a
-  new extension version, after store review. Keep automatic extension updates enabled in your
+- **Нет автоматического и ручного обновления фильтров.** Во вкладке _Фильтры_ больше нет опций _Автообновление фильтров_ и _Проверить обновления фильтров_. Keep automatic extension updates enabled in your
   browser.
 
   Custom filters you add by URL update on their own, independently of extension updates.
@@ -31,19 +29,19 @@ support for it — see [How to keep using AdGuard after Chrome removed MV2](/adg
   ships the _AdGuard Quick Fixes_ filter. It uses dynamic rules to react to newly introduced ads and
   broken websites between releases, so keep it enabled.
 
-- **Filtering log**
+- **Журнал фильтрации**
 
   ![Filtering log \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/filtering_log.png)
 
-  Due to DNR restrictions, we can’t show exactly which rule worked, but we will provide an “assumed rule that was triggered” based on our engine. For precise information, you’ll need to install the “unpacked” form of the extension in your browser yourself. You’ll find detailed instructions on how to do this in a [separate article](/adguard-browser-extension/solving-problems/debug-rules/).
+  Из-за ограничений declarativenetRequest мы не можем точно показать, какое правило сработало, но покажем «предполагаемое правило» на основе данных нашего движка. Для получения точной информации можно самостоятельно установить «распакованное» расширение в браузере. Как это сделать, вы узнаете [в другой статье](/adguard-browser-extension/solving-problems/debug-rules/).
 
 - _Tracking protection_ (formerly known as _Stealth mode_)
 
   ![Tracking protection \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/tracking_protection_mv3.png)
 
-  There are no _Cookies_ section, along with _Self-destruction of first-party cookies_ and _Self-destruction of third-party cookies_ since we cannot set the TTL of cookies using declarative rules.
+  Здесь больше нет раздела _Файлы cookie_, а также _Самоуничтожение куки сайта_ и _Самоуничтожение сторонних куки_ отсутствуют, поскольку мы не можем устанавливать время жизни файлов cookie с помощью декларативных правил.
 
-- _Phishing & malware protection_ is no longer available in the general settings. To protect yourself from malicious websites and scams, enable the appropriate _Security_ filters in the _Filters_ tab.
+- В основных настройках больше нет вкладки _Защита от фишинговых и вредоносных сайтов_. Чтобы защитить себя от таких сайтов, включите соответствующие фильтры _Безопасности_ на вкладке _Фильтры_.
 
   ![Security \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/security_filters.png)
 
@@ -75,7 +73,7 @@ Manifest V3 делит правила на статические (встрое�
 >
 > Из этого списка преобразованных правил будут использоваться только 5000 правил. Остальные будут отображены в редакторе, но применяться не будут.
 
-Here’s how a rule with a basic modifier is converted to a declarative rule:
+Вот пример того, как правило с базовым модификатором преобразуется в декларативное правило:
 
 ```adblock
 ||example.org^$script,third-party,domain=example.com

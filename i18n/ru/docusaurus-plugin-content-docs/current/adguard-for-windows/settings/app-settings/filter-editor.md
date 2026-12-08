@@ -3,7 +3,7 @@ title: Редактор фильтров
 sidebar_position: 2
 ---
 
-![Filter editor \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/settings/editor.png)
+![Редактор фильтров \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/settings/editor.png)
 
 Редактор фильтров — это инструмент, который позволяет просматривать и управлять фильтрами на уровне отдельных правил. Фильтры сгруппированы в тематические категории: _Блокировка рекламы_, _Защита от трекинга_, _Языковые фильтры_, _Пользовательские_ и _Другие_.
 

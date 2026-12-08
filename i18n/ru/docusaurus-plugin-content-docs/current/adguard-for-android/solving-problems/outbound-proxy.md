@@ -155,13 +155,13 @@ AdGuard позволяет направлять трафик устройств�
     | Прокси-хост | *127.0.0.1* |
     | Порт прокси | *7891*      |
 
-### How to use AdGuard with WG Tunnel
+### Как использовать AdGuard совместно с туннелированием WG
 
-*The proxy mode was added in version 4.0. We presume that you already have WG Tunnel installed on your device and have added the WireGuard configuration.*
+*Прокси режим был добавлен в версии 4.0. Мы предполагаем, что вы уже установили WG Tunnel на вашем устройстве и добавили конфигурацию WireGuard.*
 
-1. Open WG Tunnel and go to **Settings** (the cog wheel at the bottom) → **App Mode** → **Proxy (experimental)**. This will set WG Tunnel to proxy mode.
+1. Откройте WG Tunnel и перейдите в **Настройки** (шестеренка внизу) → **Режим приложения** → **Прокси (экспериментально)**. Это действие настроит WG Tunnel для работы в режиме прокси.
 
-1. Откройте AdGuard и перейдите в раздел **Управление приложениями**. Choose **WG Tunnel** and disable **Route traffic through AdGuard**. Это предотвратит зацикливание трафика.
+1. Откройте AdGuard и перейдите в раздел **Управление приложениями**. Выберите **WG Tunnel** и отключите **Направление трафика через AdGuard**. Это предотвратит зацикливание трафика.
 
 1. Затем перейдите в **Настройки** → **Фильтрация** → **Сеть** → **Прокси** → **Прокси-сервер**.
 
@@ -175,7 +175,7 @@ AdGuard позволяет направлять трафик устройств�
 
 1. Нажмите **Сохранить и выбрать**.
 
-1. Enable the main proxy switch and AdGuard protection to route your device’s traffic through the proxy.
+1. Включите главный переключатель прокси и защиту AdGuard, чтобы маршрутизировать трафик вашего устройства через прокси.
 
 ## Ограничения
 

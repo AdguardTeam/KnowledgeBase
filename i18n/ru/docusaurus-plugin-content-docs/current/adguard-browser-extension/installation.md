@@ -9,28 +9,28 @@ sidebar_position: 3
 
 :::
 
-## How to install AdGuard Browser Extension in different browsers
+## Как установить AdGuard расширение в разных браузерах
 
-- [Chrome-based browsers](#chrome-based)
+- [Основанные на Chrome браузеры](#chrome-based)
 - [Opera](#opera)
 - [Firefox](#firefox)
-- [Yandex Browser](#yandex)
+- [Яндекс Браузер](#yandex)
 - [Microsoft Edge](#edge)
 - [Safari](#safari)
 
-### Chrome and Chromium-based browsers {#chrome-based}
+### Chrome и основанные на Chromium браузеры {#chrome-based}
 
-Open the extension’s page in the [Chrome Web Store](https://agrd.io/extension_chrome) and click *Add to Chrome*.
+Откройте страницу расширения в [интернет-магазине Chrome](https://agrd.io/extension_chrome) и нажмите *Добавить в Chrome*.
 
-![AdGuard Browser Extension in the Chrome Web Store *border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/chrome_install.png)
+![Браузерное расширение AdGuard в интернет-магазине Chrome *border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/chrome_install.png)
 
-In the opened dialog, click *Add extension*.
+В открывшемся диалоговом окне нажмите *Добавить расширение*.
 
-![Dialog box in the Chrome Web Store *border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/add_extension_chrome.png)
+![Диалоговое окно в интернет-магазине Chrome *border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/add_extension_chrome.png)
 
 ### Opera {#opera}
 
-Open the page [addons.opera.com](https://agrd.io/extension_opera) and click *Add to Opera*.
+Откройте страницу [addons.opera.com](https://agrd.io/extension_opera).
 
 ![Браузерное расширение AdGuard в дополнениях Opera *border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/opera_install.jpg)
 
@@ -38,30 +38,30 @@ Open the page [addons.opera.com](https://agrd.io/extension_opera) and click *Add
 
 Open the page [addons.mozilla.org](https://agrd.io/extension_firefox) and click *Add to Firefox*.
 
-![AdGuard Browser Extension in Firefox add-ons *border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/mozilla_install.png)
+![Браузерное расширение AdGuard в дополнениях Firefox *border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/mozilla_install.png)
 
-### Yandex Browser {#yandex}
+### Яндекс Браузер {#yandex}
 
-Click the browser settings button in the upper right corner of the browser, choose *Extensions* → *Online safety*, find AdGuard, and click *Install*.
+Нажмите на кнопку настроек в правом верхнем углу браузера, выберите *Расширения* → *Безопасность в сети*, найдите AdGuard и нажмите *Установить*.
 
-![AdGuard Browser Extension in Yandex Add-ons *border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/yandex_install.png)
+![Браузерное расширение AdGuard в дополнениях Yandex *border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/yandex_install.png)
 
 ### Microsoft Edge {#edge}
 
 Go to the [Edge Add-ons store](https://agrd.io/extension_edge) page and click *Get*.
 
-![AdGuard Browser Extension in Edge Add-ons *border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/edge_install.png)
+![Браузерное расширение AdGuard в дополнениях Edge *border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/edge_install.png)
 
-In the opened dialog window, click *Add extension*.
+В открывшемся окне нажмите *Добавить расширение*.
 
-![Edge dialog window *border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/allow_adguard_in_edge.png)
+![Диалоговое окно Edge *border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/allow_adguard_in_edge.png)
 
-Alternatively, you can install AdGuard Browser Extension for Edge from the [Chrome Web Store](https://agrd.io/extension_chrome). Open its webpage in your Edge browser and click *Get extension*.
+Кроме того, вы можете установить браузерное расширение AdGuard для Edge из [интернет-магазина Chrome](https://agrd.io/extension_chrome). Откройте страницу в Edge и нажмите *Получить расширение*.
 
-![Chrome extensions in Edge *border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/allow_chrome_store_in_edge.png)
+![Chrome расширения в Edge *border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/allow_chrome_store_in_edge.png)
 
-In the opened dialog, click *Add extension*.
+В открывшемся диалоговом окне нажмите *Добавить расширение*.
 
 ### Safari {#safari}
 
-AdGuard Mini for Mac (formerly AdGuard for Safari) is not a traditional browser extension. It was specifically built to comply with Apple’s strict content blocking limitations. For more details, you can read the [dedicated article](/adguard-mini-for-mac/). Or you can [download AdGuard Mini for Mac](https://agrd.io/mini_mac) directly from this page.
+AdGuard Mini для Mac (ранее AdGuard для Safari) - не традиционное браузерное расширение. Оно было специально разработано с учётом строгих ограничений Apple на блокировку рекламы. Для получения дополнительной информации, вы можете прочитать [соответствующую статью](/adguard-mini-for-mac/). Или вы можете [установить AdGuard Mini для Mac](https://agrd.io/mini_mac) напрямую из этой страницы.
