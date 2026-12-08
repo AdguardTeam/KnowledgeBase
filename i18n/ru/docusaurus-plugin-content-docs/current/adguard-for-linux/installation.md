@@ -109,7 +109,7 @@ curl -fsSL https://raw.githubusercontent.com/AdguardTeam/AdGuardCLI/nightly/inst
    adguard-cli config show
    ```
 
-   ![Current setup \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/linux/7config_show.png)
+   ![Текущая конфигурация \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/linux/7config_show.png)
 
    Также будет показан путь к файлу конфигурации, который можно и нужно редактировать напрямую. В нём содержатся описания всех дополнительных опций.
 

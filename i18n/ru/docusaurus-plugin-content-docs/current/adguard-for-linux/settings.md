@@ -97,103 +97,103 @@ adguard-cli update -v
 
 - `list-remove <key> <value>`: Remove a value from a list setting
 
-- `reset <key>`: Reset a setting to its default value
+- `reset <key>`: Сброс параметра до значения по умолчанию.
 
-- `reset --all`: Reset all settings to their default values
+- `reset --all`: Сбросить все настройки до значений по умолчанию
 
 :::note
 
-The Automatic mode can only be used if the following requirements are met:
+Автоматический режим можно использовать, только если выполнены следующие требования:
 
-- `iptables` is installed and running (either `nft` or `legacy`)
-- `iptables` supports the `nat` table for both IPv4 and IPv6
-- `iptables` supports the `REDIRECT` and `QUEUE` chains for both IPv4 and IPv6
-- The `sudo` package is installed
+- `iptables` установлен и запущен (в режиме `nft` или `legacy`)
+- `iptables` поддерживает таблицу `nat` как для IPv4, так и для IPv6.
+- `iptables` поддерживает цепочки `REDIRECT` и `QUEUE` как для IPv4, так и для IPv6
+- Пакет `sudo` установлен
 
 :::
 
-## Manage filters
+## Управлять фильтрами
 
-Use the `filters` command to configure AdGuard for Linux. Подкоманды:
+Используйте команду `filters` для настройки AdGuard для Linux. Подкоманды:
 
-- `list`: List installed and added filters
+- `list`: вывести список установленных и добавленных фильтров
 
-  - `--all`: View all filters
+  - `--all`: просмотреть все фильтры
 
-  ![Filter list \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/linux/filter-list.png)
+  ![Список фильтров \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/linux/filter-list.png)
 
-- `add`: Add a built-in filter by ID or name
+- `add`: добавить встроенный фильтр по идентификатору или имени
 
-- `install`: Install a filter. Enter the URL of the filter you want to install or local file
-  - `--trusted`: Mark the custom filter as trusted
-  - `--title`: Set a custom title for the filter
+- `install`: установить фильтр. Введите URL-адрес фильтра, который вы хотите установить, или выберите локальный файл
+  - `--trusted`: пометить пользовательский фильтр как доверенный
+  - `--title`: задать пользовательский заголовок для фильтра
 
-- `enable`: Enable a filter. Enter the name or ID of the filter
+- `enable`: включить фильтр. Введите имя или ID фильтра
 
-  ![Enable filters \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/linux/built-in-filters.png)
+  ![Включить фильтры \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/linux/built-in-filters.png)
 
-- `disable`: Disable a filter. Enter the name or ID of the filter
+- `disable`: отключить фильтр. Введите имя или ID фильтра
 
-- `remove`: Remove an internal or custom filter by ID
+- `remove`: удалить внутренний или пользовательский фильтр по ID
 
-- `set-trusted`: Mark a custom filter as trusted or untrusted
+- `set-trusted`: пометить пользовательский фильтр как доверенный или недоверенный
 
-- `set-title`: Set a custom title for a custom filter
+- `set-title`: задать заголовок для пользовательского фильтра
 
-Filter updates are handled by `adguard-cli check-update` (the `filters update` subcommand forwards to it).
+Обновления фильтров обрабатываются командой `adguard-cli check-update` (подкоманда `filters update` перенаправляет ей запрос).
 
-## Manage DNS filters
+## Управление DNS-фильтрами
 
-Use the `dns filters` command to manage DNS filter lists. Подкоманды:
+Используйте команду `dns filters` для управления списками DNS-фильтров. Подкоманды:
 
-- `list`: List installed and added DNS filters
-  - `--all`: View all DNS filters
-- `add`: Add a built-in DNS filter by ID or name
-- `install`: Install a custom DNS filter from a URL or local file
-  - `--title`: Set a custom title for the filter
-- `enable`: Enable a DNS filter. Enter the name or ID of the filter
-- `disable`: Disable a DNS filter. Enter the name or ID of the filter
-- `remove`: Remove a DNS filter by ID
-- `set-title`: Set a custom title for a DNS filter
+- `list`: вывести список установленных и добавленных DNS-фильтров
+  - `--all`: просмотреть все DNS-фильтры
+- `add`: добавить встроенный DNS-фильтр по ID или имени
+- `install`: установить пользовательский DNS-фильтр из URL-адреса или файла
+  - `--title`: задать заголовок для фильтра
+- `enable`: включить DNS-фильтр. Введите имя или ID фильтра
+- `disable`: отключить DNS-фильтр. Введите имя или ID фильтра
+- `remove`: удалить DNS-фильтр по ID
+- `set-title`: задать заголовок для DNS-фильтра
 
-DNS filter updates are handled by `adguard-cli check-update`.
+Обновления DNS-фильтра выполняются командой `adguard-cli check-update`.
 
-## Manage userscripts
+## Управление пользовательскими скриптами
 
-Use the `userscripts` command to manage userscripts. Подкоманды:
+Используйте команду `userscripts` для управления скриптами. Подкоманды:
 
-- `list`: Show installed userscripts
-- `install`: Install a userscript from a URL
-- `remove`: Remove a userscript
-- `enable`: Enable a userscript
-- `disable`: Disable a userscript
+- `list`: показать установленные скрипты
+- `install`: установить скрипт по URL-адресу
+- `remove`: удалить скрипт
+- `enable`: включить скрипт
+- `disable`: отключить  скрипт
 
-Userscripts are updated by `adguard-cli check-update`.
+Пользовательские скрипты обновляются командой `adguard-cli check-update`.
 
-## Changing the proxy server listen address in manual proxy mode
+## Изменение адреса прослушивания прокси-сервера в режиме ручной настройки прокси
 
-By default, the proxy server listens on `127.0.0.1` — the address of the loopback network interface.
-There are two ways to make the proxy server listen on a different interface:
+По умолчанию прокси-сервер прослушивает `127.0.0.1` — адрес сетевого интерфейса loopback.
+Можно сделать так, чтобы прокси-сервер слушал другой интерфейс. Есть два способа:
 
-1. Run `adguard-cli config set listen_address <address>` where `<address>` is the address to listen on.
-2. Edit the config file directly:
-   - To determine the location of the config file, run `adguard-cli config show | grep "Config location"`.
-   - Look for the `listen_address` key and set its value accordingly. To listen on all available network interfaces, set the listen address to `0.0.0.0` or `::`.
+1. Выполните команду `adguard-cli config set listen_address <address>`, где `<address>` — адрес для прослушивания.
+2. Отредактируйте файл конфигурации напрямую:
+   - Чтобы определить местоположение файла конфигурации, выполните команду `adguard-cli config show | grep "Config location"`.
+   - Найдите ключ `listen_address` и установите его значение соответствующим образом. Чтобы прослушивать все доступные сетевые интерфейсы, установите значение `0.0.0.0` или `::` для адреса прослушивания.
 
-If the listen address is set to anything other than `127.0.0.1`, then proxy client authentication is required. AdGuard CLI will not start unless proxy authentication is configured:
+Если в качестве адреса прослушивания задано значение, отличное от `127.0.0.1`, — требуется аутентификация прокси-клиента. AdGuard CLI не запустится, если не настроена аутентификация прокси:
 
 - When running `adguard-cli config set listen_address <address>` where `<address>` is not `127.0.0.1`, AdGuard CLI will prompt for a username and password if proxy authentication is not already configured.
-- When editing the config file directly, look for the `listen_auth`key. Set the `enabled` sub-key to `true`, and `username` and `password` to non-empty values.
+- При редактировании файла конфигурации напрямую найдите ключ `listen_auth`. Установите для подключа `enabled` значение `true`, а для `username` и `password` \` — непустые значения.
 
-## Configure outbound proxy
+## Настроить исходящий прокси
 
-You can configure `outbound_proxy` if you want AdGuard CLI to work through another proxy server.
+Вы можете настроить `outbound_proxy`, если хотите, чтобы AdGuard CLI работал через другой прокси-сервер.
 
-There are two ways to configure it:
+Есть два способа настройки:
 
-### 1. Configure via URL (recommended)
+### 1. Настроить через URL (рекомендуется)
 
-Instead of setting each option step by step, you can set all parameters in a single line using a URL:
+Вместо того чтобы настраивать каждую опцию пошагово, вы можете задать все параметры в одной строке, используя URL:
 
 ```sh
 adguard-cli config set outbound_proxy https://user:pass@host:port
@@ -201,25 +201,25 @@ adguard-cli config set outbound_proxy https://user:pass@host:port
 
 :::info
 
-Supported modes are HTTP, HTTPS, SOCKS4, and SOCKS5.
+Поддерживаемые режимы: HTTP, HTTPS, SOCKS, и SOCKS5.
 
 :::
 
-You can also quickly enable or disable `outbound_proxy`:
+Вы также можете быстро включить или отключить `outbound_proxy`:
 
 ```sh
 adguard-cli config set outbound_proxy false
 ```
 
-Or quickly clear the settings:
+Или быстро очистить настройки:
 
 ```sh
 adguard-cli config set outbound_proxy ""
 ```
 
-### 2. Configure individual parameters
+### 2. Настроить отдельные параметры
 
-The ability to adjust specific parameters is also available:
+Также есть возможность настроить отдельные параметры:
 
 ```sh
 adguard-cli config set outbound_proxy.enabled true
@@ -229,13 +229,13 @@ adguard-cli config set outbound_proxy.username user
 adguard-cli config set outbound_proxy.password pass
 ```
 
-Disable certificate verification for HTTPS proxies:
+Отключить проверку сертификата для HTTPS-прокси:
 
 ```sh
 adguard-cli config set outbound_proxy.trust_any_certificate true
 ```
 
-Enable SOCKS5 proxy for UDP traffic:
+Включить прокси SOCKS5 для UDP-трафика:
 
 ```sh
 adguard-cli config set outbound_proxy.udp_through_socks5_enabled true
@@ -243,65 +243,65 @@ adguard-cli config set outbound_proxy.udp_through_socks5_enabled true
 
 :::note
 
-If your SOCKS5 proxy does not support UDP, connections may fail.
+Если ваш прокси SOCKS5 не поддерживает UDP, соединения могут не работать.
 
 :::
 
-## Per-app AdGuard CLI configuration
+## Настройка AdGuard CLI для каждого приложения
 
-Users often need to enable filtering manually for certain browsers. AdGuard for Linux supports **per-app configuration**, allowing you to apply settings or rules individually to each application instead of system-wide.
+Пользователям часто приходится вручную включать фильтрацию для определённых браузеров. AdGuard для Linux поддерживает **конфигурацию для каждого приложения**, позволяя применять настройки или правила индивидуально к каждому приложению, а не ко всей системе.
 
-For details, refer to the `apps` section in `proxy.yaml`.
+За подробностями обратитесь к разделу `apps` в файле `proxy.yaml`.
 
-A set of pre-configured entries for popular web browsers is included by default in `browsers.yaml`.
+Набор преднастроенных записей для популярных интернет-браузеров включён в файл `browsers.yaml` по умолчанию.
 
-### Checking the current configuration
+### Проверка текущей конфигурации
 
-To view the current `outbound_proxy` configuration, enter:
+Чтобы просмотреть текущую конфигурацию `outbound_proxy`, введите:
 
 ```sh
 adguard-cli config show outbound_proxy
 ```
 
-:::info Compatibility
+:::info Совместимость
 
-Configuring `outbound_proxy` via URL is available starting from AdGuard for Linux v1.1.26 nightly and v1.1 stable release.
+Настройка `outbound_proxy` через URL доступна, начиная с AdGuard для Linux 1.1.26 nightly и стабильной версии 1.1.
 
 :::
 
-## Export and import settings
+## Настройки экспорта и импорта
 
-The export/import functionality allows you to backup your AdGuard CLI configuration and restore it on the same or different system. This includes filters, proxy settings, and other configuration options.
+Функция экспорта и импорта позволяет создать резервную копию конфигурации AdGuard CLI и восстановить её на той же или другой системе. Сюда входят фильтры, настройки прокси-сервера и другие параметры конфигурации.
 
-### Export settings
+### Настройки экспорта
 
-To export current AdGuard CLI settings to a ZIP archive, use:
+Чтобы экспортировать текущие настройки AdGuard CLI в ZIP-архив, используйте следующую команду:
 
 ```sh
 adguard-cli export-settings
 ```
 
-You can specify the output path using the `-o` or `--output` flag. This can be either a specific file path or a directory:
+Путь вывода можно указать с помощью флага `-o` или `--output`. Это может быть путь к конкретному файлу или каталогу:
 
 ```sh
-# Export to a specific file
+# Экспорт в указанный файл
 adguard-cli export-settings -o "/path/to/settings.zip"
 
-# Export to a directory (archive will be created with a standard name)
+# Экспорт в каталог (архив будет создан со стандартным именем)
 adguard-cli export-settings -o "/path/to/directory"
 ```
 
-If no output path is specified, the settings will be exported to the working directory with a standard name. After successful export, the command will display the full path where the archive was created.
+Если путь для сохранения не указан, настройки будут экспортированы в рабочий каталог под стандартным именем. После успешного экспорта команда отобразит полный путь к созданному архиву.
 
-### Import settings
+### Настройки импорта
 
-To import AdGuard CLI settings from a ZIP archive, use:
+Чтобы импортировать настройки AdGuard CLI из ZIP-архива, используйте:
 
 ```sh
 adguard-cli import-settings -i "/path/to/settings.zip"
 ```
 
-The `-i` or `--input` flag is required and specifies the path to the settings archive to import.
+Флаг `-i` или `--input` является обязательным и указывает путь к архиву настроек для импорта.
 
 ## Браузерный помощник AdGuard
 
@@ -311,37 +311,37 @@ The `-i` or `--input` flag is required and specifies the path to the settings ar
 
 ### Как это работает
 
-Браузерный помощник AdGuard — это расширение для браузера. It allows you to quickly manage AdGuard for Linux:
+Браузерный помощник AdGuard — это расширение для браузера. Позволяет быстро управлять приложением AdGuard для Linux:
 
-- Enable or disable protection for a specific website (the toggle under the website name)
+- Включить или отключить защиту для определённого сайта (переключатель под его названием)
 - Приостановить защиту на 30 секунд
 - Отключить защиту (значок паузы в правом верхнем углу)
 - Блокировка рекламы вручную
 - Сообщить о неправильной блокировке
-- Manage HTTPS filtering (the lock icon next to the website name)
+- Управление фильтрацией HTTPS (значок замка рядом с названием веб-сайта)
 
 ### Как установить
 
-To install Native Messaging manifests for browser integration, use:
+Для установки манифестов Native Messaging для интеграции с браузером используйте:
 
 ```sh
 adguard-cli install-browser-integration
 ```
 
-To uninstall the manifests, use:
+Для удаления манифестов используйте:
 
 ```sh
 adguard-cli install-browser-integration --uninstall
 ```
 
-**Install AdGuard Browser Assistant extension**:
+**Установите расширение AdGuard Browser Assistant**:
 
 1. Откройте [страницу Помощника](https://adguard.com/adguard-assistant/overview.html).
 2. Под названием вашего браузера выберите _Установить_.
 3. Установите Помощник из магазина расширений вашего браузера.
 
-:::info Compatibility
+:::info Совместимость
 
-Support for AdGuard Browser Assistant is available starting from AdGuard for Linux v1.4.
+Поддержка AdGuard Browser Assistant доступна начиная с версии AdGuard для Linux 1.4.
 
 :::

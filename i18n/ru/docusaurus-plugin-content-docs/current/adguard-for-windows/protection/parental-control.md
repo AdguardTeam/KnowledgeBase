@@ -5,7 +5,7 @@ sidebar_position: 6
 
 Существует ряд сайтов, к которым дети не должны иметь доступа. _Родительский контроль_ помогает решить эту проблему.
 
-![Parental control \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/parental.png)
+![Родительский контроль \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/parental.png)
 
 При включённом _Родительском контроле_ AdGuard сканирует содержимое сайтов и блокирует те, которые могут быть вредными или неподходящими для детей. Сюда входят изображения и тексты для взрослых, грубые выражения, насилие и материалы, связанные с наркотиками.
 

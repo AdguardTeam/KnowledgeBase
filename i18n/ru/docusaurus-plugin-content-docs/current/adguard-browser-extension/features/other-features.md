@@ -13,42 +13,42 @@ Apart from the main settings of AdGuard Browser Extension, there are several mor
 
 ## Основные {#general}
 
-The _General_ tab contains the main extension settings and lets you control its basic filtering behavior. Here you can allow search ads and [self‑promotion on websites](/general/ad-filtering/search-ads/), enable automatic activation of language-specific filters, set the update interval for the filters, and turn on [protection against phishing and malicious websites](/general/browsing-security/).
+Вкладка «Основные» содержит главные настройки расширения и позволяет управлять его базовым поведением при фильтрации. Здесь можно разрешить поисковую рекламу и [саморекламу на веб-сайтах](/general/ad-filtering/search-ads/), включить автоматическую активацию языковых фильтров, задать интервал обновления фильтров и включить [защиту от фишинга и вредоносных веб-сайтов](/general/browsing-security/).
 
 ![General settings \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/general_settings.png)
 
-You can also save your current configuration and quickly apply it to another browser or device. To do this, click _Share settings_: the extension will generate a special link and a QR code that contain your current settings. You can either copy the link and open it in a browser, or scan the QR code on a device with AdGuard to open the link directly in the app. You will then see a prompt to apply the shared configuration so that you can restore the same setup after reinstalling your browser or on a new device.
+Вы также можете сохранить текущую конфигурацию и быстро применить её в другом браузере или на другом устройстве. Для этого нажмите _Поделиться настройками_: расширение сгенерирует специальную ссылку и QR-код, содержащие ваши текущие настройки. Вы можете скопировать ссылку и открыть её в браузере, либо отсканировать QR-код на устройстве с AdGuard, чтобы открыть ссылку непосредственно в приложении. Затем появится запрос на применение общей конфигурации, чтобы вы могли восстановить те же настройки после переустановки браузера или на новом устройстве.
 
-If needed, you can also share this link with other people or attach it to a support request so the team can see your exact configuration.
+При необходимости вы также можете поделиться этой ссылкой с другими людьми или прикрепить её к запросу в службу поддержки, чтобы наша команда могла увидеть вашу точную конфигурацию.
 
-In addition, you can still export your settings to a .json file by clicking _Export settings_ and import them via the _Import settings_ option. This makes it easy to switch between different configuration profiles or move them between browsers.
+Кроме того, вы по-прежнему можете экспортировать свои настройки в файл .json, нажав _Экспортировать настройки_, и импортировать их с помощью опции _Импортировать настройки_. Это позволяет легко переключаться между различными профилями конфигурации или переносить их между браузерами.
 
-## Additional settings {#misc}
+## Дополнительные настройки {#misc}
 
-The _Additional settings_ section contains various settings that are related to the ad-blocking process and usability.
+Раздел _Дополнительные настройки_ содержит набор настроек, связанных с блокировкой рекламы и удобством использования приложения.
 
-![Additional settings \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/additional_settings.png)
+![Дополнительные настройки \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/additional_settings.png)
 
 Enabling _Use optimized filters_ activates lightweight versions of the ad-blocking rules. It focuses only on the most popular filters to save internet traffic and system memory, which is ideal for mobile browsing.
 
-You can invert the _Allowlist_ will unblock ads on all websites by default, except for the specific domains you manually add to your list
+Вы можете инвертировать _список разрешенных сайтов_, чтобы по умолчанию разблокировать рекламу на всех сайтах, за исключением тех доменов, которые вы добавите в свой список вручную.
 
-You can also add the AdGuard item to the browser’s context menu, enable the display of the number of blocked ads on the AdGuard icon, and toggle notifications about extension updates.
+Вы также можете добавить пункт AdGuard в контекстное меню браузера, включить отображение количества заблокированной рекламы на иконке AdGuard и переключить уведомления об обновлениях расширения.
 
-Additionally, this section lets you enable notifications about the AdGuard app, open the _Filtering log_, clear the statistics of blocked ads and trackers, or reset the settings.
+Кроме того, в этой вкладке вы можете включить уведомления о приложении AdGuard, открыть _Журнал фильтрации_, очистить статистику заблокированной рекламы и трекеров или сбросить настройки.
 
-Besides, you can opt to help us with the development of filters by sending the statistics on applied rules: which ones are triggered, on which websites, and how often. This option is disabled by default as we do not collect user data without consent. Yet, if you enable it, all data will be strictly anonymized.
+Кроме того, вы можете помочь нам в разработке фильтров, прислав статистику по применяемым правилам: какие из них срабатывают, на каких сайтах и как часто. Эта опция отключена по умолчанию, так как мы не собираем данные пользователей без их согласия. Еесли вы включите её, все данные будут строго анонимными.
 
-You can also choose to help us improve the extension by sending us anonymized usage data. This includes the names of the screens you interact with, the names of the buttons you click, and session identifiers. These insights help us understand where users run into friction, refine the experience, and make the extension faster and easier to use. The _Send anonymized usage data_ option is disabled by default. If you enable it, all data will be strictly anonymized and used only internally. It will never be shared with third parties.
+Вы также можете помочь нам улучшить расширение, отправив анонимные данные об использовании. Это включает названия страниц, с которыми вы взаимодействуете, названия кнопок, на которые вы нажимаете, и идентификаторы сессий. Эти данные помогают нам понять, где пользователи сталкиваются с трудностями, улучшить пользовательский опыт и сделать расширение быстрее и проще в использовании. Функция _Отправлять анонимные данные об использовании_ отключена по умолчанию. Если Вы включите её, все данные будут строго анонимизированы и использоваться исключительно внутри компании. Она никогда не будет передана третьим лицам.
 
 :::note
 
-The _Send anonymized usage data_ option can also be enabled on the post-installation page in Chromium-based browsers.
+Опция _Отправлять анонимные данные об использовании_ также может быть включена на странице после установки в браузерах на базе Chromium.
 
 :::
 
-## About {#about}
+## О программе {#about}
 
-In the _About_ section, you can find information about the current version, links to the Privacy policy, and a link to the repository of the Browser Extension on GitHub.
+В разделе _О программе_ можно найти информацию о версии, ссылки на Политику конфиденциальности и репозиторий расширения для браузера на GitHub.
 
-![About \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/about.png)
+![О \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/about.png)

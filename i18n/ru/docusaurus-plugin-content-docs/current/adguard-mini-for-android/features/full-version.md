@@ -54,6 +54,6 @@ If you already have an AdGuard license or previously bought a subscription on Go
 
 1. Go to _Settings_ → _License_ and tap _Already purchased?_
 2. Choose one of the options:
-   - Log in
+   - Войти в аккаунт
    - Restore from Google Play
    - Enter your activation code
