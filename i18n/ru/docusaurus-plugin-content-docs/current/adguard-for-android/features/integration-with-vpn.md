@@ -11,7 +11,7 @@ sidebar_position: 8
 
 :::info
 
-To use _Integration with AdGuard VPN_, both apps — AdGuard for Android and AdGuard VPN for Android — must be updated to their latest versions. Otherwise, the Integration mode will not be available
+Чтобы использовать _Интеграцию с AdGuard VPN_, оба приложения — AdGuard для Android и AdGuard VPN для Android — должны быть обновлены до последних версий. В противном случае режим интеграции будет недоступен.
 
 :::
 

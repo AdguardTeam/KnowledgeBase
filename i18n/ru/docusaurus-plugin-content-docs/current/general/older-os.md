@@ -1,49 +1,49 @@
 ---
-title: Installing AdGuard on older OS versions
+title: Установка AdGuard на старых версиях ОС
 sidebar_position: 10
 ---
 
-If your device runs an older operating system, you may not be able to install the latest version of AdGuard. If this is the case, you can download an earlier, compatible version of the app using the links below.
+Если на вашем устройстве установлена устаревшая операционная система, возможно, вы не сможете установить последнюю версию AdGuard. В этом случае вы можете скачать более раннюю совместимую версию приложения по ссылкам ниже.
 
 :::note
 
-Older versions of the app may not include the latest features and may no longer receive updates.
+В более старых версиях приложения могут отсутствовать новейшие функции, и они могут больше не получать обновления.
 
 :::
 
 ## Android
 
-AdGuard Ad Blocker for Android and Android TV require **Android 9 or later**.
+Для AdGuard для Android и Android TV требуется **Android 9 или более поздняя версия**.
 
-If your device runs an older Android version, you can install an earlier version of the app:
+Если на вашем устройстве установлена более старая версия Android, вы можете установить более раннюю версию приложения:
 
 - https://agrd.io/android-older-version
 
-Download the `.apk` file and install the app as usual.
+Скачайте файл `.apk` и установите приложение как обычно.
 
 :::note
 
-To install the `.apk` file, you may need to allow [installation from unknown sources](https://adguard.com/kb/adguard-for-android/installation/#installation) in your Android settings.
+Чтобы установить файл `.apk`, возможно, потребуется разрешить [установку из неизвестных источников](https://adguard.com/kb/adguard-for-android/installation/#installation) в настройках Android.
 
 :::
 
 ## iOS
 
-AdGuard Ad Blocker requires **iOS 15.4 or later**.
+Для работы блокировщика рекламы AdGuard требуется **iOS 15.4 или более поздней версии**.
 
 :::note
 
-Apple does not allow installing older app versions manually. If your device runs an older iOS version, AdGuard may not be available for installation.
+Apple не позволяет вручную устанавливать более старые версии приложений. Если на вашем устройстве установлена более старая версия iOS, установка AdGuard может быть недоступна.
 
 :::
 
 ## macOS
 
-Starting with AdGuard for Mac v2.18 beta, the minimum supported system version is **macOS 12 Monterey**.
+Начиная с AdGuard для Mac версии 2.18 beta, минимальная поддерживаемая версия системы — **macOS 12 Monterey**.
 
-If your Mac runs an older version of macOS, install one of the following releases:
+Если на вашем Mac установлена более старая версия macOS, установите один из следующих выпусков:
 
-- macOS 10.9 and older (64-bit only)
+- macOS 10.9 и более ранние версии (только 64-разрядные)
 https://agrd.io/macos-10-9
 
 - macOS 10.12
@@ -55,13 +55,13 @@ https://agrd.io/macos-10-13-10-14
 - macOS 10.15–11
 https://agrd.io/macos-10-15-11
 
-Download the `dmg` file and install the app as usual.
+Скачайте файл `dmg` и установите приложение как обычно.
 
 ## Windows
 
-Starting with AdGuard for Windows v8.0 requires **Windows 10 or later**.
+Начиная с версии 8.0, AdGuard для Windows требует **Windows 10 или более позднюю версию**.
 
-If you are using an older Windows version, you can install one of the following releases:
+Если вы используете более старую версию Windows, вы можете установить один из следующих выпусков:
 
 - Windows XP
 https://agrd.io/windows-xp
@@ -69,38 +69,38 @@ https://agrd.io/windows-xp
 - Windows 7
 https://agrd.io/windows-7
 
-- Windows 8 and 8.1
+- Windows 8 и 8.1
 https://agrd.io/windows-8-8-1
 
-Download the `.exe` file and install the app as usual.
+Скачайте файл `.exe` и установите приложение как обычно.
 
-## AdGuard Mini for Mac (formerly AdGuard for Safari)
+## AdGuard Mini для Mac (ранее AdGuard для Safari)
 
-AdGuard Mini for Mac requires **Safari 15 or later (macOS 12 Monterey)**.
+Для работы AdGuard Mini для Mac требуется **Safari 15 или более поздней версии (macOS 12 Monterey)**.
 
-If your device cannot run a newer Safari version, try installing beta builds of AdGuard Mini through TestFlight:
+Если ваше устройство не поддерживает более новую версию Safari, попробуйте установить бета-версии AdGuard Mini через TestFlight:
 
-- AdGuard Mini on TestFlight
+- AdGuard Mini в TestFlight
 https://agrd.io/adguard_for_safari_testflight
 
 :::note
 
-TestFlight builds are available for a limited time.
+Сборки TestFlight доступны в течение ограниченного времени.
 
 :::
 
-If your system uses an older Safari version, you can try installing one of the earlier releases:
+Если в вашей системе используется более ранняя версия Safari, попробуйте установить один из предыдущих выпусков:
 
-- AdGuard for Safari v1.11.24
+- AdGuard для Safari v1.11.24
 https://agrd.io/safari_release
 
-- AdGuard for Safari v1.3.3
+- AdGuard для Safari v1.3.3
 https://agrd.io/safari-1-3-3
 
-- AdGuard for Safari v1.4.1
+- AdGuard для Safari v1.4.1
 https://agrd.io/safari-1-4-1
 
-- AdGuard for Safari v1.5.2
+- AdGuard для Safari v1.5.2
 https://agrd.io/safari-1-5-2
 
-Older Safari versions may not support modern content blocking API. If possible, we recommend updating your browser or operating system to the latest version supported by your device.
+Старые версии Safari могут не поддерживать современный API блокировки контента. Если возможно, рекомендуем обновить браузер или операционную систему до последней версии, поддерживаемой вашим устройством.

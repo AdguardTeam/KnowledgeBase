@@ -15,7 +15,7 @@ AdGuard также фильтрует HTTPS-трафик, поскольку б�
 
 Вы можете оставить все настройки как есть, отключить фильтрацию и маршрутизацию или настроить их вручную для каждого приложения. Также вам доступна статистика приложений.
 
-![App stats \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/app_management/stats_app.png)
+![Статистика приложения \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/app_management/stats_app.png)
 
 ## Как работает фильтрация и маршрутизация приложений в AdGuard для Windows v8.0
 

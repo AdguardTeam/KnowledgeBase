@@ -3,7 +3,7 @@ title: Лицензия
 sidebar_position: 2
 ---
 
-![License \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/settings/licenses.png)
+![Лицензия \*mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/settings/licenses.png)
 
 Вкладка _Лицензия_ содержит сведения о вашей текущей лицензии. Здесь вы можете:
 

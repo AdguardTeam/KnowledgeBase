@@ -11,7 +11,7 @@ _Защита от фишинга_ надёжно защищает от вред
 
 Подробнее о том, как работает эта защита, читайте в нашей статье [Защита от фишинга и вредоносных программ](/general/browsing-security).
 
-![Browsing security \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/browsing.png)
+![Защита от фишинга \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/browsing.png)
 
 В разделе _Защита от фишинга_ вы можете:
 

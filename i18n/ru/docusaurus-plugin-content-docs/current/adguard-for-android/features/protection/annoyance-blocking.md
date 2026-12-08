@@ -15,4 +15,4 @@ sidebar_position: 3
 
 _Annoyance blocking_ is a section of the app where you can choose which categories of irritating elements to block. The toggle next to its name turns all of them on or off at once. Each option below is a separate filter: you can enable only the ones you need.
 
-![Annoyance blocking \*mobile_border](https://cdn.adtidy.org/blog/new/lwujvannoyance.png)
+![Блокировка раздражителей \*mobile_border](https://cdn.adtidy.org/blog/new/lwujvannoyance.png)
