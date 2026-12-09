@@ -1,5 +1,5 @@
 ---
-title: How to debug rules in the MV3 extension
+title: Отладка правил в AdGuard для Chrome MV3
 sidebar_position: 2
 ---
 
@@ -58,7 +58,7 @@ In the [AdGuard Browser Extension MV3](/adguard-browser-extension/mv3-version), 
 3. For Opera, run `yarn dev opera-mv3` instead — the built extension will
    be located in the `./build/dev/opera-mv3` directory.
 
-4. The built extension will be located in the directory:
+4. Собранное расширение будет находиться в каталоге:
 
    ```bash
    ./build/dev/chrome-mv3
@@ -68,15 +68,15 @@ In the [AdGuard Browser Extension MV3](/adguard-browser-extension/mv3-version), 
 
 1. Включите режим разработчика:
 
-   ![Developer mode \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/developer_mode.png)
+   ![Режим разработчика](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/developer_mode.png)
 
 2. Нажмите _Загрузить распакованное_:
 
-   ![Load unpacked \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/load_unpacked.png)
+   ![Загрузить нераспакованное](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/load_unpacked.png)
 
 3. Выберите каталог расширения и нажмите _Выбрать_:
 
-   ![Select \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/select.png)
+   ![Выбрать](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/select.png)
 
 Готово!
 
@@ -98,4 +98,4 @@ In the [AdGuard Browser Extension MV3](/adguard-browser-extension/mv3-version), 
 
 4. Перезагрузите расширение в браузере:
 
-   ![Reload extension \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/reload_extension.png)
+   ![Перезагрузка расширения](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/reload_extension.png)

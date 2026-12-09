@@ -15,7 +15,7 @@ sidebar_position: 3
 
 ### Совместимость с основным приложением
 
-If you got into the habit of using our previous [AdGuard Ad Blocker extension](/adguard-browser-extension/compatibility), you might like the solution that we have developed for the new Browser Assistant.
+Если вы привыкли пользоваться нашим предыдущим [расширением «Антибаннер AdGuard»](/adguard-browser-extension/compatibility), вам может понравиться решение, которое мы разработали для нового Браузерного помощника.
 
 Справочная информация:
 
@@ -29,7 +29,7 @@ If you got into the habit of using our previous [AdGuard Ad Blocker extension](/
 
 У нового Браузерного помощника есть своя вкладка в настройках AdGuard для Windows, наряду с Защитой от трекинга, Защитой от фишинга, Родительским контролем и другими. Там вы найдёте ссылку для загрузки расширения для вашего браузера по умолчанию. Кроме того, там можно установить флажок для включения прежней версии Помощника.
 
-![Settings \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/browser-assistant/browser-assistant.png)
+![Настройки \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/browser-assistant/browser-assistant.png)
 
 ## Предыдущая версия Помощника
 
@@ -43,4 +43,4 @@ If you got into the habit of using our previous [AdGuard Ad Blocker extension](/
 
 Если вы хотите установить Браузерный Помощник для своего браузера по умолчанию, вы можете сделать это прямо из настроек приложения. Однако у вас также есть возможность установить его для других браузеров.
 
-Браузерный помощник AdGuard доступен для всех популярных браузеров: Chrome, Firefox, Edge, Opera и Яндекс. To install the one you need (or many, it is not prohibited but even encouraged), go to [our website](https://adguard.com/adguard-assistant/overview.html), click the browser icon and then the _Install_ button. Вот и всё!
+Браузерный помощник AdGuard доступен для всех популярных браузеров: Chrome, Firefox, Edge, Opera и Яндекс. Чтобы установить нужный вам браузер (или несколько — это не запрещается, а даже приветствуется), перейдите на [наш сайт](https://adguard.com/adguard-assistant/overview.html), нажмите на значок браузера, а затем — кнопку _Установка_. Вот и всё!

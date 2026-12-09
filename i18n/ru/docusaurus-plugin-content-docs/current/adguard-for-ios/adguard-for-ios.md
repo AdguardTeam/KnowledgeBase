@@ -5,7 +5,7 @@ sidebar_position: 1
 
 - [Функции](/adguard-for-ios/features/features.md)
 
-  Main features and settings available in AdGuard for iOS
+  Основные функции и настройки, доступные в AdGuard для iOS
 
 - [Установка](/adguard-for-ios/installation.md)
 

@@ -11,7 +11,7 @@ sidebar_position: 1
 
 - [Функции](/adguard-for-mac/features/features.md)
 
-  Main features and settings available in AdGuard for Mac
+  Основные функции и настройки, доступные в AdGuard для Mac
 
 - [Установка](/adguard-for-mac/installation.md)
 

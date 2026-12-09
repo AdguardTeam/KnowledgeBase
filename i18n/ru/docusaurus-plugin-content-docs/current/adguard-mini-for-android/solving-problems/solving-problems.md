@@ -9,10 +9,10 @@ This page is about AdGuard Mini for Android, which safeguards Samsung Browser an
 
 :::
 
-Here are some problems you may encounter and workarounds, as well as guides and instructions you may need:
+Вот некоторые проблемы, с которыми вы можете столкнуться, а также обходные пути и инструкции, которые вам могут понадобиться.
 
 - [Filtering doesn’t work and ads aren’t blocked](/adguard-mini-for-android/solving-problems/filtering-doesn't-work.md)
-- [DNS protection won’t turn on](/adguard-mini-for-android/solving-problems/dns-protection-doesn't-work.md)
+- [DNS-защита не включается](/adguard-mini-for-android/solving-problems/dns-protection-doesn't-work.md)
 - [Protection stops when the app is in the background](/adguard-mini-for-android/solving-problems/protection-stops-in-background.md)
 - [How to collect logs in AdGuard Mini for Android](/adguard-mini-for-android/solving-problems/collect-logs.md)
 - [How to report incorrect blocking](/adguard-mini-for-android/solving-problems/report-problems.md)

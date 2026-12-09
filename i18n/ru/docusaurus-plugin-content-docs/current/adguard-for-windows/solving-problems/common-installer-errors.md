@@ -27,7 +27,7 @@ sidebar_position: 7
 
 - Удалите некоторые программы или ненужные файлы с вашего диска, на который вы пытались установить AdGuard.
 
-- Download, install, and run [AdwCleaner](https://www.bleepingcomputer.com/download/adwcleaner/), a free piece of software by Malwarebytes. Помимо прочего, он очистит вашу систему от файлов, оставшихся после неправильно удалённых программ. Это освободит место на диске.
+- Загрузите, установите и запустите [AdwCleaner](https://www.bleepingcomputer.com/download/adwcleaner/), бесплатный инструмент от Malwarebytes. Помимо прочего, он очистит вашу систему от файлов, оставшихся после неправильно удалённых программ. Это освободит место на диске.
 
 - Перезагрузите компьютер. Иногда временные файлы могут занимать много места на диске, и перезагрузка компьютера — самый надёжный способ избавиться от них.
 
@@ -63,7 +63,7 @@ sidebar_position: 7
 
 - Выберите другую папку установки. Возможно, что у текущей папки есть ограничения доступа. Также удостоверьтесь, что не выбрали внешний или виртуальный жёсткий диск.
 
-- Uninstall AdGuard using our special [uninstall tool](/archive/adguard-for-windows/installation#advanced) and then repeat the installation.
+- Удалите AdGuard с помощью нашего специального [инструмента удаления](/archive/adguard-for-windows/installation#advanced), а затем повторите установку.
 
 - Запустите и пройдите перерегистрацию службы установщика Microsoft. На это потребуется некоторое время.
 
@@ -99,7 +99,7 @@ sidebar_position: 7
 
 - Проверьте, установлен ли AdGuard на вашем компьютере. Вы можете сделать это, нажав клавишу *Win* и введя ***AdGuard***.
 
-- Может быть, у вас остались файлы от предыдущей установки AdGuard. Uninstall AdGuard using our special [uninstall tool](/archive/adguard-for-windows/installation#advanced) and then repeat the installation.
+- Может быть, у вас остались файлы от предыдущей установки AdGuard. Удалите AdGuard с помощью нашего специального [инструмента удаления](/archive/adguard-for-windows/installation#advanced), а затем повторите установку.
 
 ### Другие ошибки {#other}
 

@@ -3,7 +3,7 @@ title: Как активировать лицензию
 sidebar_position: 3
 ---
 
-Чтобы активировать лицензию, перейдите в раздел *Лицензия* вашего продукта AdGuard и найдите поле *Войти* или кнопку *Активировать*. Для входа используйте электронную почту и пароль от вашего аккаунта AdGuard. If you don’t have an account yet, you will be offered to create one.
+Чтобы активировать лицензию, перейдите в раздел *Лицензия* вашего продукта AdGuard и найдите поле *Войти* или кнопку *Активировать*. Для входа используйте электронную почту и пароль от вашего аккаунта AdGuard. Если у вас ещё нет аккаунта, вам будет предложено создать его.
 
 :::note
 
@@ -11,7 +11,7 @@ sidebar_position: 3
 
 :::
 
-Alternatively, you can use a [license key (activation code)](../what-is#license-key) to activate the license.
+Кроме того, для активации лицензии можно использовать [лицензионный ключ](../what-is#license-key).
 
 **Ниже вы можете ознакомиться с пошаговыми инструкциями по активации для каждой платформы.**
 
@@ -19,7 +19,7 @@ Alternatively, you can use a [license key (activation code)](../what-is#license-
 
 To activate a license you already have, open the menu (⋮) in the upper right corner of the *License* screen and click *Already purchased?*.
 
-![License screen *border](https://cdn.adtidy.org/content/kb/ad_blocker/general/already_purchased_license.png)
+![Экран лицензии *border](https://cdn.adtidy.org/content/kb/ad_blocker/general/already_purchased_license.png)
 
 You can also click *Already purchased?* on the trial-expiration screen the app shows when the trial ends.
 
@@ -49,78 +49,78 @@ Then choose one of the two options:
 
 1. На экране истёкшей лицензии нажмите *Активировать*.
 
-    ![Expired license screen *mobile_border](https://cdn.adtidy.org/blog/new/o9bhtexpired-screen.png)
+    ![Экран с просроченной лицензией *mobile_border](https://cdn.adtidy.org/blog/new/o9bhtexpired-screen.png)
 
-    Alternatively, click the gear icon in the AdGuard menu, then click *License*.
+    Либо нажмите на значок шестерёнки в меню AdGuard, а затем нажмите *Лицензия*.
 
-    ![Preferences *border](https://cdn.adtidy.org/blog/new/xuyqmpreferences.png)
+    ![Настройки *border](https://cdn.adtidy.org/blog/new/xuyqmpreferences.png)
 
-1. In the opened window, click *Activate*.
+1. В открывшемся окне нажмите *Активировать*.
 
-    ![License screen *border](https://cdn.adtidy.org/blog/new/8rbc8license-screen.png)
+    ![Экран лицензии *border](https://cdn.adtidy.org/blog/new/8rbc8license-screen.png)
 
-1. Activate your license using your preferred method. If the license is bound to your email address, click *AdGuard Account* or select a social network associated with this email address. Alternatively, enter your license key.
+1. Активируйте лицензию удобным для вас способом. Если лицензия привязана к вашей почте, нажмите *Аккаунт AdGuard* или выберите социальную сеть, связанную с этой почтой. Активировать лицензию можно и с помощью ключа.
 
-    ![Activating a license *border](https://cdn.adtidy.org/blog/new/tws3jkactivate-license.png)
+    ![Активация лицензии *border](https://cdn.adtidy.org/blog/new/tws3jkactivate-license.png)
 
 ### Активация AdGuard для Android
 
-1. Tap *Settings*, then select *License*.
+1. Нажмите *Настройки*, затем выберите *Лицензия*.
 
-    ![Settings screen *mobile_border](https://cdn.adtidy.org/blog/new/sbdcysettings.png)
+    ![Экран настроек *mobile_border](https://cdn.adtidy.org/blog/new/sbdcysettings.png)
 
-1. Tap *Activate license*.
+1. Нажмите *Активировать лицензию*.
 
-    ![License screen *mobile_border](https://cdn.adtidy.org/blog/new/04fs1license-screen.png)
+    ![Экран лицензии *mobile_border](https://cdn.adtidy.org/blog/new/04fs1license-screen.png)
 
-1. Activate your license using your preferred method. If the license is bound to your email address, tap *Continue with email* or select a social network associated with this email address. Alternatively, enter your license key.
+1. Активируйте лицензию удобным для вас способом. Если лицензия привязана к вашей почте, нажмите *Войти с помощью почты* или выберите социальную сеть, связанную с ней. Активировать лицензию можно и с помощью ключа.
 
-    ![Activating a license *mobile_border](https://cdn.adtidy.org/blog/new/sbxttactivate-license.png)
+    ![Активация лицензии *mobile_border](https://cdn.adtidy.org/blog/new/sbxttactivate-license.png)
 
 ### Активация AdGuard для iOS
 
-1. Tap *Settings*, then select *License*.
+1. Нажмите *Настройки*, затем выберите *Лицензия*.
 
-    ![Settings screen *mobile_border](https://cdn.adtidy.org/blog/new/uf8f1fsettings.png)
+    ![Экран настроек *mobile_border](https://cdn.adtidy.org/blog/new/uf8f1fsettings.png)
 
-1. Tap **Log in** in the upper right corner of the screen
+1. Нажмите **Войти** в правом верхнем углу экрана
 
-    ![Purchase screen *mobile_border](https://cdn.adtidy.org/blog/new/10j5bhpurchase-page.png)
+    ![Экран покупки *mobile_border](https://cdn.adtidy.org/blog/new/10j5bhpurchase-page.png)
 
-1. Use your email address or social media account to activate your license.
+1. Войдите через почту или аккаунт в соцсетях, чтобы активировать лицензию.
 
-    ![Login screen *mobile_border](https://cdn.adtidy.org/blog/new/prnjdlogin-page.png)
+    ![Экран входа *mobile_border](https://cdn.adtidy.org/blog/new/prnjdlogin-page.png)
 
 ### Активация AdGuard Mini для Mac
 
-1. Click AdGuard Mini icon in the menu bar.
+1. Нажмите на иконку AdGuard Mini в строке меню.
 
-    ![AdGuard Mini in the menu bar](https://cdn.adtidy.org/content/kb/ad_blocker/mini_mac/mini-tray-icon.png)
+    ![AdGuard Mini в строке меню](https://cdn.adtidy.org/content/kb/ad_blocker/mini_mac/mini-tray-icon.png)
 
-2. Click the settings icon.
+2. Нажмите на иконку настроек.
 
-    ![Settings icon *mobile](https://cdn.adtidy.org/content/kb/ad_blocker/mini_mac/settings-in-tray-menu.png)
+    ![Иконка настроек *mobile](https://cdn.adtidy.org/content/kb/ad_blocker/mini_mac/settings-in-tray-menu.png)
 
-3. Go to *License*.
+3. Перейдите на вкладку *Лицензия*.
 
-    ![Go to License](https://cdn.adtidy.org/content/kb/ad_blocker/mini_mac/click-license.png)
+    ![Перейдите на вкладку Лицензия](https://cdn.adtidy.org/content/kb/ad_blocker/mini_mac/click-license.png)
 
-4. Open the menu (⋮) in the upper right corner and click *Already purchased?*.
+4. Откройте меню (⋮) в правом верхнем углу и нажмите *Уже купили?*.
 
-    ![Click already purchased](https://cdn.adtidy.org/content/kb/ad_blocker/mini_mac/kebab-menu.png)
+    ![Нажмите «Уже купили»](https://cdn.adtidy.org/content/kb/ad_blocker/mini_mac/kebab-menu.png)
 
-5. You will see the available activation options:
+5. Вы увидите доступные варианты активации:
 
-    ![Activation options](https://cdn.adtidy.org/content/kb/ad_blocker/mini_mac/already-purchased-options-license.png)
+    ![Варианты активации](https://cdn.adtidy.org/content/kb/ad_blocker/mini_mac/already-purchased-options-license.png)
 
-    - **Log in**
+    - **Войти в аккаунт**
 
-      Log in to your AdGuard account that has a valid license in it.
+      Войдите в свой аккаунт AdGuard, где есть действующая лицензия.
 
-    - **Restore from App Store**
+    - **Восстановить из App Store**
 
-      Use a license that you have previously bought through the App Store.
+      Используйте лицензию, которую вы ранее купили через App Store.
 
-    - **Enter activation code**
+    - **Ввести код активации**
 
-      Enter your activation code.
+      Введите код активации.

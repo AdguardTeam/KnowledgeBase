@@ -9,23 +9,23 @@ sidebar_position: 2
 
 :::
 
-Чтобы фильтровать HTTPS-трафик и эффективно блокировать рекламу и трекеры, AdGuard генерирует специальный (и уникальный) корневой сертификат и устанавливает его в системное хранилище. You can learn more about why a certificate is required by reading [this article](/general/https-filtering/what-is-https-filtering).
+Чтобы фильтровать HTTPS-трафик и эффективно блокировать рекламу и трекеры, AdGuard генерирует специальный (и уникальный) корневой сертификат и устанавливает его в системное хранилище. Подробнее о том, почему сертификат обязательно требуется, вы можете узнать в [этой статье](/general/https-filtering/what-is-https-filtering).
 
 Обычно браузеры доверяют сертификату AdGuard после его добавления в системное хранилище сертификатов в процессе установки. Но в некоторых случаях этого недостаточно, и вы можете столкнуться с предупреждениями или ошибками. Чаще всего это происходит в браузерах на базе Firefox, таких как Mozilla Firefox, PaleMoon, Waterfox и т. д., или в Яндекс Браузере.
 
 Вот некоторые распространённые проблемы:
 
-- [_Potential Security Risk_ error in Firefox-based browsers](#potential-security-risk-error-in-firefox-based-browsers)
-- [Yandex.Browser certificate warning](#yandexbrowser-certificate-warning)
-- [Non-official add-ons don’t update in Firefox-based browsers](#non-official-add-ons-dont-update-in-firefox-based-browsers)
+- [Ошибка _«Потенциальная угроза безопасности»_ в браузерах на базе Firefox](#potential-security-risk-error-in-firefox-based-browsers)
+- [Предупреждение о сертификате Яндекс.Браузера](#yandexbrowser-certificate-warning)
+- [Неофициальные дополнения не обновляются в браузерах на базе Firefox](#non-official-add-ons-dont-update-in-firefox-based-browsers)
 
-## _Potential Security Risk_ error in Firefox-based browsers
+## Ошибка _«Потенциальная угроза безопасности»_ в браузерах на базе Firefox
 
-![Security risk error](https://cdn.adtidy.org/public/Adguard/kb/en/certificate/cert_error_en.png)
+![Ошибка, связанная с риском для безопасности](https://cdn.adtidy.org/public/Adguard/kb/en/certificate/cert_error_en.png)
 
-Старые версии FireFox, а также браузеры на их основе, не доверяют сертификатам из системного хранилища, а только сертификатам из своего локального хранилища. Начиная с v68, FireFox доверяет системным сертификатам, но вы всё равно можете столкнуться с ошибкой «Соединение ненадёжно». If something like this happens, first try to click the _Reinstall Certificate_ button — you will find it in the _Network_ tab.
+Старые версии FireFox, а также браузеры на их основе, не доверяют сертификатам из системного хранилища, а только сертификатам из своего локального хранилища. Начиная с v68, FireFox доверяет системным сертификатам, но вы всё равно можете столкнуться с ошибкой «Соединение ненадёжно». Если произойдёт нечто подобное, сначала попробуйте нажать кнопку _Переустановить сертификат_ — она находится на вкладке _Сеть_.
 
-![Reinstall Certificate](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/reinstall.jpg)
+![Переустановить сертификат](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/reinstall.jpg)
 
 Если это не помогло, следуйте инструкциям по ручному добавлению сертификата AdGuard в хранилище FireFox.
 
@@ -33,33 +33,33 @@ sidebar_position: 2
 
 1. Запустите AdGuard.
 
-2. Go to [https://local.adguard.org/cert](https://local.adguard.org/cert) and click the _Download_ button. The browser should start downloading **cert.cer** file.
+2. Перейдите на страницу [https://local.adguard.org/cert](https://local.adguard.org/cert) и нажмите кнопку _Скачать_. Браузер должен начать загрузку файла **cert.cer**.
 
    :::note
 
-   You can also open the download page by clicking the link via the AdGuard app at _Settings → Network → HTTPS filtering_.
+   Вы также можете открыть страницу загрузки, нажав ссылку в приложении AdGuard в разделе _Настройки → Сеть → Фильтрация HTTPS_.
 
    :::
 
-   ![Certificate settings](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/link.jpeg)
+   ![Настройки сертификата](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/link.jpeg)
 
-3. Open your browser and then open _Settings_.
+3. Откройте браузер, а затем откройте _Настройки_.
 
-4. Go to _Privacy & Security_ tab.
+4. Перейдите на вкладку _Приватность и защита_.
 
-5. Scroll down to _Certificates_ and click the _View Certificates_ button.
+5. Прокрутите вниз до раздела _Сертификаты_ и нажмите кнопку _Просмотр сертификатов_.
 
    ![View certificates window](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/import1.jpeg)
 
-6. Select _Authorities_ tab.
+6. Выберите вкладку _Центры сертификации_.
 
-7. Click _Import..._.
+7. Нажмите _Импорт..._.
 
    ![Certificate settings — import](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/import2.jpeg)
 
-8. Browse the downloaded **cert.cer** file and click _Open_.
+8. Найдите загруженный файл **cert.cer** и нажмите _Открыть_.
 
-9. Check the _Trust this CA to identify websites_ box and then click _OK_.
+9. Установите флажок _Доверять этому центру сертификации при идентификации веб-сайтов_, а затем нажмите _ОК_.
 
    ![Certificate settings — checkbox](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/cert_checkbox.jpg)
 
@@ -79,9 +79,9 @@ sidebar_position: 2
 
 ### Как решить проблему
 
-The easiest way is to click the **Go to site** button. Это заставит Яндекс Браузер запомнить сертификат AdGuard как доверенный хотя бы на время. Скорее всего, вам больше не придётся видеть это сообщение, но вполне возможно, что оно будет время от времени появляться по каким-то другим причинам. In such cases, simply press the same button again _(make sure it is AdGuard's certificate!)_.
+Самый простой способ — нажать кнопку **Перейти на сайт**. Это заставит Яндекс Браузер запомнить сертификат AdGuard как доверенный хотя бы на время. Скорее всего, вам больше не придётся видеть это сообщение, но вполне возможно, что оно будет время от времени появляться по каким-то другим причинам. В таких случаях просто нажмите ту же кнопку ещё раз _(убедитесь, что это сертификат AdGuard!)_.
 
-Disabling the HTTPS filtering in AdGuard will also prevent Yandex.Browser from showing this message again, but it comes with a big price: all ads that are loaded by HTTPS (including **Yandex's own ads**) will show up — on such websites as YouTube, Facebook, Instagram, and many more. Мы настоятельно не рекомендуем делать это, если вы хотите сохранить высокое качество блокировки рекламы.
+Отключение фильтрации HTTPS в AdGuard также предотвратит повторное появление этого сообщения в Яндекс.Браузере, но за это придётся заплатить высокую цену: вся реклама, загружаемая по HTTPS (включая **собственную рекламу Яндекса**), будет отображаться на таких сайтах, как YouTube, Facebook, Instagram и многих других. Мы настоятельно не рекомендуем делать это, если вы хотите сохранить высокое качество блокировки рекламы.
 
 ## Неофициальные расширения не обновляются в браузерах на базе Firefox
 
