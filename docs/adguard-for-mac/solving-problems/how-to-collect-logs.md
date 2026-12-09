@@ -17,7 +17,7 @@ Data and files provided in logs are processed in accordance with the [AdGuard Pr
 
 To diagnose problems you may encounter while using AdGuard for Mac, our support team may need the app’s log files. These files record errors and other events that occur in the application. This article explains how to change the logging level, collect the logs, and send them to support.
 
-AdGuard for Mac offers two logging levels: *Default* and *Debug*. Default logs are easy to collect and normally they are enough, but sometimes our support team needs Debug logs to identify and fix the problem. *Debug* logging level slows the app down, so it should only be enabled for as long as it takes to reproduce the issue.
+AdGuard for Mac offers two logging levels: *Default* and *Debug*. Default logs are usually sifficient and easy to collect, but sometimes our support team needs debug logs to track down and fix a problem. Debug logging slows the app down, so only enable it while reproducing the issue.
 
 :::note
 
@@ -35,7 +35,7 @@ For less complex issues, the logs the app collects at the *Default* level may be
 
 1. Save the archive and send it to [support@adguard.com](mailto:support@adguard.com), describing the problem.
 
-## Debug logs {#debug-logs}
+## Collecting debug logs {#debug-logs}
 
 1. Open AdGuard, click the gear icon, and select *Advanced*.
 
@@ -61,13 +61,10 @@ For less complex issues, the logs the app collects at the *Default* level may be
 
 If you’d rather track your issue on GitHub:
 
-1. Go to the [AdGuard for Mac GitHub repo](https://github.com/AdguardTeam/AdguardForMac/issues) and click *New issue*.
-
-1. Send the log file to [devteam@adguard.com](mailto:devteam@adguard.com). Include the time of the bug and attach a link to your issue or its number (it appears as #number next to the title).
-    Alternatively, you can upload the log file to Google Drive and send it to [devteam@adguard.com](mailto:devteam@adguard.com). Add the file link to your GitHub issue.
+Go to the [AdGuard for Mac GitHub repo](https://github.com/AdguardTeam/AdguardForMac/issues) and click *New issue*. Then send the archive to [devteam@adguard.com](mailto:devteam@adguard.com). Include the time of the bug and a link to your issue (or its number). Alternatively, upload the archive to Google Drive and add the link to your issue.
 
 :::note
 
-AdGuard is committed to protecting your privacy. We strictly follow our [Privacy Policy](https://adguard.com/privacy.html) and do not collect any private information about users. Before sending your logs to the support team, please review the file as it may contain additional information that you don't want to share. If it contains such personal information, we recommend that you delete it first.
+AdGuard is committed to protecting your privacy. We strictly follow our [Privacy Policy](https://adguard.com/privacy/mac.html) and do not collect any private information about users. Before sending your logs to the support team, please review the file as it may contain additional information that you don’t want to share. If it contains such personal information, we recommend that you delete it first.
 
 :::
