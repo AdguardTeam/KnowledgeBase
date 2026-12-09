@@ -2492,7 +2492,7 @@ Use `@@` to negate `$removeheader`:
 - `@@||example.org^$removeheader` negates **all** `$removeheader` rules for URLs that match `||example.org^`.
 - `@@||example.org^$removeheader=header` negates the rule with `$removeheader=header` for any request matching `||example.org^`.
 
-`$removeheader` rules can also be disabled by `$document` and `$urlblock` exception rules. But basic exception rules without modifiers will not do that. For example, `@@||example.com^` will not disable `$removeheader=p` for requests to `example.com`, but `@@||example.com^$urlblock` will.
+`$removeheader` rules can also be disabled by `$document` and `$urlblock` exception rules. But basic exception rules without modifiers will not do that. For example, `@@||example.com^` will not disable `$removeheader=p` for requests to `example.com`, but `@@||example.com^$urlblock` will. A `$removeheader` rule with `$important` that outranks the exception still applies; an exception that also has `$important` outranks it in turn, for example, `@@||example.com^$document,important`.
 
 :::note
 
@@ -2755,7 +2755,7 @@ $removeparam=/^(utm_content|utm_campaign|utm_referrer)=/
 
 With these rules, specified UTM parameters will be removed from any request save for requests to `example.org`.
 
-`$removeparam` rules can also be disabled by `$document` and `$urlblock` exception rules. But basic exception rules without modifiers do not do that. For example, `@@||example.com^` will not disable `$removeparam=p` for requests to **example.com**, but `@@||example.com^$urlblock` will.
+`$removeparam` rules can also be disabled by `$document` and `$urlblock` exception rules. But basic exception rules without modifiers do not do that. For example, `@@||example.com^` will not disable `$removeparam=p` for requests to **example.com**, but `@@||example.com^$urlblock` will. A `$removeparam` rule with `$important` that outranks the exception still applies; an exception that also has `$important` outranks it in turn, for example, `@@||example.com^$document,important`.
 
 ##### `$removeparam` modifier limitations {#removeparam-modifier-limitations}
 
