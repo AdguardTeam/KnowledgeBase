@@ -5218,7 +5218,7 @@ An absolute URL from the same origin is allowed from any folder.
 
 An absolute `file:` URL target is a local source. It follows the same containment rule: the ad blocker resolves it inside the directory of the file that contains the directive, and ignores a target outside this directory without downloading it. A `file:` target is resolved only when the filter itself is loaded from a `file:` URL. In a filter that is loaded from another URL, the ad blocker ignores the include without a request.
 
-A scheme-less target whose first path segment has the `userinfo@host` shape, for example `user:pass@example.org/path/includedfile.txt`, is invalid. The ad blocker rejects it with an error before it reads a file or makes a request. The error hides the username and the password. The query and the fragment are not part of the path, so a colon and an at sign in them are ignored. Both `/` and `\` separate path segments here. A colon in a later path segment is not userinfo, so `sub/file:name@2x.txt` stays a path. An at sign without a userinfo colon also stays a path, for example `file@2x.txt`. An absolute Windows path stays a path, for example `C:\filters\include.txt`, and the same target is ignored for a URL origin. A drive-relative path such as `C:file@2x.txt` is rejected because it has the userinfo shape.
+A scheme-less target whose first path segment has the `userinfo@host` shape, for example `user:pass@example.org/path/includedfile.txt`, is invalid. The ad blocker rejects it with an error before it reads a file or makes a request. The error hides the username and the password. The username can contain an at sign, for example `email@example.com:secret@example.org/path/includedfile.txt`, and the last at sign separates the userinfo component from the host. A colon that follows the first `?` or `#` is not a userinfo separator, so `file@2x.txt?u=a:b@c` stays a path. A password can contain `?` or `#`, so a colon before the last at sign is still userinfo, for example `email@example.com:2024#Secret1@example.org/path/includedfile.txt` is rejected and redacted. Both `/` and `\` separate path segments here. A colon in a later path segment is not userinfo, so `sub/file:name@2x.txt` stays a path. An at sign without a userinfo colon also stays a path, for example `file@2x.txt`. An absolute Windows path stays a path, for example `C:\filters\include.txt`, and the same target is ignored for a URL origin. A drive-relative path such as `C:file@2x.txt` is rejected because it has the userinfo shape.
 
 If an included file inside this directory is not found or unavailable, the whole filter update should fail.
 
@@ -5268,6 +5268,7 @@ Filter URL: `https://example.org/path/filter.txt`
 !
 ! Invalid (scheme-less userinfo):
 !#include user:pass@example.org/path/includedfile.txt
+!#include email@example.com:secret@example.org/path/includedfile.txt
 ```
 
 #### Conditions {#conditions-directive}
