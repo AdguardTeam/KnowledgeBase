@@ -25,9 +25,9 @@ sidebar_position: 1
 
   Совместимость Браузерного расширения AdGuard с десктопными приложениями AdGuard
 
-- [AdGuard Browser Extension MV3](/adguard-browser-extension/mv3-version/)
+- [Браузерное расширение AdGuard для Chrome MV3](/adguard-browser-extension/mv3-version/)
 
-  MV3 versions of the AdGuard Browser Extension for Chrome, Microsoft Edge, and Opera
+  Отдельное Браузерное расширение AdGuard, совместимое с API Manifest V3
 
 - [Защищённые страницы](/adguard-browser-extension/protected-pages)
 

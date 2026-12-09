@@ -13,10 +13,15 @@ AdGuard — один из лидеров на рынке программ для
 - [AdGuard для Android](/adguard-for-android/features/protection/ad-blocking)
 - [AdGuard для iOS](/adguard-for-ios/features/safari-protection)
 
-Но мы также разрабатываем и поддерживаем бесплатные расширения для всех популярных браузеров:
+For browsers, we offer lightweight apps and extensions with free core features and a paid full version:
+
+- [AdGuard Mini for Android](/adguard-mini-for-android/)
+- [AdGuard Mini for Mac](/adguard-mini-for-mac/)
+
+We also maintain free browser extensions for all popular browsers:
 
 - [Браузерное расширение AdGuard](/adguard-browser-extension/availability)
-- [AdGuard для Safari](/archive/adguard-for-safari/features/general)
+- [AdGuard for Safari](/archive/adguard-for-safari/) — legacy, replaced by AdGuard Mini for Mac
 
 ## Не только блокировка рекламы
 

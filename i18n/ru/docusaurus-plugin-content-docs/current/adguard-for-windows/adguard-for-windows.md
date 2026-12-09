@@ -29,7 +29,7 @@ AdGuard для Windows — это простой в использовании �
 
 - [Installation](/adguard-for-windows/installation.md)
 
-  Installation, removal, and system requirements for AdGuard for Windows
+  Установка, удаление и системные требования AdGuard для Windows
 
 - [Solving problems](/adguard-for-windows/solving-problems/solving-problems.md)
 

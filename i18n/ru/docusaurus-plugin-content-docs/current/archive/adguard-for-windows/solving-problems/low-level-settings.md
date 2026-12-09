@@ -13,13 +13,13 @@ sidebar_position: 7
 
 :::caution
 
-Mindlessly changing _Advanced Settings_ can potentially cause problems with the performance of AdGuard, may break the Internet connection or compromise your security and privacy. Вносить изменения в эти настройки следует только в том случае, если вы уверены в том, что делаете, или если об этом вас попросила наша служба поддержки.
+Изменение _Расширенных настроек_ может вызвать проблемы с производительностью AdGuard, нарушить подключение к интернету или поставить под угрозу вашу безопасность и конфиденциальность. Вносить изменения в эти настройки следует только в том случае, если вы уверены в том, что делаете, или если об этом вас попросила наша служба поддержки.
 
 :::
 
 ## Как перейти к Расширенным настройкам
 
-To go to _Advanced settings_, in the main windows click _Settings → General Settings_ and scroll down to _Advanced Settings_. Alternatively, select _Advanced → Advanced settings..._ in the tray menu.
+Чтобы перейти к _Расширенным настройкам_, в главном окне нажмите _Настройки → Общие настройки_ и прокрутите вниз до раздела _Расширенные настройки_. Либо выберите _Дополнительно → Расширенные настройки..._ в меню области уведомлений.
 
 ## Расширенные настройки
 
@@ -31,7 +31,7 @@ To go to _Advanced settings_, in the main windows click _Settings → General Se
 
 ### Использовать Encrypted Client Hello
 
-У каждого зашифрованного интернет-соединения есть незашифрованная часть. Это самый первый пакет, который содержит имя сервера, к которому вы подключаетесь. Технология Encrypted Client Hello должна решить эту проблему и зашифровать последний бит незашифрованной информации. To benefit from it, enable the _Use Encrypted Client Hello_ option. Она использует локальный DNS-прокси для поиска ECH-конфигурации для домена. Если она найдена, пакет Client Hello будет зашифрован.
+У каждого зашифрованного интернет-соединения есть незашифрованная часть. Это самый первый пакет, который содержит имя сервера, к которому вы подключаетесь. Технология Encrypted Client Hello должна решить эту проблему и зашифровать последний бит незашифрованной информации. Чтобы воспользоваться этой функцией, включите параметр _Использовать зашифрованный Client Hello_. Она использует локальный DNS-прокси для поиска ECH-конфигурации для домена. Если она найдена, пакет Client Hello будет зашифрован.
 
 ### Проверять прозрачность сертификатов сайтов
 
@@ -59,7 +59,7 @@ To go to _Advanced settings_, in the main windows click _Settings → General Se
 
 ### Автоматически перехватывать URL-адрес фильтра
 
-Enable this feature if you want AdGuard to automatically intercept filter subscription URLs (i.e. `abp:subscribe` and alike) and to open a custom filter installation dialog.
+Включите эту функцию, если хотите, чтобы AdGuard автоматически перехватывал URL-адреса подписок на фильтры (например, `abp:subscribe` и аналогичные) и открывал диалоговое окно установки пользовательского фильтра.
 
 ### Фильтровать HTTP/3
 
@@ -67,9 +67,9 @@ Enable this feature if you want AdGuard to automatically intercept filter subscr
 
 **Ограничения**:
 
-- Chrome-based browsers do not accept user certificates, so HTTP/3 filtering is not supported in them.
+- Браузеры на базе Chrome не принимают пользовательские сертификаты, поэтому фильтрация HTTP/3 в них не поддерживается.
 - Браузеры на базе Firefox ведут себя аналогично по умолчанию, но вы можете установить параметр `network.http.http3.disable_when_third_party_roots_found` в `about:config` в значение `false`, чтобы разрешить пользовательские сертификаты для HTTP/3.
-- Safari supports HTTP/3 filtering without additional configuration.
+- Safari поддерживает фильтрацию HTTP/3 без дополнительной настройки.
 
 ### Использовать драйвер в режиме перенаправления
 
@@ -79,7 +79,7 @@ Enable this feature if you want AdGuard to automatically intercept filter subscr
 
 ### Открывать главное окно при запуске системы
 
-Включите эту опцию, чтобы главное окно AdGuard открывалось при каждом запуске системы. This setting, which doesn't affect whether the actual filtering service is launched or not, is located in _Settings → General Settings_.
+Включите эту опцию, чтобы главное окно AdGuard открывалось при каждом запуске системы. Этот параметр, который не влияет на то, запускается ли фактически служба фильтрации, находится в разделе _Настройки → Основные настройки_.
 
 ### Включать фильтрацию при запуске системы
 
@@ -87,7 +87,7 @@ Enable this feature if you want AdGuard to automatically intercept filter subscr
 
 :::note
 
-Before v7.12, the AdGuard service started in filtering mode by default (even if the _Launch AdGuard at system start-up_ was disabled). Если вас устраивало прежнее поведение, включите эту опцию.
+До версии 7.12 служба AdGuard по умолчанию запускалась в режиме фильтрации (даже если параметр _Запускать AdGuard при старте системы_ был отключен). Если вас устраивало прежнее поведение, включите эту опцию.
 
 :::
 
@@ -97,11 +97,11 @@ Before v7.12, the AdGuard service started in filtering mode by default (even if 
 
 ### Не фильтровать указанные диапазоны IP-адресов
 
-If you don't want AdGuard to filter particular subnets, enable this feature and specify the IP ranges in the CIDR notation (e.g. 98.51.100.14/24) in the **IP ranges excluded from filtering** section below.
+Если вы не хотите, чтобы AdGuard фильтровал определённые подсети, включите эту функцию и укажите диапазоны IP-адресов в формате CIDR (например, 98.51.100.14/24) в разделе **Диапазоны IP-адресов, исключённые из фильтрации** ниже.
 
 ### Включить запись HAR
 
-This option should be enabled **only for debugging purposes**. Если включить эту опцию, AdGuard создаст файл в формате HAR 1.2 с информацией обо всех отфильтрованных HTTP-запросах. Этот файл можно проанализировать с помощью приложения Fiddler. Обратите внимание, что это может значительно замедлить просмотр веб-страниц.
+Этот параметр следует включать **только в целях отладки**. Если включить эту опцию, AdGuard создаст файл в формате HAR 1.2 с информацией обо всех отфильтрованных HTTP-запросах. Этот файл можно проанализировать с помощью приложения Fiddler. Обратите внимание, что это может значительно замедлить просмотр веб-страниц.
 
 ### Добавлять пробел к обычному HTTP-запросу
 
@@ -112,32 +112,32 @@ GET /foo/bar/ HTTP/1.1
 Host: example.org
 ```
 
-will be converted to
+будет преобразовано в
 
 ```text
 GET  /foo/bar/ HTTP/1.1
 Host:example.org
 ```
 
-This option is only applied when the _Protect from DPI_ Stealth mode option is enabled.
+Этот параметр применяется только если включён параметр скрытого режима _Защита от DPI_.
 
 ### Настроить размер фрагментации начального пакета TLS
 
-Specifies the size of the TCP packet fragmentation, avoiding deep packet inspection. This option only affects secured (HTTPS) traffic.
+Определяет размер фрагментации TCP-пакета, позволяя избежать глубокой проверки пакетов. Этот параметр влияет только на защищённый трафик (HTTPS).
 
 If this option is enabled, AdGuard splits the initial TLS packet (the Client Hello packet) into two parts: the first one has the specified length and the second one has the rest, up to the length of the whole initial TLS packet.
 
-Valid values: 1–1500. Если указан недопустимый размер, будет использоваться значение, установленное системой. This option is only applied when the _Protect from DPI_ Stealth mode option is enabled.
+Valid values: 1–1500. Если указан недопустимый размер, будет использоваться значение, установленное системой. Этот параметр применяется, только если включён параметр скрытого режима _Защита от DPI_.
 
 ### Размер фрагмента обычного HTTP-запроса
 
-Настраивает размер фрагментации HTTP-запроса. This option only affects plain HTTP traffic. If this option is enabled, AdGuard splits the initial packet into two parts: the first one has the specified length and the second one has the rest, up to the length of the whole original packet.
+Настраивает размер фрагментации HTTP-запроса. Этот параметр влияет только на обычный HTTP-трафик. Если эта опция включена, AdGuard разделяет исходный пакет на две части: первая имеет указанную длину, а вторая содержит оставшиеся данные до полной длины исходного пакета.
 
-Valid values: 1–1500. Если указан недопустимый размер, будет использоваться значение, установленное системой. This option is only applied when the _Protect from DPI_ Stealth mode option is enabled.
+Valid values: 1–1500. Если указан недопустимый размер, будет использоваться значение, установленное системой. Этот параметр применяется, только если включён параметр скрытого режима _Защита от DPI_
 
 ### Показывать QUIC
 
-Allows displaying the QUIC protocol records in the filtering log. For blocked requests only.
+Позволяет отображать записи протокола QUIC в логе фильтрации. For blocked requests only.
 
 ### Включить поддержку активности TCP
 
@@ -149,27 +149,27 @@ Here you can specify an idle time period, in seconds, before sending a keepalive
 
 :::note
 
-This setting only works when the _Enable TCP keepalive_ option is enabled.
+Этот параметр работает, только если включена опция _Включить поддержку активности TCP-соединения_.
 
 :::
 
 ### Тайм-аут ожидания TCP
 
-Here you can specify time in seconds before sending another keepalive probe to an unresponsive peer. If 0 is specified, the value selected by the system will be used.
+Здесь можно указать время в секундах перед отправкой следующего контрольного пакета keepalive не отвечающему узлу. If 0 is specified, the value selected by the system will be used.
 
 :::note
 
-This setting only works when the _Enable TCP keepalive_ option is enabled.
+Этот параметр работает, только если включена опция _Включить поддержку активности TCP-соединения_.
 
 :::
 
 ### Блокировать Java
 
-Some websites and web services still support Java Plug-Ins. The API that serves as the basis for Java plug-ins has serious security vulnerabilities. You can disable such plug-ins for security purposes. Nevertheless, even if you decide to use _Block Java_ option, JavaScript will still be enabled.
+Некоторые веб-сайты и веб-сервисы по-прежнему поддерживают модули Java. API, служащий основой для подключаемых модулей Java, имеет серьёзные уязвимости. В целях безопасности такие плагины можно отключить. Тем не менее, даже если вы решите использовать параметр _Блокировать Java_, JavaScript всё равно останется включённым.
 
 ### Время ожидания ответа DNS-сервера
 
-Here you can specify the time in milliseconds that AdGuard will wait for the response from the selected DNS server before resorting to fallback. If you don’t fill in this field or enter an invalid value, the value of 5000 will be used.
+Здесь можно указать время в миллисекундах, в течение которого AdGuard будет ожидать ответа от выбранного DNS-сервера, прежде чем использовать резервный сервер. Если вы не заполните это поле или введёте недопустимое значение, будет использовано значение 5000.
 
 ### Использовать HTTP/3 для DNS-over-HTTPS
 
@@ -177,7 +177,7 @@ Enables HTTP/3 for DNS-over-HTTPS upstreams to accelerate connection if the sele
 
 ### Использовать резервные upstream DNS-серверы
 
-Normal queries will be redirected to the fallback upstream if all DNS requests to the selected upstreams fail.
+Обычные запросы будут перенаправлены на резервный вышестоящий сервер, если все DNS-запросы к выбранным вышестоящим серверам завершатся неудачей.
 
 ### Выполнять запросы к upstream DNS-серверам параллельно
 
@@ -185,15 +185,15 @@ All upstreams will be queried in parallel and the first response is returned. Si
 
 ### Всегда отвечать на неудачные DNS-запросы
 
-If address resolving failed on each of the forwarded upstreams, as well as on the fallback domains, then the response to the DNS request will be `SERVFAIL`.
+Если разрешить адрес не удалось ни на одном из вышестоящих DNS-серверов, на которые был перенаправлен запрос, а также в резервных доменах, ответом на DNS-запрос будет `SERVFAIL`.
 
 ### Включить фильтрацию зашифрованных DNS-запросов
 
-AdGuard will redirect secure DNS requests to the local DNS proxy, in addition to plain DNS requests.
+AdGuard будет перенаправлять защищённые DNS-запросы на локальный DNS-прокси в дополнение к обычным DNS-запросам.
 
 ### Режим блокировки для правил hosts
 
-Here you can select the way AdGuard will respond to domains blocked by DNS rules based on [hosts rule syntax](https://adguard-dns.io/kb/general/dns-filtering-syntax/#etc-hosts-syntax).
+Здесь можно выбрать, как AdGuard будет отвечать на запросы к доменам, заблокированным правилами DNS на основе [синтаксиса правил hosts](https://adguard-dns.io/kb/general/dns-filtering-syntax/#etc-hosts-syntax).
 
 - Ответ ошибкой «Refused»
 - Ответ ошибкой «NxDomain»
@@ -201,7 +201,7 @@ Here you can select the way AdGuard will respond to domains blocked by DNS rules
 
 ### Режим блокировки для правил adblock
 
-Here you can select the way AdGuard will respond to domains blocked by DNS rules based on [adblock-style syntax](https://adguard-dns.io/kb/general/dns-filtering-syntax/#adblock-style-syntax).
+Здесь вы можете выбрать, как AdGuard будет отвечать на запросы к доменам, заблокированным правилами DNS на основе [синтаксиса в стиле Adblock](https://adguard-dns.io/kb/general/dns-filtering-syntax/#adblock-style-syntax).
 
 - Ответ ошибкой «Refused»
 - Ответ ошибкой «NxDomain»
@@ -209,11 +209,11 @@ Here you can select the way AdGuard will respond to domains blocked by DNS rules
 
 ### Пользовательский IPv4-адрес
 
-If Custom IP address is selected in Blocking mode for hosts rules or Blocking mode for adblock-style rules, this IP address will be returned in response to blocked A requests. If none are specified, AdGuard will reply with the default Refused error.
+Если в параметре «Режим блокировки для правил хостов» или «Режим блокировки для правил в стиле Adblock» выбран вариант «Пользовательский IP-адрес», этот IP-адрес будет возвращаться в ответ на заблокированные A-запросы. Если ни один из них не указан, AdGuard ответит ошибкой Refused по умолчанию.
 
 ### Пользовательский IPv6-адрес
 
-If Custom IP address is selected in Blocking mode for hosts rules or Blocking mode for adblock-style rules, this IP address will be returned in response to blocked AAAA requests. If none are specified, AdGuard will reply with the default "Refused" error.
+Если в параметре «Режим блокировки для правил хостов» или «Режим блокировки для правил в стиле Adblock» выбран вариант «Пользовательский IP-адрес», этот IP-адрес будет возвращаться в ответ на заблокированные AAAA-запросы. Если ни один из них не указан, AdGuard ответит ошибкой Refused по умолчанию.
 
 ### Fallback-серверы
 
@@ -225,17 +225,17 @@ Here you can specify an alternate DNS server to which a DNS request will be rero
 
 ### Блокировать ECH
 
-If enabled, AdGuard strips Encrypted Client Hello parameters from responses.
+Если этот параметр включён, AdGuard удаляет параметры Encrypted Client Hello из ответов.
 
 ### Список пользовательских резервных (fallback) серверов
 
-If you want AdGuard to use custom fallback servers, list them in this section, one per line.
+Если вы хотите, чтобы AdGuard использовал пользовательские резервные серверы, укажите их в этом разделе (по одному в каждой строке).
 
 ### Список пользовательских bootstrap-адресов
 
-A bootstrap is an intermediate DNS server used to get the IP address of the secure DNS server you chose earlier in _DNS protection_. Such a "middle ground" is needed when using protocols that denote the server address by letters (such as DNS-over-TLS, for example). In this case, the bootstrap acts as a translator, transforming the letters into numbers your system can understand.
+Bootstrap-сервер — это промежуточный DNS-сервер, используемый для получения IP-адреса защищённого DNS-сервера, который вы ранее выбрали в разделе _Защита DNS_. Такой «компромиссный вариант» необходим при использовании протоколов, в которых адрес сервера обозначается буквами (например, DNS-over-TLS). В этом случае Bootstrap-сервер выступает в роли транслятора, преобразуя буквы в числа, понятные вашей системе.
 
-By default, the system DNS resolver is used, and the initial bootstrap request is made through port 53. If this does not suit you, list here the IP addresses of the DNS servers that will be used to determine the address of the encrypted DNS server in the top-to-bottom order. The specified IP addresses will be applied in the order listed. If you specify invalid addresses, or no addresses at all, the system IPs will be used.
+По умолчанию используется системный DNS-резолвер, а первоначальный запрос выполняется через порт 53. Если это вам не подходит, перечислите здесь IP-адреса DNS-серверов, которые будут использоваться для определения адреса зашифрованного DNS-сервера, в порядке сверху вниз. Указанные IP-адреса будут применяться в перечисленном порядке. Если вы укажете недопустимые адреса или не укажете ни одного адреса, будут использоваться системные IP-адреса.
 
 ### DNS-исключения
 
