@@ -26,7 +26,7 @@ AdGuard checks folder access **only for your system default browser**. Consequen
 1. Open _Files & Folders_
 
    - via AdGuard Setup Assistant upon first launch: on the Browser Assistant installation screen, click _Allow Access…_. You’ll be taken directly to the _Files & Folders_ section
-     ![AdGuard Setup Assistant](https://cdn.adtidy.org/content/kb/ad_blocker/mac/setup-assistant-new.png)
+    ![AdGuard Setup Assistant](https://cdn.adtidy.org/content/kb/ad_blocker/mac/setup-assistant-new.png)
    - via the AdGuard main window:
      - click _Allow access to your browser folder for the Assistant_ at the bottom → _Assistant_ → _Allow Access…_. This prompt only appears if the Assistant was installed at least once and access is currently denied for your default browser. It permanently disappears after the first click. If you don’t see it, use the Preferences option below.
      - or click the gear icon in the top-right corner → _Preferences…_ → _Assistant_ → _Allow Access…_
@@ -36,7 +36,7 @@ AdGuard checks folder access **only for your system default browser**. Consequen
    | ![AdGuard popup](https://cdn.adtidy.org/content/kb/ad_blocker/mac/adguard-popup.png) | ![AdGuard settings](https://cdn.adtidy.org/content/kb/ad_blocker/mac/adguard-settings-new.png) |
 
    - via _System Settings_ → _Privacy & Security_ → _Files & Folders_
-     ![System Settings](https://cdn.adtidy.org/content/kb/ad_blocker/mac/system-settings-new.png)
+    ![System Settings](https://cdn.adtidy.org/content/kb/ad_blocker/mac/system-settings-new.png)
 2. Find _AdGuard_ in the list and click it to expand the dropdown
 3. Locate the browser (for example, Chrome or Brave) and turn on the toggle next to it
 
@@ -67,4 +67,4 @@ Granting _Full Disk Access_ is a last-resort measure: we strongly recommend tryi
 
 1. Open _System Settings_ → _Privacy & Security_ → _Full Disk Access_
 2. Find _AdGuard_ in the list and turn on the toggle
-   ![Full Disk Access](https://cdn.adtidy.org/content/kb/ad_blocker/mac/full-disk-access-new.png)
+![Full Disk Access](https://cdn.adtidy.org/content/kb/ad_blocker/mac/full-disk-access-new.png)

@@ -1,5 +1,5 @@
 ---
-title: How to back up and restore AdGuard settings
+title: Как создать резервную копию и восстановить настройки AdGuard
 sidebar_position: 3
 ---
 
@@ -9,67 +9,67 @@ sidebar_position: 3
 
 :::
 
-When you update or uninstall AdGuard for Windows, the app automatically creates a backup of your settings in `C:\ProgramData\Adguard\Backups` as a ZIP file with a name like `adguard_settings_7.22.5008.0-08-04-2025-13_42_15.276.zip`. You can use this backup to restore your settings after reinstalling AdGuard.
+При обновлении или удалении AdGuard для Windows приложение автоматически создаёт резервную копию ваших настроек в папке `C:\ProgramData\Adguard\Backups` в виде ZIP-файла с именем наподобие `adguard_settings_7.22.5008.0-08-04-2025-13_42_15.276.zip`. Вы можете использовать эту резервную копию, чтобы восстановить настройки после переустановки AdGuard.
 
-If AdGuard couldn’t transfer your settings to a new version, it will show a message offering to import the saved backup or keep the default settings.
+Если AdGuard не сможет перенести ваши настройки в новую версию, появится сообщение с предложением импортировать сохранённую резервную копию или оставить настройки по умолчанию.
 
-![Failed to transfer settings \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/solving_problems/failed_to_transfer_settings.png)
+![Не удалось перенести настройки \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/solving_problems/failed_to_transfer_settings.png)
 
-## How to export and import settings manually {#export-import}
+## Как экспортировать и импортировать настройки вручную {#export-import}
 
-You don’t have to wait for an automatic backup — you can create a settings file at any time and import it later. In AdGuard for Windows, open _Settings_ and go to the _App settings_ tab. Click the three-dot menu in the top right corner.
+Вам не нужно ждать автоматического резервного копирования — вы можете в любой момент создать файл настроек и импортировать его позже. В AdGuard для Windows откройте _Настройки_ и перейдите на вкладку _Настройки приложения_. Нажмите на меню с тремя точками в правом верхнем углу.
 
-![Settings \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/solving_problems/settings_export_import.png)
+![Настройки \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/solving_problems/settings_export_import.png)
 
-- **Export settings** — saves your settings (filters, custom rules, DNS configuration, and app preferences) to an `.adg` file. Choose a location and save the file.
-- **Import settings** — restores settings from a previously exported `.adg` file. After importing, AdGuard will prompt you to restart the app to apply the changes.
+- **Экспорт настроек** — сохраняет ваши настройки (фильтры, пользовательские правила, конфигурацию DNS и параметры приложения) в файл `.adg`. Выберите расположение и сохраните файл.
+- **Импорт настроек** — восстанавливает настройки из ранее экспортированного файла `.adg`. После импорта AdGuard предложит перезапустить приложение, чтобы применить изменения.
 
-## How to restore settings after reinstalling AdGuard v8 {#reinstall-v8}
+## Как восстановить настройки после переустановки AdGuard v8 {#reinstall-v8}
 
-If you’ve uninstalled AdGuard v8.0 (for example, to fix a corrupted installation) and want to reinstall it with your previous settings:
+Если вы удалили AdGuard v8.0 (например, чтобы исправить повреждённую установку) и хотите переустановить его с прежними настройками:
 
-1. Before reinstalling, locate the backup ZIP file in `C:\ProgramData\Adguard\Backups`. Copy it to a safe location outside `C:\ProgramData\Adguard`, such as your Desktop — the folder will be cleaned during reinstallation.
+1. Перед переустановкой найдите резервный ZIP-файл в папке `C:\ProgramData\Adguard\Backups`. Скопируйте его в безопасное место за пределами папки `C:\ProgramData\Adguard`, например на рабочий стол. Во время переустановки эта папка будет очищена.
 
-2. Install AdGuard v8.0 again.
+2. Снова установите AdGuard v8.0.
 
-3. Exit AdGuard from the system tray to stop filtering.
+3. Чтобы остановить фильтрацию, завершите работу AdGuard через системный трей.
 
-4. Extract the contents of the backup ZIP file.
+4. Извлеките содержимое ZIP-файла резервной копии.
 
-5. Replace the following files with the ones from the backup:
+5. Замените следующие файлы файлами из резервной копии:
 
-   - `adguard.db` → `C:\ProgramData\Adguard` — main settings database, including filters and custom rules
-   - `agflm_dns.db` → `C:\ProgramData\Adguard\FLM` — DNS filter database
-   - `agflm_standard.db` → `C:\ProgramData\Adguard\FLM` — standard filter database
+   - `adguard.db` → `C:\ProgramData\Adguard` — основная база данных настроек, включая фильтры и пользовательские правила
+   - `agflm_dns.db` → `C:\ProgramData\Adguard\FLM` — база данных DNS-фильтров
+   - `agflm_standard.db` → `C:\ProgramData\Adguard\FLM` — стандартная база данных фильтров
 
-6. Запустите AdGuard. Your previous settings, filters, and custom rules will be restored.
+6. Запустите AdGuard. Ваши предыдущие настройки, фильтры и пользовательские правила будут восстановлены.
 
-## How to switch back to v7 after updating to v8.0 {#switch-back-v7}
+## Как вернуться к версии 7 после обновления до версии 8.0 {#switch-back-v7}
 
-AdGuard for Windows v8.0 introduces significant changes. If you find the new interface uncomfortable or encounter issues, you can switch back to version 7.
+В AdGuard для Windows версии 8.0 внесены значительные изменения. Если новый интерфейс покажется вам неудобным или возникнут проблемы, вы можете вернуться к версии 7.
 
-1. After upgrading to v8, open the folder `C:\ProgramData\Adguard\Backups` and find a ZIP file with a name similar to `adguard_settings_7.22.5008.0-08-04-2025-13_42_15.276.zip`.
+1. После обновления до версии 8 откройте папку `C:\ProgramData\Adguard\Backups` и найдите ZIP-файл с именем, похожим на `adguard_settings_7.22.5008.0-08-04-2025-13_42_15.276.zip`.
 
-2. Copy this ZIP file somewhere outside `C:\ProgramData\Adguard`, for example, to your Desktop. This is important because the folder will be cleaned during the next step.
+2. Скопируйте этот ZIP-файл в расположение за пределами папки `C:\ProgramData\Adguard`, например на рабочий стол. Это важно, поскольку на следующем этапе папка будет очищена.
 
-3. Uninstall v8.0 via _Settings_ → _Apps_ → _Installed apps_. In the uninstaller dialog, check the box to remove all user settings and data so that no v8 leftovers remain.
+3. Удалите версию 8.0 через _Параметры_ → _Приложения_ → _Установленные приложения_. В диалоговом окне деинсталлятора установите флажок, чтобы удалить все пользовательские настройки и данные, не оставив никаких компонентов версии 8.
 
-   ![Uninstall \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/solving_problems/uninstall.png)
+   ![Удаление \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/solving_problems/uninstall.png)
 
    :::note
 
-   For step-by-step instructions, see [How to uninstall AdGuard for Windows](/adguard-for-windows/installation#uninstall).
+   Пошаговые инструкции см. в статье [Как собрать логи AdGuard](/adguard-for-windows/installation#uninstall).
 
    :::
 
 4. [Install AdGuard for Windows v7.22.10](https://agrd.io/adguardforwindows7).
 
-5. Exit version 7 from the system tray to stop filtering.
+5. Закройте версию 7 через системный трей, чтобы отключить фильтрацию.
 
-6. Extract the contents of the ZIP file from step 2 and replace the following files:
+6. Извлеките содержимое ZIP-файла из шага 2 и замените следующие файлы:
 
-   - `adguard.db` → `C:\ProgramData\Adguard` — main settings database, including filters and custom rules
-   - `agflm_dns.db` → `C:\ProgramData\Adguard\FLM` — DNS filter database
-   - `agflm_standard.db` → `C:\ProgramData\Adguard\FLM` — standard filter database
+   - `adguard.db` → `C:\ProgramData\Adguard` — основная база данных настроек, включая фильтры и пользовательские правила
+   - `agflm_dns.db` → `C:\ProgramData\Adguard\FLM` — база данных DNS-фильтров
+   - `agflm_standard.db` → `C:\ProgramData\Adguard\FLM` — стандартная база данных фильтров
 
-7. Запустите AdGuard. Version 7 will start with your previous settings restored.
+7. Запустите AdGuard. Версия 7 запустится с восстановленными предыдущими настройками.

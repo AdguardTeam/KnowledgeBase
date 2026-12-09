@@ -11,7 +11,7 @@ sidebar_position: 3
 
 :::note
 
-Data and/or files provided in logs are processed in accordance with [the AdGuard Privacy Policy](https://adguard.com/en/privacy.html).
+Данные и/или файлы, предоставленные в логах, обрабатываются в соответствии с [Политикой конфиденциальности AdGuard](https://adguard.com/en/privacy.html).
 
 :::
 
@@ -19,13 +19,13 @@ Data and/or files provided in logs are processed in accordance with [the AdGuard
 
 :::note
 
-AdGuard стремится защищать вашу конфиденциальность. We strictly follow our [Privacy Policy](https://adguard.com/privacy/windows.html) and do not collect any private information about users. Перед отправкой логов в поддержку проверьте, не содержит ли файл дополнительную информацию, которую вы не хотите передавать. Если в файле осталась личная информация, рекомендуем удалить её.
+AdGuard стремится защищать вашу конфиденциальность. Мы строго соблюдаем нашу [Политику конфиденциальности](https://adguard.com/privacy/windows.html) и не собираем никакой личной информации о пользователях. Перед отправкой логов в поддержку проверьте, не содержит ли файл дополнительную информацию, которую вы не хотите передавать. Если в файле осталась личная информация, рекомендуем удалить её.
 
 :::
 
-### Debug logs {#debug-logs}
+### Журналы отладки {#debug-logs}
 
-1. Откройте настройки AdGuard. Go to the _General Settings_ section, scroll down to the bottom of the screen, and switch the _Logging Level_ to _Debug_.
+1. Откройте настройки AdGuard. Перейдите в раздел _Основные настройки_, прокрутите вниз до конца экрана и переключите _Уровень логирования_ на _Отладка_.
 
    ![Debug logging level \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/adg-logs-1.png)
 
@@ -33,21 +33,21 @@ AdGuard стремится защищать вашу конфиденциаль�
 
    Мы настоятельно рекомендуем записывать точное время, когда вы воспроизвели проблему: это поможет нашей команде поддержки найти соответствующие логи и решить проблему быстрее.
 
-3. Export the collected logs using the _Export Logs_ button.
+3. Экспортируйте собранные журналы с помощью кнопки _Экспортировать журналы_.
 
    ![Export logs \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/adg-logs-2.png)
 
    Сохраните архив в любую папку.
 
-4. **Important**: after exporting the logs, set the logging level back to _Default_. _Debug_ logging level will slow down the application.
+4. **Важно**: после экспорта журналов верните уровень журналирования к значению _По умолчанию_. Уровень журналирования _Отладка_ замедлит работу приложения.
 
-5. Send the archive to the AdGuard support service at **support@adguard.com**, describe the problem and don't forget to mention the time when you reproduced the issue.
+5. Отправьте архив в службу поддержки AdGuard по адресу **support@adguard.com**, опишите проблему и не забудьте указать время, когда вам удалось её воспроизвести.
 
-### Trace logs {#trace-logs}
+### Логи трассировки {#trace-logs}
 
-Sometimes support team members may ask you to send _trace_ logs. Тогда вам нужно будет сделать следующее:
+Иногда сотрудники службы поддержки могут попросить вас отправить логи _трассировки_. Тогда вам нужно будет сделать следующее:
 
-1. Stop AdGuard by right-clicking the AdGuard icon in the tray menu and choosing _Exit AdGuard_:
+1. Остановите AdGuard, щёлкнув правой кнопкой мыши значок AdGuard в области уведомлений и выбрав _Выйти из AdGuard_:
 
    ![Exit AdGuard \*mobile](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/adg-logs-3.png)
 
@@ -55,9 +55,9 @@ Sometimes support team members may ask you to send _trace_ logs. Тогда ва
 
    ![Stop AdGuard Service \*mobile_border](https://cdn.adtidy.org/public/Adguard/kb/newscreenshots/En/eng_logs_4.png)
 
-2. Open the console (type `cmd` in the start panel).
+2. Откройте консоль (введите `cmd` в меню «Пуск»).
 
-3. Run the application with the command `C:\"Program Files"\Adguard\Adguard.exe /trace` regardless of Windows bitness if you have installed AdGuard for Windows v7.16 or later.
+3. Запустите приложение с помощью команды `C:\"Program Files"\Adguard\Adguard.exe /trace` независимо от разрядности Windows, если у вас установлен AdGuard для Windows версии 7.16 или более поздней.
 
 Если у вас установлена старая версия AdGuard для Windows, запустите приложение командой C:\"Program Files (x86)"\Adguard\Adguard.exe /trace, если вы используете 64-битную Windows, и C:\"Program Files"\Adguard\Adguard.exe /trace, если 32-битную.
 
@@ -65,7 +65,7 @@ Sometimes support team members may ask you to send _trace_ logs. Тогда ва
 
    Мы настоятельно рекомендуем записывать точное время, когда вы воспроизвели проблему: это поможет нашей команде поддержки найти соответствующие логи и решить проблему быстрее.
 
-2. Export the collected logs using the _Export Logs_ button.
+2. Экспортируйте собранные журналы с помощью кнопки _Экспортировать журналы_.
 
    ![Export logs \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/adg-logs-2.png)
 

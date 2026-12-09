@@ -59,7 +59,7 @@ sidebar_position: 9
 
 #### `network.http.compress.body`
 
-Enables HTTP body compression after processing. CoreLibs, AdGuard’s filtering engine, will compress the HTTP response body before sending it with the original response algorithm (if supported) or with the default fallback algorithm (GZip). Responses from BrowserApi will also be encoded if this option is enabled.
+Включает сжатие тела HTTP-сообщения после обработки. CoreLibs, механизм фильтрации AdGuard, сожмёт тело HTTP-ответа перед отправкой, используя исходный алгоритм сжатия ответа (если поддерживается) или резервный алгоритм по умолчанию (GZip). Ответы от BrowserApi также будут закодированы, если этот параметр включён.
 
 #### `network.tcp.keepalive.enabled`
 
@@ -85,11 +85,11 @@ Enables HTTP body compression after processing. CoreLibs, AdGuard’s filtering 
 
 Установив значение `true`, вы разрешаете AdGuard фильтровать трафик, передаваемый по протоколу HTTP/3 — последней версии протокола HTTP на базе QUIC.
 
-**Limitations**:
+**Ограничения**:
 
-- Chrome-based browsers do not accept user certificates, so HTTP/3 filtering is not supported in them.
-- Firefox-based browsers behave similarly by default, but you can set the `network.http.http3.disable_when_third_party_roots_found` option in `about:config` to `false` to allow user certificates for HTTP/3.
-- Safari supports HTTP/3 filtering without additional configuration.
+- Браузеры на базе Chrome не принимают пользовательские сертификаты, поэтому фильтрация HTTP/3 в них не поддерживается.
+- Браузеры на базе Firefox по умолчанию ведут себя аналогичным образом, однако можно установить для параметра `network.http.http3.disable_when_third_party_roots_found` значение `false` в `about:config`, чтобы разрешить пользовательские сертификаты для HTTP/3.
+- Safari поддерживает фильтрацию HTTP/3 без дополнительной настройки.
 
 #### `network.filtering.localnetwork`
 
@@ -177,7 +177,7 @@ Enables HTTP body compression after processing. CoreLibs, AdGuard’s filtering 
 
 #### `dns.proxy.postquantum.cryptography.enabled`
 
-Secures DNS proxy connections with a hybrid post-quantum key exchange, combining the classical X25519 algorithm with the ML-KEM-768 post-quantum KEM. Applies only to DoH, DoT, and DoQ upstreams.
+Защищает соединения с DNS-прокси с помощью гибридного пост-квантового обмена ключами, сочетающего классический алгоритм X25519 с пост-квантовым механизмом инкапсуляции ключей ML-KEM-768. Применяется только к вышестоящим серверам DoH, DoT и DoQ.
 
 ### Настройки Защиты от трекинга
 

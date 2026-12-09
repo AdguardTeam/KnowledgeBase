@@ -17,13 +17,13 @@ DNS-защита предоставляет больше возможносте�
 
 DNS-защита может фильтровать рекламу, трекеры, фишинговые веб-сайты и другой вредоносный или навязчивый контент до того, как он даже загрузится в вашем браузере или приложениях. [Подробнее о DNS-фильтрации](https://adguard-dns.io/kb/general/dns-filtering/)
 
-![DNS protection \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/dns.png)
+![DNS-защита \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/dns.png)
 
 Вот что вы можете настроить в DNS-защите:
 
 ## Выбрать DNS-сервер
 
-![DNS servers \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/dns_server.png)
+![DNS-серверы \*рамка](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/dns_server.png)
 
 Вы можете выбрать DNS-провайдера из обширного списка доверенных. Сам AdGuard предлагает несколько вариантов для различных потребностей:
 

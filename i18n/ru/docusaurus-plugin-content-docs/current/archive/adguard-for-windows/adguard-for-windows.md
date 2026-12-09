@@ -1,5 +1,5 @@
 ---
-title: AdGuard for Windows v7
+title: AdGuard для Windows v7
 sidebar_position: 1
 ---
 
@@ -9,22 +9,22 @@ sidebar_position: 1
 
 :::
 
-- [Features](/archive/adguard-for-windows/features/features.md)
+- [Функции](/archive/adguard-for-windows/features/features.md)
 
-  Main features and settings available in AdGuard for Windows
+  Основные функции и настройки, доступные в AdGuard для Windows
 
-- [Installation](/archive/adguard-for-windows/installation.md)
+- [Установка](/archive/adguard-for-windows/installation.md)
 
-  Installation, removal, and system requirements for AdGuard for Windows
+  Установка, удаление и системные требования AdGuard для Windows
 
-- [Browser Assistant](/archive/adguard-for-windows/browser-assistant.md)
+- [Браузерный помощник](/archive/adguard-for-windows/browser-assistant.md)
 
   Расширение, которое дополняет десктопное приложение и позволяет управлять фильтрацией из браузера
 
-- [Solving problems](/archive/adguard-for-windows/solving-problems/solving-problems.md)
+- [Решение проблем](/archive/adguard-for-windows/solving-problems/solving-problems.md)
 
   Известные проблемы и возможные решения
 
-- [Documentation for admins](/archive/adguard-for-windows/admins-documentation.md)
+- [Документация для администраторов](/archive/adguard-for-windows/admins-documentation.md)
 
-  Configuration guide for system administrators
+  Руководство по настройке для системных администраторов

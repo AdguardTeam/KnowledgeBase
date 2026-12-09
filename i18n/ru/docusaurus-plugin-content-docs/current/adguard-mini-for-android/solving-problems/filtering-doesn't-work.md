@@ -17,7 +17,7 @@ This page is about AdGuard Mini for Android, which safeguards Samsung Browser an
 
 - Check for filter updates: on the app’s main screen, tap the update icon in the top-right corner.
 
-## Yandex Browser
+## Яндекс Браузер
 
 - Make sure AdGuard is enabled in Yandex Browser: open the browser menu, go to _Settings_ → _Content blocking extensions_, and check that AdGuard is toggled on.
 

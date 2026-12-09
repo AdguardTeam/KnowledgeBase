@@ -505,7 +505,7 @@ Huawei чрезвычайно изобретательны в оптимизац
 
 #### Автозапуск приложения
 
-Автозапуск приложений (на некоторых телефонах OnePlus), в сущности, предотвращает работу приложений в фоновом режиме. Please enable it for AdGuard.
+Автозапуск приложений (на некоторых телефонах OnePlus), в сущности, предотвращает работу приложений в фоновом режиме. Пожалуйста, включите его для AdGuard.
 
 #### Улучшенная / Расширенная оптимизация
 
@@ -529,11 +529,11 @@ Huawei чрезвычайно изобретательны в оптимизац
 
 На устройствах с ColorOS система также может агрессивно ограничивать фоновые процессы. Чтобы AdGuard корректно работал в фоновом режиме, настройте следующие параметры:
 
-- Open **System settings** → **Battery → Battery mode** and select **High performance mode**
+- Откройте **Параметры системы** → **Батарея → Режим батареи** и выберите **Режим высокой производительности**
 
 ![Режим высокой производительности *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/high_performance_mode.jpg)
 
-- Go to **Apps → App management → AdGuard → Battery usage** and select **Allow background activity**
+- Перейдите в раздел **Приложения → Управление приложениями → AdGuard → Использование батареи** и выберите **Разрешить работу в фоновом режиме**
 
 ![Разрешить фоновую активность *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/allow_background_activity.jpg)
 
@@ -550,133 +550,133 @@ Huawei чрезвычайно изобретательны в оптимизац
 
 Компания Sony первой из разработчиков мобильных OS внедрила нестандартную систему оптимизации фоновых процессов. Она называется **Stamina mode** и мгновенно прерывает все фоновые процессы, если включена. Чтобы решить эту проблему:
 
-Go to **Settings** → **Battery** → Disable **STAMINA mode**
+Перейдите в **Настройки** → **Батарея** → отключите **режим STAMINA**
 
 ![Режим Sony Stamina *mobile](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/sony_stamina.png)
 
 На Android 11+ на том же экране с режимом STAMINA есть настройка **Адаптивная батарея**, её тоже следует отключить.
 
-You also need to be set AdGuard as Excepted from Power-saving feature:
+Вам также необходимо обозначить AdGuard как Исключенный из функции Энергосбережения:
 
-**System settings** → **Apps & Notifications** → **Advanced** → **Special app access** → **Power saving feature** → Switch AdGuard to **Excepted**
+** Настройки** → **Приложения и уведомления** → **Расширенная** → **Специальный доступ** → **Функция энергосбережения** → добавьте AdGuard в **Исключения для режима энергосбер.**
 
 ## Wiko
 
-Wiko devices are problematic in terms of non-standard background process optimizations. To let AdGuard work in background, do the following:
+Устройства Wiko являются проблемными с точки зрения нестандартной оптимизации фоновых процессов. Чтобы AdGuard работал в фоновом режиме, сделайте следующее:
 
-- Go to **Phone Assistant** → **Battery** → turn off **Eco Mode**
-- Go back and go to **Manual mode**
-- Tap on the **Gear** icon on top right → **Background apps whitelist** → Select **AdGuard**
+- Перейдите в **Ассистент** → **Батарея** → выключите **Режим энергосбережения**
+- Вернитесь в предыдущее меню и перейдите в **Ручной режим**
+- Нажмите на значок **шестерёнки** в правом верхнем углу → **Белый список фоновых приложений** → выберите **AdGuard**
 
 ## Стандартные устройства Pixel/Nexus/Nubia/Essential на базе Android
 
-Android stock OS normally does not conflict with apps working in the background, but if you are facing any issues you will need to switch on the **Always-on VPN** mode.
+Android на заводской прошивке, как правило, не конфликтует с фоновыми процессами, но если вы всё же столкнулись с проблемой фоновой работы, включите режим **Постоянное VPN-соединение**.
 
-- Go to **Settings** → **Network and Internet**
+- Перейдите в раздел **Настройки** → **Сеть и Интернет**
 
     ![Stocknetwork *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/stocknetwork.png)
 
-- Tap **VPN** and choose **AdGuard**
+- Откройте режим **VPN** и выберите **AdGuard**
 
     ![Stockvpn *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/stockvpn.png)
 
-- Set up **Always-on VPN** mode
+- Выберите пункт **Постоянное VPN-соединение**
 
     ![Stockadguard *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/stockadguard.png)
 
 ## Realme
 
-On devices running Realme UI 4.0, there are three key configurations to ensure that AdGuard works properly in the background.
+На устройствах с Realme UI 4.0 есть три ключевые конфигурации для правильной работы AdGuard в фоновом режиме.
 
 1. Настройте приложение AdGuard:
 
-    - Long press the AdGuard icon
-    - From the menu that appears, select **App info**
-    - Go to **Battery usage** and enable all options:
-        - Allow background activity
-        - Allow foreground activity
-        - Allow auto launch
-    - In the **App info** section, scroll down and turn off the option **Pause app activity if unused**
+    - Нажмите и удерживайте иконку AdGuard
+    - В появившемся меню выберите **Информация о приложении**
+    - Перейдите в **Использование батареи** и включите все опции:
+        - Разрешить фоновую активность
+        - Разрешить активность на переднем плане
+        - Разрешить автозапуск
+    - В разделе **Информация о приложении** прокрутите вниз и отключите опцию **Приостанавливать активность приложения, если оно не используется**
 
-    ![Always-on VPN *border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/realme12.png)
+    ![Постоянное VPN-соединение *border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/realme12.png)
 
 1. Настройте батарею:
 
-    - Go to **Settings → Battery → More settings → Optimize battery use**
-    - Find AdGuard in the list and enable **Don't optimize**
-    - In **Other settings**, check the **App Quick Freeze** section and disable it for AdGuard
+    - Перейдите в **Настройки → Аккумулятор → Дополнительные настройки → Оптимизация использования аккумулятора**
+    - Найдите AdGuard в списке и включите **Не оптимизировать**
+    - В **Других настройках** проверьте раздел **Быстрая заморозка приложений** и отключите его для AdGuard
 
-    ![Always-on VPN *border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/realme345.png)
+    ![Постоянное VPN-соединение *border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/realme345.png)
 
 1. Включите *Постоянная VPN* для AdGuard:
 
-    - Go to **Settings → Connection & sharing → VPN**
-    - Find **AdGuard** and enable the **Always-on VPN** option
+    - Перейдите в **Настройки → Подключение и раздача → VPN**
+    - Найдите **AdGuard** и включите опцию **Постоянное VPN-соединение**
 
-    ![Always-on VPN *border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/realme678.png)
+    ![Постоянное VPN-соединение *border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/realme678.png)
 
 ## Motorola
 
-On Motorola devices, there are four key configurations to ensure that AdGuard works properly in the background.
+На устройствах Motorola есть четыре ключевые конфигурации для правильной работы AdGuard в фоновом режиме.
 
 1. Разрешить фоновую активность:
 
-   - Stop AdGuard protection and close the AdGuard app
-   - Go to **Settings → Apps → App battery usage** and find AdGuard
-   - Enable **Allow background usage** or select **Unrestricted**, depending on your Android version
+   - Остановите защиту AdGuard и закройте приложение AdGuard
+   - Перейдите в **Настройки → Приложения → Использование батареи приложениями** и найдите AdGuard
+   - Включите **Разрешитьработу в фоне** или выберите **Без ограничений**, в зависимости от версии Android
 
 1. Снять ограничения на фоновую активность:
 
    - Откройте **Настройки**
-   - Scroll down and tap **Apps & notifications**
-   - Find **AdGuard** and open **Advanced → Battery**
-   - Tap **Background restriction** or **Background limits**
-   - If it says **Background activity restricted**, tap it and then tap **Remove**
+   - Прокрутите вниз и нажмите **Приложения и уведомления**
+   - Найдите **AdGuard** и откройте **Дополнительно → Батарея**
+   - Нажмите **Ограничение фоновой работы** или **Ограничения фона**
+   - Если написано **Фоновая активность ограничена**, нажмите на строку, а затем нажмите **Удалить**
 
 1. Управлять фоновыми приложениями:
 
-   - Go to **Settings → Battery → Background app use**
-   - Enable the **Manage background apps** option
-   - In the resulting menu, select the **Apps** tab
-   - Find **AdGuard** in the list and tap it
-   - In the **Optimize battery use** dialog, select **Always allow**
+   - Перейдите в **Настройки → Батарея → Использование приложений в фоне**
+   - Включите опцию **Управление фоновыми приложениями**
+   - В появившемся меню выберите вкладку **Приложения**
+   - Найдите в списке **AdGuard** и нажмите на него
+   - В диалоговом окне **Оптимизация использования батареи** выберите **Всегда разрешать**
 
-    ![Always allow *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/motorolla-background-app-use.png)
+    ![Всегда разрешать *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/motorolla-background-app-use.png)
 
 1. Отключить Адаптивную батарею:
 
-   - Go to **Settings → Battery**
-   - Turn off the **Adaptive Battery** option
+   - Перейдите в **Настройки → Батарея**
+   - Отключите опцию **Адаптивная батарея**
 
 ## ZTE
 
-ZTE devices functioning under the MyOS operating system have an aggressive approach to background processes. Follow these steps to prevent AdGuard from being closed automatically by AI control:
+Устройства ZTE, работающие под управлением операционной системы MyOS, отличаются агрессивным подходом к фоновым процессам. Выполните следующие действия, чтобы предотвратить автоматическое закрытие AdGuard с помощью AI control:
 
-- Go to **Settings → Battery → App Management**
-- Turn off **AI Control**
-- Select **Manual Management**
-- Find **AdGuard** in the list and set **Background Work** to **Allow**
+- Перейдите в **Настройки → Батарея → Управление приложениями**
+- Отключите **AI Control**
+- Выберите **Ручное управление**
+- Найдите **AdGuard** в списке и установите **Фоновую работу** в положение **Разрешить**
 
 ## Infinix
 
-Infinix devices apply strict battery and power-saving rules that may interrupt AdGuard’s work in the background. Follow these steps to prevent AdGuard from being closed automatically by the system and ensure stable protection:
+На устройствах Infinix действуют строгие правила энергосбережения, которые могут прервать работу AdGuard в фоновом режиме. Чтобы система не закрывала AdGuard автоматически и он стабильно работал, сделайте следующее:
 
-1. Disable protection and close the AdGuard app.
+1. Отключите защиту и закройте приложение AdGuard.
 
-1. Go to system settings → *App management* → *App list* → *AdGuard* → *Battery* and enable *Allow background usage*. Then go to *Allow background usage* setting and switch the mode to *Unrestricted*.
+1. Перейдите в системные настройки → *Управление приложениями* → *Список приложений* → *AdGuard* → *Батарея* и включите *Разрешить работу в фоновом режиме*. Затем перейдите к настройке *«Разрешить использование в фоновом режиме»* и выберите *«Без ограничений»*.
 
-    ![Allow background usage *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/infinix_allow.png)
+    ![Разрешить работу в фоновом режиме *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/infinix_allow.png)
 
-1. Open system settings → *App management* → *Auto-start management* and enable *AdGuard*.
+1. Откройте системные настройки → *Управление приложениями* → *Управление автозапуском* и включите *AdGuard*.
 
-    ![Auto-start management *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/infinix_app_launch.png)
+    ![Управление автозапуском *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/infinix_app_launch.png)
 
-1. Navigate to system settings → *Battery & Power Saving* → *Power Saver* and disable *Battery Saver*.
+1. Перейдите в системные настройки → *Батарея и энергосбережение* → *Энергосбережение* и отключите *Экономия заряда батареи*.
 
-1. From the *Battery & Power Saving* tab, find *AdGuard*, and select *No Restrictions*.
+1. На вкладке *Батарея и энергосбережение* найдите *AdGuard* и выберите *Без ограничений*.
 
-    ![Power saving management for apps *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/infinix_power_saving.png)
+    ![Управление энергосбережением для приложений *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/infinix_power_saving.png)
 
-1. Go to *App management* → *Special App Access* → *Battery Optimisation*. At the top of the screen, select *All apps* from the dropdown menu, tap *AdGuard*, and set it to *Not Optimised*.
+1. Перейдите в *Управление приложениями* → *Специальный доступ к приложениям* → *Оптимизация батареи*. В верхней части экрана выберите *Все приложения* в раскрывающемся меню, нажмите *AdGuard* и установите для него значение *Не оптимизировать*.
 
-    ![Battery optimisation *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/infinix_not_optimized.png)
+    ![Оптимизация батареи *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/infinix_not_optimized.png)

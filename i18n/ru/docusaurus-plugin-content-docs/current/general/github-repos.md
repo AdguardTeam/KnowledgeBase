@@ -1,238 +1,238 @@
 ---
-title: AdGuard’s GitHub repositories
+title: Репозитории AdGuard на GitHub
 sidebar_position: 9
 ---
 
-At AdGuard, our goal is to make the Internet safer, more comfortable, and more transparent. This commitment is reflected not only in our product features and strict privacy policies, but also in the fact that we keep our work as open as possible. That includes actively interacting with our community.
+Наша цель в AdGuard — сделать Интернет безопаснее, комфортнее и прозрачнее. Эта приверженность отражается не только в функциях нашего продукта и строгой политике конфиденциальности, но и в том, что мы стремимся сделать нашу работу максимально открытой. Это включает активное взаимодействие с нашим сообществом.
 
-This is why [all of our products have public repositories](https://github.com/orgs/AdguardTeam/repositories?type=all&q=visibility%3Apublic+archived%3Afalse) — online spaces where anybody can see what we are working on, report issues directly to AdGuard developers, and even contribute to our open-source projects. The repositories cover our ad-blocking apps, filters, browser extensions, DNS solutions, VPN tools, developer utilities, and more. There are different platforms that offer such functionality, but the most popular one by far is GitHub, and all AdGuard projects are stored there.
+Именно поэтому [у всех наших продуктов есть публичные репозитории](https://github.com/orgs/AdguardTeam/repositories?type=all&q=visibility%3Apublic+archived%3Afalse) — онлайн-пространства, где любой желающий может увидеть, над чем мы работаем, сообщить о проблемах напрямую разработчикам AdGuard и даже внести свой вклад в наши проекты с открытым исходным кодом. В репозиториях представлены наши приложения для блокировки рекламы, фильтры, браузерные расширения, DNS-решения, VPN-инструменты, утилиты для разработчиков и многое другое. Существуют разные платформы, предлагающие такую функциональность, но самой популярной из них с большим отрывом является GitHub, и именно там хранятся все проекты AdGuard.
 
-This article lists the most important repositories by category, summarizes the purpose of each one, and gives a simple breakdown of what users can do there.
+В этой статье перечислены наиболее важные репозитории по категориям, кратко описано назначение каждого из них и приведён простой обзор доступных пользователям действий.
 
 :::tip
 
-Pro tip: Creating an issue on GitHub is the most effective way to bring the attention of AdGuard developers to a problem. Just make sure to check that a similar issue doesn’t already exist and describe the problem in a comprehensive but concise way. If it does exist, you can upvote it.
+Совет: создание задачи на GitHub — самый эффективный способ обратить внимание разработчиков AdGuard на проблему. Обязательно убедитесь, что подобная проблема ещё не была зарегистрирована, и опишите её всесторонне, но кратко. Если она существует, вы можете проголосовать за неё.
 
 :::
 
-## What is Github and its repositories
+## Что такое GitHub и его репозитории
 
-Very simply put, you can think of GitHub as sort of Google Docs for code, where multiple people can work on the same project, track changes, and see who made which updates. It provides a central, cloud-based place to store your code so it’s accessible from anywhere. It also has teamwork tools for reviewing changes, fixing issues, and merging everyone’s work smoothly.
+Проще говоря, GitHub можно представить как своего рода Google Документы для программного кода, где несколько человек могут работать над одним проектом, отслеживать изменения и видеть, кто их внёс. Он предоставляет централизованное облачное пространство для хранения кода, доступное отовсюду. Кроме того, в нём есть инструменты для командной работы, позволяющие проверять изменения, устранять проблемы и без труда объединять результаты работы всех участников.
 
-GitHub is widely used for open-source projects, letting anyone view the code, suggest improvements, and contribute.
+GitHub широко используется для проектов с открытым исходным кодом, позволяя всем желающим просматривать код, предлагать улучшения и вносить свой вклад.
 
-A repository (often called “repo” for short) is the most basic element of GitHub. It’s a place where you can store your code, your files, and each file’s revision history. Repositories can have multiple collaborators and can be either public or private.
+Репозиторий (часто сокращённо называемый «репо») — это самый базовый элемент GitHub. Это место, где можно хранить код, файлы и историю изменений каждого файла. У репозиториев может быть несколько участников, и они могут быть как общедоступными, так и приватными.
 
-## What can you do in AdGuard’s repositories
+## Что можно делать в репозиториях AdGuard
 
-You can find links to key repositories below in this article or visit the [general AdGuardTeam GitHub page](https://github.com/orgs/AdguardTeam/repositories?type=all) for a full list. In most repos, you can:
+Ссылки на основные репозитории приведены ниже в этой статье. Полный список можно найти на [общей странице AdGuardTeam на GitHub](https://github.com/orgs/AdguardTeam/repositories?type=all). В большинстве репозиториев вы можете:
 
-- **View README file** on the main page: it gives you an introduction to the product and its repo
-  ![README file \*border](https://cdn.adtidy.org/content/blog/github-repos/see-readme.png)
+- **Открыть файл README** на главной странице: в нём содержится вводная информация о продукте и его репозитории
+  ![Файл README \*border](https://cdn.adtidy.org/content/blog/github-repos/see-readme.png)
 
-- **Check existing bug reports or feature requests**, comment and upvote
-  ![Check issues \*border](https://cdn.adtidy.org/content/blog/github-repos/check-issues.png)
+- **Проверить существующие отчёты об ошибках или запросы функций**, оставить комментарий и голосовать за них
+  ![Проверка задач \*border](https://cdn.adtidy.org/content/blog/github-repos/check-issues.png)
 
-- **Create issues** to report bugs or request features
-  ![Create issues \*border](https://cdn.adtidy.org/content/blog/github-repos/create-issue.png)
+- **Создавать задачи**, чтобы сообщать об ошибках или запрашивать новые функции
+  ![Создание задач \*border](https://cdn.adtidy.org/content/blog/github-repos/create-issue.png)
 
-- **Check releases** for different versions and their changelogs (and install an older version if needed)
-  ![Check releases \*border](https://cdn.adtidy.org/content/blog/github-repos/check-releases.png)
+- **Проверять релизы**, чтобы узнать о разных версиях и изменениях в них (и при необходимости установить более старую версию)
+  ![Проверка релизов \*border](https://cdn.adtidy.org/content/blog/github-repos/check-releases.png)
 
-- **Install any older or beta version** if needed
-  ![Download builds \*border](https://cdn.adtidy.org/content/blog/github-repos/download-releases.png)
+- При необходимости **установить любую более старую или бета-версию**
+  ![Скачивание сборок \*border](https://cdn.adtidy.org/content/blog/github-repos/download-releases.png)
 
 :::note
 
-If you are new to GitHub, you’ll need to create a GitHub account in order to create new issues and comment on the existing ones.
+Если вы впервые пользуетесь GitHub, вам потребуется создать учетную запись GitHub, чтобы создавать новые задачи и комментировать существующие.
 
 :::
 
-In open-source repos advanced users can also:
+В репозиториях с открытым исходным кодом опытные пользователи также могут:
 
-- **Browse code** to understand product logic, what technologies are used and how they are implemented
-- **Fork and contribute** via pull requests
+- **Просматривать код**, чтобы понять логику продукта, используемые технологии и способы их реализации.
+- **Создавать форк и внести свой вклад** с помощью запросов
 
-Whether you’re a casual user, technical expert, or a developer, AdGuard welcomes all community participation across its GitHub repos.
+Независимо от того, являетесь ли вы обычным пользователем, техническим экспертом или разработчиком, AdGuard приветствует любое участие сообщества во всех своих репозиториях на GitHub.
 
-## Legal documents
+## Юридические документы
 
-### [LegalDocs](https://github.com/AdguardTeam/LegalDocs)
+### [Юридические документы](https://github.com/AdguardTeam/LegalDocs)
 
-As part of our commitment to transparency, we host all legal documents — such as End-User License Agreements, Privacy Policies, and Terms and Conditions — on GitHub. Our _LegalDocs_ repo lets anyone check the full history of changes to these documents.
+В рамках нашей приверженности принципам прозрачности мы размещаем все юридические документы, такие как лицензионные соглашения с конечным пользователем, политики конфиденциальности и положения и условия, на GitHub. Наш репозиторий _LegalDocs_ позволяет любому пользователю просмотреть полную историю изменений этих документов.
 
-## AdGuard Ad Blocker products
+## Продукты блокировщика рекламы AdGuard
 
-In these repositories, users can:
+В этих репозиториях пользователи могут:
 
-- View and report bugs or feature requests via GitHub issues
-- Check changelogs, track release history, monitor updates
-- Download latest, previous, and beta builds (except for iOS)
+- Просматривать ошибки и запросы на добавление функций и сообщать о них через задачи GitHub
+- Просматривать журналы изменений, отслеживать историю выпусков, следить за обновлениями
+- Скачать последние, предыдущие и бета-версии (кроме iOS)
 
 ### [AdguardForAndroid](https://github.com/AdguardTeam/AdguardForAndroid)
 
-Repository of AdGuard for Android — an app that provides system-wide ad blocking.
+Репозиторий AdGuard для Android — приложения, обеспечивающего общесистемную блокировку рекламы.
 
 ### [AdguardForiOS](https://github.com/AdguardTeam/AdguardForiOS)
 
-Repository of AdGuard for iOS — Safari content blocker with DNS and custom filters. Users can also check open-source code.
+Репозиторий AdGuard для iOS — блокировщика контента Safari с DNS и пользовательскими фильтрами. Пользователи также могут ознакомиться с открытым исходным кодом.
 
 ### [AdguardForWindows](https://github.com/AdguardTeam/AdguardForWindows)
 
-Repository of AdGuard for Windows. Non-open-source; GitHub used as an open bug tracker.
+Репозиторий AdGuard для Windows. Исходный код закрыт; GitHub используется как открытый баг-трекер.
 
 ### [AdguardForMac](https://github.com/AdguardTeam/AdguardForMac)
 
-Repository of AdGuard for Mac — macOS standalone content blocker. Bug tracker only.
+Репозиторий AdGuard для Mac — автономного блокировщика контента для macOS. Только для системы отслеживания ошибок.
 
 ### [AdguardBrowserExtension](https://github.com/AdguardTeam/AdguardBrowserExtension)
 
-Repository of AdGuard Browser Extension — extension that provides ad blocking with enhanced privacy for Chrome, Firefox, Opera, Edge.
+Репозиторий браузерного расширения AdGuard — расширения для Chrome, Firefox, Opera и Edge, которое блокирует рекламу и обеспечивает повышенную конфиденциальность.
 
 ### [AdguardForSafari](https://github.com/AdguardTeam/AdGuardForSafari)
 
-Repository of AdGuard for Safari — Safari ad blocking extension for Mac. Users can also check open-sourced code.
+Репозиторий AdGuard для Safari — расширения для блокировки рекламы в Safari на Mac. Пользователи также могут ознакомиться с открытым исходным кодом.
 
 ### [AdGuardCLI](https://github.com/AdguardTeam/AdGuardCLI)
 
-Repository of AdGuard for Linux — a command‑line interface for managing ad blocking.
+Репозиторий AdGuard для Linux — интерфейса командной строки для управления блокировкой рекламы.
 
-## AdGuard VPN products
+## Продукты AdGuard VPN products
 
-In these repositories, users can:
+В этих репозиториях пользователи могут:
 
-- View and report bugs or feature requests via GitHub issues
-- Check changelogs, track release history, monitor updates
-- Download latest, previous, and beta builds (except for iOS)
+- Просматривать ошибки и запросы на добавление функций и сообщать о них через задачи GitHub
+- Просматривать журналы изменений, отслеживать историю выпусков, следить за обновлениями
+- Скачать последние, предыдущие и бета-версии (кроме iOS)
 
 ### [AdGuardVPNForiOS](https://github.com/AdguardTeam/AdGuardVPNForiOS)
 
-Repository of AdGuard VPN for iOS. Serves as an open bug tracker.
+Репозиторий AdGuard VPN для iOS. Служит открытой системой отслеживания ошибок.
 
 ### [AdGuardVPNForAndroid](https://github.com/AdguardTeam/AdGuardVPNForAndroid)
 
-Repository of AdGuard VPN for Android. Serves as an open bug tracker.
+Репозиторий AdGuard VPN для Android. Служит открытой системой отслеживания ошибок.
 
 ### [AdGuardVPNForWindows](https://github.com/AdguardTeam/AdGuardVPNForWindows)
 
-Repository of AdGuard VPN for Windows. Serves as an open bug tracker.
+Репозиторий AdGuard VPN для Windows. Служит открытой системой отслеживания ошибок.
 
 ### [AdGuardVPNForMac](https://github.com/AdguardTeam/AdGuardVPNForMac)
 
-Repository of AdGuard VPN for Mac — app designed for macOS.
+Репозиторий AdGuard VPN для Mac — приложения, разработанного для macOS.
 
 ### [AdGuardVPNExtension](https://github.com/AdguardTeam/AdGuardVPNExtension)
 
-Repository of AdGuard VPN Browser Extension.
+Репозиторий браузерного расширения AdGuard VPN.
 
 ### [AdGuardVPNCLI](https://github.com/AdguardTeam/AdGuardVPNCLI)
 
-Repository of AdGuard VPN for Linux — a command‑line interface for managing VPN connection. The repo acts as a bug tracker.
+Репозиторий AdGuard VPN для Linux — интерфейса командной строки для управления VPN-подключением. Репозиторий используется для отслеживания ошибок.
 
-## DNS-based products
+## Продукты на основе DNS
 
 ### [AdGuardDNS](https://github.com/AdguardTeam/AdGuardDNS)
 
-Open-source repository that is also used for tracking bugs and issues related to AdGuard DNS service. Users can:
+Репозиторий с открытым исходным кодом, который также используется для отслеживания ошибок и проблем, связанных с сервисом AdGuard DNS. Пользователи могут:
 
-- View and report DNS issues
-- Suggest improvements
+- Просматривать и сообщать о проблемах DNS
+- Предлагать улучшения
 
 ### [AdGuardHome](https://github.com/AdguardTeam/AdGuardHome)
 
-Repository of AdGuard Home — free network-wide software for blocking ads and trackers via DNS. Users can:
+Репозиторий AdGuard Home — бесплатного программного обеспечения для блокировки рекламы и трекеров во всей сети с помощью DNS. Пользователи могут:
 
-- Check and file bug reports or feature requests
-- Review or contribute to code
-- Download and install releases
+- Проверять и отправлять отчёты об ошибках или запросы на добавление функций
+- Проверять код или вносить в него свой вклад
+- Скачивать и устанавливать релизы
 
-## Documentation and Knowledge bases
+## Документация и базы знаний
 
-Knowledge bases are aimed to help users better understand and use AdGuard. They describe each AdGuard product in detail: from feature overviews and problem-solving guides to advanced setting manuals and API documentations. In the repositories users can:
+Базы знаний призваны помочь пользователям лучше понять AdGuard и научиться им пользоваться. В них подробно описывается каждый продукт AdGuard: от обзоров функций и руководств по устранению проблем до инструкций по расширенным настройкам и документации API. В репозиториях пользователи могут:
 
-- Suggest corrections or edits to knowledge base articles
-- Propose new articles
-- Test or run the local version
+- Предлагайте исправления или правки для статей базы знаний
+- Предлагать новые статьи
+- Тестировать или запускать локальную версию
 
-### [KnowledgeBase](https://github.com/AdguardTeam/KnowledgeBase)
+### [База знаний](https://github.com/AdguardTeam/KnowledgeBase)
 
-Central documentation for AdGuard Ad Blocker and the technologies related to it.
+Центральная документация по блокировщику рекламы AdGuard и связанным с ним технологиям.
 
 ### [KnowledgeBaseDNS](https://github.com/AdguardTeam/KnowledgeBaseDNS)
 
-Detailed feature overview, troubleshooting guides and documentation for AdGuard DNS (both Public and Private), AdGuard Home, and everything related to them.
+Подробный обзор функций, руководства по устранению неполадок и документация по AdGuard DNS (как публичному, так и частному), AdGuard Home и всему, что с ними связано.
 
 ### [KnowledgeBaseVPN](https://github.com/AdguardTeam/KnowledgeBaseVPN)
 
-Detailed feature overview and troubleshooting guides for AdGuard VPN.
+Подробный обзор функций и руководства по устранению неполадок AdGuard VPN.
 
 ### [KnowledgeBaseMail](https://github.com/AdguardTeam/KnowledgeBaseMail)
 
-Detailed feature overview and troubleshooting guides of AdGuard Mail.
+Подробный обзор функций и руководства по устранению неполадок AdGuard Mail.
 
-## Core libraries
+## Основные библиотеки
 
 ### [CoreLibs](https://github.com/AdguardTeam/CoreLibs)
 
-AdGuard’s cross-platform core filtering engine. Used in Android, Windows, and Mac products. Users can:
+Кроссплатформенное ядро фильтрации AdGuard. Используется в продуктах для Android, Windows и Mac. Пользователи могут:
 
-- Explore filtering logic and DNS handling
-- Report bugs and suggest features via Issues
+- Изучите логику фильтрации и обработку DNS
+- Сообщайте об ошибках и предлагайте новые функции через Issues
 
 ### [DNSLibs](https://github.com/AdguardTeam/DNSLibs)
 
-A DNS library used by CoreLibs and AdGuardHome. Users can:
+Библиотека DNS, используемая CoreLibs и AdGuardHome. Пользователи могут:
 
-- Review and contribute to low-level DNS implementation
-- Suggest optimizations
+- Проверка и участие в разработке низкоуровневой реализации DNS
+- Предлагать варианты оптимизации
 
 ### [VPNLibs](https://github.com/AdguardTeam/VPNLibs)
 
-Shared codebase used in AdGuard VPN products across platforms for AdGuard VPN protocol implementation. Users can:
+Общая кодовая база, используемая в продуктах AdGuard VPN на разных платформах для реализации протокола AdGuard VPN. Пользователи могут:
 
-- Contribute to VPN stack behavior
-- Report or view performance issues and bugs
+- Внести вклад в работу стека VPN
+- Сообщайте о проблемах с производительностью и ошибках или просматривайте их
 
-## Core ad blocking and filtering technologies
+## Основные технологии блокировки и фильтрации рекламы.
 
 ### [AdguardFilters](https://github.com/AdguardTeam/AdguardFilters)
 
-Contains AdGuard’s core filter lists. Users can:
+Содержит основные списки фильтров AdGuard. Пользователи могут:
 
-- View and download filter lists
-- Create issues to report false positives or suggest new rules
-- Monitor updates to filter logic
+- Просматривайте и скачивайте списки фильтров
+- Создавайте задачи, чтобы сообщать о ложных срабатываниях или предлагать новые правила
+- Отслеживайте обновления логики фильтрации
 
 ### [AdGuardSDNSFilter](https://github.com/AdguardTeam/AdGuardSDNSFilter)
 
-Repository of AdGuard DNS filter — the main DNS-level blocking list used in AdGuard DNS and DNS filtering features. Users can:
+Репозиторий фильтра AdGuard DNS — основного списка блокировки на уровне DNS, используемого в AdGuard DNS и функциях DNS-фильтрации. Пользователи могут:
 
-- Inspect the current rule set
-- Propose changes or additions
+- Проверьте текущий набор правил
+- Предложите изменения или дополнения.
 
 ### [AGLint](https://github.com/AdguardTeam/AGLint)
 
-A linter for adblock filter list syntax. Users can:
+Линтер для синтаксиса списков фильтров блокировки рекламы. Пользователи могут:
 
-- Install AGLint to check their projects for rule issues
-- Contribute to lint rules
+- Установить AGLint, чтобы проверить свои проекты на проблемы с правилами
+- Внести вклад в правила линтинга
 
-### [Scriptlets](https://github.com/AdguardTeam/Scriptlets)
+### [Скриптлеты](https://github.com/AdguardTeam/Scriptlets)
 
-JavaScript helpers used in filtering rules. Users can:
+Вспомогательные функции JavaScript, используемые в правилах фильтрации. Пользователи могут:
 
-- Explore available scriptlets
-- Submit pull requests for new scriptlets
+- Изучите доступные скриптлеты
+- Отправляйте пул-реквесты для новых скриптлетов.
 
 ### [tsurlfilter](https://github.com/AdguardTeam/tsurlfilter)
 
-TypeScript content blocker library for browser extensions. Users can:
+Библиотека блокировщика контента на TypeScript для расширений браузера. Пользователи могут:
 
-- Explore how filtering logic is implemented
-- Contribute fixes and features
+- Исследуйте, как реализована логика фильтрации.
+- Предлагайте исправления и новые функции
 
-## There’s more
+## Есть ещё кое-что
 
-Above, we listed 27 main public AdGuard repositories out of 96 total. If you want to go down the rabbit hole, you can [find the rest on the AdGuardTeam GitHub page](https://github.com/orgs/AdguardTeam/repositories?type=all&q=visibility%3Apublic+archived%3Afalse).
+Выше мы перечислили 27 основных публичных репозиториев AdGuard из 96 существующих. Если вы хотите погрузиться в тему глубже, то можете [найти остальные репозитории на странице AdGuardTeam в GitHub](https://github.com/orgs/AdguardTeam/repositories?type=all&q=visibility%3Apublic+archived%3Afalse).
 
-We’ll be waiting for your feedback there! Stay safe online and offline.
+Будем ждать ваших отзывов там! Оставайтесь в безопасности онлайн и офлайн.
