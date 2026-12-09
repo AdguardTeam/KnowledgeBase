@@ -71,7 +71,7 @@ Go to the [AdGuard for Mac GitHub repo](https://github.com/AdguardTeam/AdguardFo
 
 ## Collecting logs when AdGuard app is not responding {#crash-logs}
 
-In cases when you need to collect logs, but AdGuard is not responding, it is possible to use the Terminal: 
+In cases when you need to collect logs, but AdGuard is not responding, it is possible to use the Terminal:
 
 - Open the Terminal and run the command: `log show --style compact --predicate '(subsystem == "com.adguard.mac.adguard") || (subsystem == "com.adguard.mac.adguard.network-extension")' --info --debug --last 1d > ~/Desktop/adguard-log.log`
 
