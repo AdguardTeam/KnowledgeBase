@@ -19,7 +19,7 @@ To diagnose problems you may encounter while using AdGuard for Mac, our support 
 
 AdGuard for Mac offers two logging levels: *Default* and *Debug*. Default logs are usually sufficient and easy to collect, but sometimes our support team needs debug logs to track down and fix a problem. Debug logging slows the app down, so only enable it while reproducing the issue.
 
-![Logging level](https://cdn.adtidy.org/content/kb/ad_blocker/mac/logging-level.png) |
+![Logging level](https://cdn.adtidy.org/content/kb/ad_blocker/mac/logging-level.png)
 
 :::note
 
@@ -29,7 +29,7 @@ All logging controls are on the *Advanced* tab of the AdGuard settings. Don’t 
 
 ## Collecting default logs {#default-logs}
 
-For less complex issues, the logs the app collects at the *Default* level may be enough:
+If the support team hasn’t asked you for debug logs, the logs the app collects at the default level may be enough:
 
 1. Open AdGuard, click the gear icon, and select *Advanced*.
 1. Click *Export logs and system info*.
@@ -63,12 +63,25 @@ Go to the [AdGuard for Mac GitHub repo](https://github.com/AdguardTeam/AdguardFo
 
 In cases when you need to collect logs, but AdGuard is not responding, it is possible to use the Terminal:
 
-- Open the Terminal and run the command: `log show --style compact --predicate '(subsystem == "com.adguard.mac.adguard") || (subsystem == "com.adguard.mac.adguard.network-extension")' --info --debug --last 1d > ~/Desktop/adguard-log.log`
+- Open the Terminal and run the command:
+  
+```text
+    log show --style compact --predicate '(subsystem == "com.adguard.mac.adguard") || (subsystem == "com.adguard.mac.adguard.network-extension")' --info --debug --last 1d > ~/Desktop/adguard-log.log
+```
 
 This will save the last day’s logs to a file named *log.log* in the directory, where the terminal was launched.
 
 If the app stops working completely, run the following command in the terminal before trying to reproduce the issue:
-`defaults write com.adguard.mac.adguard LogStartWithDebug -bool YES` This will enable debug logging at startup and something will be logged before the app crashes.
+
+```text
+defaults write com.adguard.mac.adguard LogStartWithDebug -bool YES
+```
+
+This will enable debug logging at startup, so the app starts writing logs from launch and up to the crash. After you collect the logs, turn startup debug logging off:
+
+```text
+defaults delete com.adguard.mac.adguard LogStartWithDebug
+```
 
 :::note
 
