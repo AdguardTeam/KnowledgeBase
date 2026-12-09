@@ -32,19 +32,29 @@ All logging controls are on the *Advanced* tab of the AdGuard settings. Don’t 
 If the support team hasn’t asked you for debug logs, the logs the app collects at the default level may be enough:
 
 1. Open AdGuard, click the gear icon, and select *Advanced*.
+
 1. Click *Export logs and system info*.
+
     ![Export logs and system info](https://cdn.adtidy.org/content/kb/ad_blocker/mac/export-logs.png)
+
 1. Save the archive and send it to [support@adguard.com](mailto:support@adguard.com), describing the problem.
+
     ![Save logs](https://cdn.adtidy.org/content/kb/ad_blocker/mac/export-logs-save.png)
 
 ## Collecting debug logs {#debug-logs}
 
 1. Open AdGuard, click the gear icon, and select *Advanced*.
+
 1. In the *Logging level* section, select *Debug*.
+
 1. If you want the archive to contain only the events around the issue, click *Reset logs*. This deletes the log entries collected so far.
+
 1. Reproduce the issue. Note the exact time — it will help our support team find the relevant log entries and solve the problem faster.
+
 1. Click *Export logs and system info*.
+
 1. In the system dialog, choose the folder where you want to save the archive and click *Save*.
+
 1. Once the export is complete, set the logging level back to *Default*.
 
     :::note
@@ -55,23 +65,21 @@ If the support team hasn’t asked you for debug logs, the logs the app collects
 
 1. Send the archive to [support@adguard.com](mailto:support@adguard.com), describe the problem, and mention the time you reproduced the issue.
 
-**If you’d rather track your issue on GitHub**:
+**If you’d rather track your issue on GitHub:**
 
 Go to the [AdGuard for Mac GitHub repo](https://github.com/AdguardTeam/AdguardForMac/issues) and click *New issue*. Then send the archive to [devteam@adguard.com](mailto:devteam@adguard.com). Include the time of the bug and a link to your issue (or its number). Alternatively, upload the archive to Google Drive and add the link to your issue.
 
 ## Collecting logs when AdGuard app is not responding {#crash-logs}
 
-In cases when you need to collect logs, but AdGuard is not responding, it is possible to use the Terminal:
+In cases when you need to collect logs, but AdGuard is not responding, it is possible to use the Terminal. Open **Terminal** and run the following command:
 
-- Open the Terminal and run the command:
-  
 ```text
-    log show --style compact --predicate '(subsystem == "com.adguard.mac.adguard") || (subsystem == "com.adguard.mac.adguard.network-extension")' --info --debug --last 1d > ~/Desktop/adguard-log.log
+log show --style compact --predicate '(subsystem == "com.adguard.mac.adguard") || (subsystem == "com.adguard.mac.adguard.network-extension")' --info --debug --last 1d > ~/Desktop/adguard-log.log
 ```
 
 This will save the last day’s logs to a file named *log.log* in the directory, where the terminal was launched.
 
-If the app stops working completely, run the following command in the terminal before trying to reproduce the issue:
+If the app stops working completely, run the following command in Terminal before trying to reproduce the issue:
 
 ```text
 defaults write com.adguard.mac.adguard LogStartWithDebug -bool YES
