@@ -37,9 +37,9 @@ _Уровень логирования_ определяет, какие дан�
 
 ## Фильтрация
 
-This section lets you manage filters, extensions, network settings, add websites to the allowlist, and create user rules.
+Этот раздел позволяет управлять фильтрами, расширениями, настройками сети, добавлять сайты в белый список и создавать пользовательские правила.
 
-[Learn how to create your own user rules](/general/ad-filtering/create-own-filters)
+[Узнайте, как создавать пользовательские правила](/general/ad-filtering/create-own-filters)
 
 ![Filtering \*mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/features/filtering.png)
 
@@ -57,7 +57,7 @@ AdGuard блокирует рекламу, трекеры и раздражит�
 
 :::
 
-[Read more about filters](https://adguard.com/en/blog/what-are-filters.html)
+[Подробнее о фильтрах](https://adguard.com/ru/blog/what-are-filters.html)
 
 ### Расширения
 

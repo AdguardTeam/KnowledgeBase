@@ -69,7 +69,7 @@ Dans cet article, nous donnons des exemples de la façon de configurer certains 
 
 ### How to use AdGuard with TorGuard
 
-*Here we presume that you are already a TorGuard client and have it installed on your device.*
+*Ici, nous présumons que vous êtes déjà un client TorGuard et que vous l'avez installé sur votre appareil.*
 
 1. Ouvrez AdGuard et accédez à **Paramètres** → **Filtrage** → **Réseau** → **Proxy** → **Serveur proxy**.
 
@@ -78,48 +78,48 @@ Dans cet article, nous donnons des exemples de la façon de configurer certains 
     | Champ         | Valeur                                      |
     | ------------- | ------------------------------------------- |
     | Type de proxy | *SOCKS5*                                    |
-    | Host du proxy | *proxy.torguard.org* or *proxy.torguard.io* |
-    | Port du proxy | *1080* or *1085* or *1090*                  |
+    | Host du proxy | *proxy.torguard.org* ou *proxy.torguard.io* |
+    | Port du proxy | *1080* ou *1085* ou *1090*                  |
 
-1. For **Username** and **Password** fields, enter your proxy username and proxy password you have chosen at TorGuard signup.
-
-1. Appuyez sur **Enregistrer et sélectionner**.
-
-1. Activez le commutateur Proxy principal et la protection AdGuard pour acheminer le trafic de votre appareil via le proxy.
-
-### How to use AdGuard with NordVPN
-
-1. Log in to your NordVPN account.
-
-1. Go to **Services** → **NordVPN** → **Manual setup** and set up your service credentials manually.
-
-1. You will receive a verification code on the email address you use for NordVPN. Use it on your NordVPN account as requested, then tap *Apply* and *OK* to save the changes.
-
-![Manual setup](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/outbound-proxy/nordvpn-manual-setup.png)
-
-1. Open the AdGuard app, go to **Settings** → **Filtering** → **Network** → **Proxy** → **Proxy server** → **Add proxy server**.
-
-1. Enter the following data:
-
-    | Champ         | Valeur                                                                                                                        |
-    | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-    | Type de proxy | *SOCKS5*                                                                                                                      |
-    | Host du proxy | Any server from [this list](https://support.nordvpn.com/hc/en-us/articles/20195967385745-NordVPN-proxy-setup-for-qBittorrent) |
-    | Port du proxy | *1080*                                                                                                                        |
-
-1. Enter your NordVPN credentials in the **Username** and **Password** fields.
+1. Pour les champs **Nom d'utilisateur** et **Mot de passe**, saisissez le nom d'utilisateur et le mot de passe proxy que vous avez choisi lors de votre inscription à TorGuard.
 
 1. Appuyez sur **Enregistrer et sélectionner**.
 
 1. Activez le commutateur Proxy principal et la protection AdGuard pour acheminer le trafic de votre appareil via le proxy.
 
-### How to use AdGuard with Shadowsocks
+### Comment utiliser AdGuard avec NordVPN
 
-*Here we presume that you have already configured a Shadowsocks server and a client on your device.*
+1. Connectez-vous à votre compte NordVPN.
+
+1. Accédez à **Services** → **NordVPN** → **Configuration manuelle** et configurez manuellement vos identifiants de service.
+
+1. Vous recevrez un code de vérification sur l'adresse email que vous utilisez pour NordVPN. Utilisez-le dans votre compte NordVPN comme demandé, puis appuyez sur *Appliquer* et *OK* pour enregistrer les modifications.
+
+![Configuration manuelle](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/outbound-proxy/nordvpn-manual-setup.png)
+
+1. Ouvrez l’application AdGuard, puis accédez à **Paramètres** → **Filtrage** → **Réseau** → **Proxy** → **Serveur proxy** → **Ajouter un serveur proxy**.
+
+1. Saisissez les données suivantes :
+
+    | Champ         | Valeur                                                                                                                              |
+    | ------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+    | Type de proxy | *SOCKS5*                                                                                                                            |
+    | Host du proxy | Tout serveur depuis [Cette liste](https://support.nordvpn.com/hc/en-us/articles/20195967385745-NordVPN-proxy-setup-for-qBittorrent) |
+    | Port du proxy | *1080*                                                                                                                              |
+
+1. Saisissez vos identifiants NordVPN dans les champs **Nom d'utilisateur** et **Mot de passe**.
+
+1. Appuyez sur **Enregistrer et sélectionner**.
+
+1. Activez le commutateur Proxy principal et la protection AdGuard pour acheminer le trafic de votre appareil via le proxy.
+
+### Comment utiliser AdGuard avec Shadowsocks
+
+*Nous supposons ici que vous avez déjà configuré un serveur Shadowsocks et un client sur votre appareil.*
 
 :::note
 
-You should remove Shadowsocks app from filtering before setting up the process (**App management** → **Shadowsocks** → **Route traffic through AdGuard**) to avoid infinite loops and drops.
+Vous devez exclure l’application Shadowsocks du filtrage avant de configurer le processus (**Gestion des applications** → **Shadowsocks** → **Acheminer le trafic via AdGuard**) afin d’éviter les boucles infinies et les interruptions de connexion.
 
 :::
 

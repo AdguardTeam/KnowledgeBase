@@ -1,6 +1,6 @@
 ---
 title: Opsætning af filtrering i Tor Browser
-sidebar_position: 10
+sidebar_position: 11
 ---
 
 :::info

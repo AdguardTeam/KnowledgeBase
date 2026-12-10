@@ -44,16 +44,16 @@ Od verze AdGuard pro Mac v2.18 beta je minimální podporovaná verze systému *
 Pokud váš Mac používá starší verzi systému macOS, nainstalujte jednu z následujících verzí:
 
 - macOS 10.9 a starší (pouze 64-bit)
-  https://agrd.io/macos-10-9
+https://agrd.io/macos-10-9
 
 - macOS 10.12
-  https://agrd.io/macos-10-12
+https://agrd.io/macos-10-12
 
 - macOS 10.13–10.14
-  https://agrd.io/macos-10-13-10-14
+https://agrd.io/macos-10-13-10-14
 
 - macOS 10.15–11
-  https://agrd.io/macos-10-15-11
+https://agrd.io/macos-10-15-11
 
 Stáhněte soubor `.dmg` a nainstalujte aplikaci obvyklým způsobem.
 
@@ -64,13 +64,13 @@ Od verze AdGuard pro Windows v8.0 je vyžadován systém **Windows 10 a novějš
 Pokud používáte starší verzi systému Windows, můžete nainstalovat jednu z následujících verzí:
 
 - Windows XP
-  https://agrd.io/windows-xp
+https://agrd.io/windows-xp
 
 - Windows 7
-  https://agrd.io/windows-7
+https://agrd.io/windows-7
 
 - Windows 8 and 8.1
-  https://agrd.io/windows-8-8-1
+https://agrd.io/windows-8-8-1
 
 Stáhněte soubor `.exe` a nainstalujte aplikaci obvyklým způsobem.
 
@@ -81,7 +81,7 @@ AdGuard Mini pro Mac vyžaduje **Safari 15 a novější (macOS 12 Monterey)**.
 Pokud vaše zařízení nepodporuje novější verzi prohlížeče Safari, zkuste nainstalovat beta verze aplikace AdGuard Mini skrze TestFlight:
 
 - AdGuard Mini v TestFlight
-  https://agrd.io/adguard_for_safari_testflight
+https://agrd.io/adguard_for_safari_testflight
 
 :::note
 
@@ -92,15 +92,15 @@ Sestavení TestFlight jsou k dispozici po omezenou dobu.
 Pokud váš systém používá starší verzi prohlížeče Safari, můžete zkusit nainstalovat jednu z dřívějších verzí:
 
 - AdGuard pro Safari v1.11.24
-  https://agrd.io/safari_release
+https://agrd.io/safari_release
 
 - AdGuard pro Safari v1.3.3
-  https://agrd.io/safari-1-3-3
+https://agrd.io/safari-1-3-3
 
 - AdGuard pro Safari v1.4.1
-  https://agrd.io/safari-1-4-1
+https://agrd.io/safari-1-4-1
 
 - AdGuard pro Safari v1.5.2
-  https://agrd.io/safari-1-5-2
+https://agrd.io/safari-1-5-2
 
 Starší verze prohlížeče Safari nemusí podporovat moderní rozhraní API pro blokování obsahu. Pokud je to možné, doporučujeme aktualizovat prohlížeč nebo operační systém na nejnovější verzi, kterou vaše zařízení podporuje.

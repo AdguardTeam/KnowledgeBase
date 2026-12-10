@@ -1396,7 +1396,7 @@ These modifiers are able to completely change the behavior of basic rules.
 | [$removeparam](#removeparam-modifier)       |                      ✅                      |                      ✅                       | ✅ [*[7]](#removeparam-modifier-limitations)  |                      ✅                       |              ❌              |                ❌                 |                    ❌                     |
 | [$replace](#replace-modifier)               |                      ✅                      |                      ❌                       |                      ❌                       |                      ✅                       |              ❌              |                ❌                 |                    ❌                     |
 | [$urltransform](#urltransform-modifier)     |                      ✅                      |                      ✅                       | ✅ [*[8]](#urltransform-modifier-limitations) |                      ✅                       |              ❌              |                ❌                 |                    ❌                     |
-| [$reason](#reason-modifier)                 |                      ✅                      |                      ⏳                       |                      ⏳                       |                      ⏳                       |              ⏳              |                ⏳                 |                    ❌                     |
+| [$reason](#reason-modifier)                 |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |              ❌              |                ❌                 |                    ❌                     |
 | [noop](#noop-modifier)                      |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |              ✅              |                ✅                 |                    ❌                     |
 | [$empty 👎](#empty-modifier "deprecated")    |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |              ❌              |                ❌                 |                    ❌                     |
 | [$mp4 👎](#mp4-modifier "deprecated")        |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |              ❌              |                ❌                 |                    ❌                     |
@@ -2420,7 +2420,7 @@ Use `@@` to negate `$removeheader`:
 - `@@||example.org^$removeheader` negates **all** `$removeheader` rules for URLs that match `||example.org^`.
 - `@@||example.org^$removeheader=header` negates the rule with `$removeheader=header` for any request matching `||example.org^`.
 
-`$removeheader` rules can also be disabled by `$document` and `$urlblock` exception rules. But basic exception rules without modifiers will not do that. For example, `@@||example.com^` will not disable `$removeheader=p` for requests to `example.com`, but `@@||example.com^$urlblock` will.
+`$removeheader` rules can also be disabled by `$document` and `$urlblock` exception rules. But basic exception rules without modifiers will not do that. For example, `@@||example.com^` will not disable `$removeheader=p` for requests to `example.com`, but `@@||example.com^$urlblock` will. A `$removeheader` rule with `$important` that outranks the exception still applies; an exception that also has `$important` outranks it in turn, for example, `@@||example.com^$document,important`.
 
 :::note
 
@@ -2683,7 +2683,7 @@ $removeparam=/^(utm_content|utm_campaign|utm_referrer)=/
 
 With these rules, specified UTM parameters will be removed from any request save for requests to `example.org`.
 
-`$removeparam` rules can also be disabled by `$document` and `$urlblock` exception rules. But basic exception rules without modifiers do not do that. For example, `@@||example.com^` will not disable `$removeparam=p` for requests to **example.com**, but `@@||example.com^$urlblock` will.
+`$removeparam` rules can also be disabled by `$document` and `$urlblock` exception rules. But basic exception rules without modifiers do not do that. For example, `@@||example.com^` will not disable `$removeparam=p` for requests to **example.com**, but `@@||example.com^$urlblock` will. A `$removeparam` rule with `$important` that outranks the exception still applies; an exception that also has `$important` outranks it in turn, for example, `@@||example.com^$document,important`.
 
 ##### `$removeparam` modifier limitations {#removeparam-modifier-limitations}
 
@@ -2691,7 +2691,7 @@ With these rules, specified UTM parameters will be removed from any request save
 
 [AdGuard for Chromium MV3][ext-mv3] has some limitations:
 
-- Regular expressions, negation and allowlist rules are not supported.
+- Regular expressions, inversion (`$removeparam=~param`), and exception rules with `$removeparam`, such as `@@||example.com^$removeparam`, are not supported.
 - Each `$removeparam` rule with a named parameter gets its own declarative rule with a param-aware `urlFilter` (e.g. `^utm_source=`). Chrome DNR applies a redirect only once per navigation, so without this, only the highest-priority rule would fire and the rest would be skipped. The param-aware `urlFilter` makes each rule fire only when its target parameter is present, forming a redirect chain — one parameter stripped per hop — until all are removed. Chrome allows up to 20 hops per navigation, which is enough for real-world tracking URLs. These hops are invisible to users. Örnek:
 
     ```bash
@@ -3051,7 +3051,7 @@ In [AdGuard for Chromium MV3][ext-mv3], the `$urltransform` modifier has the fol
 
 #### **`$reason`** {#reason-modifier}
 
-The `$reason` modifier allows you to add a custom explanation message that will be displayed on the blocking page when a request is blocked by this rule. This modifier only works with the `$document` content-type modifier.
+The `$reason` modifier allows you to add a custom explanation message that will be displayed on the blocking page when a request is blocked by this rule. This modifier only works with the `$document` content-type modifier or `$all`.
 
 **Character limitations and escaping requirements:**
 
@@ -3080,10 +3080,9 @@ Instead of custom text, you can use predefined tokens that will be automatically
 
 :::info Uyumluluk
 
-- Rules with the `$reason` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with CoreLibs v1.20 or later.
-- Support for these rules is planned in:
-    - AdGuard Browser Extension — see [tsurlfilter#163](https://github.com/AdguardTeam/tsurlfilter/issues/163).
-    - AdGuard for iOS and AdGuard Mini for Mac — see [SafariConverterLib#83](https://github.com/AdguardTeam/SafariConverterLib/issues/83).
+- Rules with the `$reason` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.20 or later.
+- Rules with the `$reason` modifier are supported by [AdGuard Browser Extension][ext-chr], [AdGuard for Chromium MV3][ext-mv3], and [AdGuard for Firefox][ext-ff] v5.7 or later.
+- AdGuard for iOS and AdGuard Mini for Mac do not support this modifier: Safari cannot show a custom blocking page. SafariConverterLib will discard the modifier during conversion (see [SafariConverterLib#83](https://github.com/AdguardTeam/SafariConverterLib/issues/83)).
 - AdGuard Mini for Android does not support these rules.
 
 :::
@@ -5037,6 +5036,8 @@ An absolute URL from the same origin is allowed from any folder.
 
 An absolute `file:` URL target is a local source. It follows the same containment rule: the ad blocker resolves it inside the directory of the file that contains the directive, and ignores a target outside this directory without downloading it. A `file:` target is resolved only when the filter itself is loaded from a `file:` URL. In a filter that is loaded from another URL, the ad blocker ignores the include without a request.
 
+A scheme-less target whose first path segment has the `userinfo@host` shape, for example `user:pass@example.org/path/includedfile.txt`, is invalid. The ad blocker rejects it with an error before it reads a file or makes a request. The error hides the username and the password. The query and the fragment are not part of the path, so a colon and an at sign in them are ignored. Both `/` and `\` separate path segments here. A colon in a later path segment is not userinfo, so `sub/file:name@2x.txt` stays a path. An at sign without a userinfo colon also stays a path, for example `file@2x.txt`. An absolute Windows path stays a path, for example `C:\filters\include.txt`, and the same target is ignored for a URL origin. A drive-relative path such as `C:file@2x.txt` is rejected because it has the userinfo shape.
+
 If an included file inside this directory is not found or unavailable, the whole filter update should fail.
 
 :::info Uyumluluk
@@ -5048,6 +5049,12 @@ Ignoring an `!#include` that points outside the directory of the file that conta
 :::info Uyumluluk
 
 An absolute `file:` URL target in `!#include` is supported by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions may build a doubled path and fail the filter update, or reject such an include.
+
+:::
+
+:::info Uyumluluk
+
+A scheme-less `!#include` target whose first path segment has the `userinfo@host` shape is rejected by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions may resolve it as a path, drop the include, or fail with a different error.
 
 :::
 
@@ -5076,6 +5083,9 @@ Filter URL: `https://example.org/path/filter.txt`
 !
 ! Invalid (another origin):
 !#include https://domain.com/path/includedfile.txt
+!
+! Invalid (scheme-less userinfo):
+!#include user:pass@example.org/path/includedfile.txt
 ```
 
 #### Conditions {#conditions-directive}

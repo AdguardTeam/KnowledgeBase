@@ -1,6 +1,6 @@
 ---
 title: 在 Tor 浏览器设置过滤
-sidebar_position: 10
+sidebar_position: 11
 ---
 
 :::info

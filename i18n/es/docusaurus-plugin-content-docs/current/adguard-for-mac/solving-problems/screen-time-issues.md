@@ -1,6 +1,6 @@
 ---
 title: Incompatibilidad con Screen Time
-sidebar_position: 11
+sidebar_position: 13
 ---
 
 :::info

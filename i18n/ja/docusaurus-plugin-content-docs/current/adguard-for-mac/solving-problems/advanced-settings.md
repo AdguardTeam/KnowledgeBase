@@ -1,6 +1,6 @@
 ---
 title: 高度な設定（詳細設定）ガイド
-sidebar_position: 9
+sidebar_position: 10
 ---
 
 :::info
