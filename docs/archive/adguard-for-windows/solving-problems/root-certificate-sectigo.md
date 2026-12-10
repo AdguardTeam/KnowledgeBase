@@ -90,4 +90,8 @@ To deploy it across multiple computers, use Group Policy: *Computer Configuratio
 
 If you no longer need the certificate, do the following:
 
-Open *certlm.msc* → *Trusted Root Certification Authorities* → *Certificates* → right-click *Sectigo Public Code Signing Root R46* → *Delete*.
+Open *certmgr.msc* → *Trusted Root Certification Authorities* → *Certificates* → right-click *Sectigo Public Code Signing Root R46* → *Delete*.
+
+There is another way to proceed:
+
+ Run `mmc.exe` as administrator → *File* → *Add/Remove Snap-in* → *Certificates* → *Add* → *Computer account* → *Next* → *Local computer* → *Finish* → *OK*. Then open *Certificates (Local Computer)* → *Trusted Root Certification Authorities* → *Certificates* → right-click *Sectigo Public Code Signing Root R46* → *Delete*.
