@@ -1,6 +1,6 @@
 ---
 title: Filterung im Tor-Browser einrichten
-sidebar_position: 10
+sidebar_position: 12
 ---
 
 :::info

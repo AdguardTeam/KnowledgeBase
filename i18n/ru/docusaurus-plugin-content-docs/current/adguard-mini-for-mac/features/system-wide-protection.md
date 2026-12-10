@@ -35,15 +35,15 @@ _Системная защита_ находится в разделе _Расш
 
 ![Системная защита](https://cdn.adtidy.org/content/release_notes/ad_blocker/mini_for_mac/v3.0/system-wide-protection.png)
 
-When you first enable _System-wide protection_, you’ll get a request to install the URL filter on your computer. Нажмите _Установить_ — появится системное сообщение с запросом на добавление настроек фильтра. Это стандартное поведение macOS. AdGuard не видит и не хранит эти данные.
+При первом включении _Системной защиты_ вы получите запрос на установку URL-фильтра. Нажмите _Установить_ — появится системное сообщение с запросом на добавление настроек фильтра. Это стандартное поведение macOS. AdGuard не видит и не хранит эти данные.
 
-![System-wide protection requires a URL filter](https://cdn.adtidy.org/content/release_notes/ad_blocker/mini_for_mac/v3.0/install-screen.png)
+![Системная защита требует URL-фильтр](https://cdn.adtidy.org/content/release_notes/ad_blocker/mini_for_mac/v3.0/install-screen-ru.png)
 
 После установки URL-фильтра _Системная защита_ останется включённой по умолчанию. Отключить _Системную защиту_ можно в _Расширенной защите_.
 
 Вы также можете _Удалить URL-фильтр_ в контекстном меню в правом верхнем углу (⋮). Если вы хотите сбросить фильтр, не удаляя его, чтобы устранить проблемы с подключением, выберите _Сбросить кеш_.
 
-Также можно отключить URL-фильтр на Mac: _Системные настройки_ → _Сеть_ → _VPN и фильтры_ → _Фильтры и прокси_. Change _Enabled_ to _Disabled_ in the _Status menu_. После этого AdGuard Mini автоматически отключит _Системную защиту_.
+Также можно отключить URL-фильтр на Mac: _Системные настройки_ → _Сеть_ → _VPN и фильтры_ → _Фильтры и прокси_. Измените _Включено_ на _Выключено_ в _Меню Статуса_. После этого AdGuard Mini автоматически отключит _Системную защиту_.
 
 ## Уровни защиты
 
@@ -53,7 +53,7 @@ When you first enable _System-wide protection_, you’ll get a request to instal
 - _Безопасный_ блокирует рекламу, трекеры, фишинг и вредоносное ПО
 - _Семейный_ блокирует рекламу, трекеры, фишинг, вредоносное ПО и контент для взрослых
 
-![Three levels of protection](https://cdn.adtidy.org/content/release_notes/ad_blocker/mini_for_mac/v3.0/levels-of-protection.png)
+![Три уровня защиты](https://cdn.adtidy.org/content/release_notes/ad_blocker/mini_for_mac/v3.0/levels-of-protection-ru.png)
 
 ## Устранение неполадок
 
@@ -70,7 +70,7 @@ When you first enable _System-wide protection_, you’ll get a request to instal
 ### Системная защита не включается
 
 - **На вашем Mac установлена более ранняя версия macOS.** Для URL-фильтра Apple требуется macOS 26 Tahoe или более поздняя версия. В более ранних версиях эта настройка отключена, и приложение предлагает вам _обновиться до macOS Tahoe 26 или более поздней версии_.
-- **Ваша учётная запись не поддерживается.** _Системная защита_ работает только с первой учётной записью пользователя, созданной на Mac. If your account was added later, the setting is disabled and shows _Not supported on this Mac account_. See [Can I change my Mac account’s user ID?](/adguard-mini-for-mac/features/system-wide-protection/#can-i-change-my-mac-accounts-user-id) below.
+- **Ваша учётная запись не поддерживается.** _Системная защита_ работает только с первой учётной записью пользователя, созданной на Mac. Если ваша учётная запись была добавлена позже, настройка отключена и показывает _Не поддерживается для этой учётной записи Mac_. Читайте раздел [Могу ли я изменить идентификатор пользователя в своей учётной записи Mac?](/adguard-mini-for-mac/features/system-wide-protection/#can-i-change-my-mac-accounts-user-id) ниже.
 - **Настройка скрыта.** В релизной версии _Системная защита_ по умолчанию скрыта. Перейдите в _Настройки_ → _Разное_ и включите _Системную защиту (экспериментальная)_.
 - **У вас бесплатная версия.** Чтобы использовать _Системную защиту_, [приобретите лицензию AdGuard](https://adguard.com/license.html) или нажмите _Попробовать бесплатно_ в _Расширенной защите_ — у сас будет 14 дней пробного периода.
 

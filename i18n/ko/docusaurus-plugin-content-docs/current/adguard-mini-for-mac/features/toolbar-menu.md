@@ -1,6 +1,6 @@
 ---
 title: Safari toolbar menu
-sidebar_position: 9
+sidebar_position: 8
 ---
 
 ![Safari toolbar assistant](https://cdn.adtidy.org/content/kb/ad_blocker/mini_mac/assistant.png)

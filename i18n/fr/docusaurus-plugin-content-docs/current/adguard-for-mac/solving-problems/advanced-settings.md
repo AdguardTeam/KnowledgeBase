@@ -1,6 +1,6 @@
 ---
 title: Guide sur les Paramètres avancés
-sidebar_position: 9
+sidebar_position: 10
 ---
 
 :::info

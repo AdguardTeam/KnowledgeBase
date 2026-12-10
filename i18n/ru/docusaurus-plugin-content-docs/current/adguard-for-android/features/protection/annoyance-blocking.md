@@ -13,6 +13,6 @@ sidebar_position: 3
 
 В основе этой функции лежит Фильтр раздражителей, который блокирует всплывающие окна, окна онлайн-помощников, уведомления о куки, предложения скачать мобильное приложение и прочие раздражители, которые не являются рекламой, но могут мешать вам в интернете. [Подробнее о фильтрах раздражителей](/general/ad-filtering/adguard-filters/#adguard-filters)
 
-_Annoyance blocking_ is a section of the app where you can choose which categories of irritating elements to block. The toggle next to its name turns all of them on or off at once. Each option below is a separate filter: you can enable only the ones you need.
+В разделе _Блокировка раздражителей_ можно выбрать категории назойливых элементов, которые приложение будет блокировать. Переключатель рядом с названием раздела включает или отключает их все одновременно. Каждый пункт ниже представляет собой отдельный фильтр: активировируйте только те, которые вам нужны.
 
 ![Блокировка раздражителей \*mobile_border](https://cdn.adtidy.org/blog/new/lwujvannoyance.png)

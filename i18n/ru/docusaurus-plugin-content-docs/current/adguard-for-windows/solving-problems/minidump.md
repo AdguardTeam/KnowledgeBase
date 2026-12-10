@@ -1,6 +1,6 @@
 ---
 title: Как собрать минидамп BSOD
-sidebar_position: 9
+sidebar_position: 8
 ---
 
 :::info

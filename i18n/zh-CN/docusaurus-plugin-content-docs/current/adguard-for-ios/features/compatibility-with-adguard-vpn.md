@@ -1,6 +1,6 @@
 ---
 title: AdGuard VPN 兼容模式
-sidebar_position: 8
+sidebar_position: 7
 ---
 
 :::info

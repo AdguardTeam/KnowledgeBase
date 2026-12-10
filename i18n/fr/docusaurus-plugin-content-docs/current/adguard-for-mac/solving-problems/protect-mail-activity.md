@@ -1,6 +1,6 @@
 ---
 title: Protect Mail Activity et AdGuard
-sidebar_position: 8
+sidebar_position: 9
 ---
 
 :::info

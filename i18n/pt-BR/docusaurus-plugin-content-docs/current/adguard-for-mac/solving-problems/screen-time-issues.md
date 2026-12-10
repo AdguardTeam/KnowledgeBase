@@ -1,6 +1,6 @@
 ---
 title: Incompatibilidade com o tempo de tela
-sidebar_position: 11
+sidebar_position: 12
 ---
 
 :::info
