@@ -1447,7 +1447,7 @@ These modifiers are able to completely change the behavior of basic rules.
 | [$removeparam](#removeparam-modifier) | ✅ | ✅ | ✅ [*[7]](#removeparam-modifier-limitations) | ✅ | ❌ | ❌ | ❌ |
 | [$replace](#replace-modifier) | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ |
 | [$urltransform](#urltransform-modifier) | ✅ | ✅ | ✅ [*[8]](#urltransform-modifier-limitations) | ✅ | ❌ | ❌ | ❌ |
-| [$reason](#reason-modifier) | ✅ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ❌ |
+| [$reason](#reason-modifier) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
 | [noop](#noop-modifier) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
 | [$empty 👎](#empty-modifier "deprecated") | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
 | [$mp4 👎](#mp4-modifier "deprecated") | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
@@ -3137,7 +3137,7 @@ In [AdGuard for Chromium MV3][ext-mv3], the `$urltransform` modifier has the fol
 #### **`$reason`** {#reason-modifier}
 
 The `$reason` modifier allows you to add a custom explanation message that will be displayed on the blocking page when a request is blocked by this rule.
-This modifier only works with the `$document` content-type modifier.
+This modifier only works with the `$document` content-type modifier or `$all`.
 
 **Character limitations and escaping requirements:**
 
@@ -3166,10 +3166,9 @@ Instead of custom text, you can use predefined tokens that will be automatically
 
 :::info Compatibility
 
-- Rules with the `$reason` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with CoreLibs v1.20 or later.
-- Support for these rules is planned in:
-    - AdGuard Browser Extension — see [tsurlfilter#163](https://github.com/AdguardTeam/tsurlfilter/issues/163).
-    - AdGuard for iOS and AdGuard Mini for Mac — see [SafariConverterLib#83](https://github.com/AdguardTeam/SafariConverterLib/issues/83).
+- Rules with the `$reason` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs] v1.20 or later.
+- Rules with the `$reason` modifier are supported by [AdGuard Browser Extension][ext-chr], [AdGuard for Chromium MV3][ext-mv3], and [AdGuard for Firefox][ext-ff] v5.7 or later.
+- AdGuard for iOS and AdGuard Mini for Mac do not support this modifier: Safari cannot show a custom blocking page. SafariConverterLib will discard the modifier during conversion (see [SafariConverterLib#83](https://github.com/AdguardTeam/SafariConverterLib/issues/83)).
 - AdGuard Mini for Android does not support these rules.
 
 :::
