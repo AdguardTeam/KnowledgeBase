@@ -27,7 +27,7 @@ Because Web of Trust relies on third-party APIs and external data, we cannot fix
 
 To stay protected from malicious and phishing websites, turn on *Browsing security* in *Protection*.
 
-Browsing security warns you before you visit suspicious or malware-infected pages and blocks access to untrusted domains. For details on how it works, see our [Browsing security guide](/kb/adguard-for-windows/protection/browsing-security/).
+Browsing security warns you before you visit suspicious or malware-infected pages and blocks access to untrusted domains. For details on how it works, see our [Browsing security guide](/adguard-for-windows/protection/browsing-security.md).
 
 ## How to remove the userscript manually
 
