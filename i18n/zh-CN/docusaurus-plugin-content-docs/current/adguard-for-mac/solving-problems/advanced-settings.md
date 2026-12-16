@@ -1,6 +1,6 @@
 ---
 title: 高级设置指南
-sidebar_position: 9
+sidebar_position: 10
 ---
 
 :::info

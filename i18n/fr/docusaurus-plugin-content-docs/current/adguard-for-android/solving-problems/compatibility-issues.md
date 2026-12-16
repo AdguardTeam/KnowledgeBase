@@ -28,9 +28,9 @@ Le mode *proxy automatique* n'est accessible que sur les appareils rootés. Pour
 
 La fonctionnalité DNS privé a été introduite dans Android Pie. Avant la version Q, le DNS privé ne perturbait pas la logique du filtrage DNS AdGuard et le transfert DNS via AdGuard fonctionnait normalement. Mais à partir de la version Q, la présence du DNS privés oblige les applications à rediriger le trafic via le résolveur du système plutôt que via AdGuard. Consultez le [blog des développeurs](https://android-developers.googleblog.com/2018/04/dns-over-tls-support-in-android-p.html) Android pour plus d'informations.
 
-- To solve the problem with Private DNS, use the `$network` rule
+- Pour résoudre le problème avec le DNS privé, utilisez la règle `$network`
 
-Certains fabricants d'appareils gardent les paramètres DNS privés masqués et définissent le mode 'Automatique' comme mode par défaut. Thus, disabling Private DNS is impossible but we can make the system think that the upstream is not valid by blocking it with a `$network` rule. For instance, if the system uses Google DNS by default, we can add rules `|8.8.4.4^$network` and `|8.8.8.8^$network` to block Google DNS.
+Certains fabricants d'appareils gardent les paramètres DNS privés masqués et définissent le mode 'Automatique' comme mode par défaut. Ainsi, il est impossible de désactiver le DNS privé mais nous pouvons faire croire au système que le serveur en amont n'est pas valide en le bloquant avec une règle `$network`. Par exemple, si le service utilise le DNS Google par défaut, nous pouvons ajouter les règles `|8.8.4.4^$network` et `|8.8.8.8^$network` pour bloquer le DNS Google.
 
 ## Navigateurs non pris en charge
 
@@ -48,17 +48,17 @@ Nécessite un accès root.
 
 ### Dolphin Browser: Dolphin Browser, Dolphin Browser Express
 
-AdGuard cannot filter its traffic when operating in the *Manual proxy* mode because this browser ignores system proxy settings.
+AdGuard ne peut pas filtrer son trafic lorsqu’il fonctionne en mode *Proxy manuel*, car ce navigateur ignore les paramètres proxy du système.
 
-- Use the *Local VPN* filtering mode to solve this problem
+- Utilisez le mode de filtrage *VPN local* pour résoudre ce problème
 
-### Opera mini: Opera mini, Opera mini with Yandex
+### Opera mini : Opera mini, Opera mini avec Yandex
 
-Opera mini drives traffic through a compression proxy by default and AdGuard is not able to decompress and filter it at the same time.
+Opera mini achemine le trafic via une compression proxy par défaut et AdGuard ne peut pas le décompresser et le filtrer en même temps.
 
 - Il n'y a pas de solution pour le moment
 
-### Puffin Browser: Puffin Browser, Puffin Browser Pro
+### Puffin Browser : Puffin Browser, Puffin Browser Pro
 
 Le navigateur Puffin achemine le trafic via une compression proxy par défaut et AdGuard ne peut pas le décompresser et le filtrer en même temps.
 

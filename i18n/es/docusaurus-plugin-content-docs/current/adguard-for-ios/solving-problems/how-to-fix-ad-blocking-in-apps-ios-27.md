@@ -1,75 +1,75 @@
 ---
-title: How to fix ad blocking in apps on iOS 27
+title: Cómo solucionar el bloqueo de anuncios en apps en iOS 27
 sidebar_position: 6
 ---
 
 :::info
 
-Este artículo trata sobre AdGuard para iOS, un bloqueador de anuncios multifuncional que protege tu dispositivo a nivel del sistema. To see how it works firsthand, [download the AdGuard app](https://agrd.io/download-kb-adblock).
+Este artículo trata sobre AdGuard para iOS, un bloqueador de anuncios multifuncional que protege tu dispositivo a nivel del sistema. Para ver cómo funciona de primera mano, [descarga la app AdGuard](https://agrd.io/download-kb-adblock).
 
 :::
 
-Even with [DNS protection](/adguard-for-ios/features/dns-protection/) enabled, you may sometimes encounter ads in apps and browsers other than Safari. On devices running iOS 27 or later with _AdGuard_ DNS implementation in _Split-Tunnel_ mode, the system feature _Connectivity Assist_ can interfere with DNS protection.
+Incluso con la [protección de DNS](/adguard-for-ios/features/dns-protection/) activada, a veces puedes encontrarte con anuncios en apps y navegadores distintos de Safari. En dispositivos con iOS 27 o posterior que usan la implementación de DNS de _AdGuard_ en modo _Split-Tunnel_, la función del sistema _Connectivity Assist_ puede interferir con la protección de DNS.
 
-Because this is a known issue, AdGuard proactively displays a one-time warning dialog — **Connectivity Assist may affect ad blocking** — when all of the following conditions are met:
+Como es un problema conocido, AdGuard muestra de forma proactiva un aviso único — **Connectivity Assist puede afectar al bloqueo de anuncios** — cuando se cumplen todas las condiciones siguientes:
 
-- The device runs iOS 27 or later
-- _DNS protection_ is enabled
-- _DNS implementation_ is set to _AdGuard_
-- _Tunnel mode_ is set to _Split_
-- The warning has not been shown or dismissed before
+- El dispositivo ejecuta iOS 27 o posterior
+- La _protección de DNS_ está activada
+- La _implementación de DNS_ está configurada como _AdGuard_
+- El _modo de túnel_ está configurado como _Split_
+- El aviso no se ha mostrado ni descartado antes
 
-![Connectivity Assist warning dialog](https://cdn.adtidy.org/content/kb/ad_blocker/iOS/connectivity-assist-warning-new.png)
+![Aviso de Connectivity Assist](https://cdn.adtidy.org/content/kb/ad_blocker/iOS/connectivity-assist-warning-new.png)
 
-This alert can appear on the main screen, the _Protection_ screen, or the _DNS protection_ screen. It points only to a potential conflict: iOS restricts third-party apps from reading system toggles, so AdGuard cannot detect whether _Connectivity Assist_ is actually turned on. If you have already dismissed the dialog, it will not appear again.
+Este aviso puede aparecer en la pantalla principal, en la pantalla _Protección_ o en la pantalla _Protección de DNS_. Solo indica un posible conflicto: iOS restringe que las apps de terceros lean las opciones del sistema, así que AdGuard no puede detectar si _Connectivity Assist_ está realmente activado. Si ya has descartado el aviso, no volverá a aparecer.
 
 :::note
 
-Ad blocking in Safari may continue working normally even when ads appear in other apps. Safari uses content blocking rules directly inside the browser, which operate independently of DNS protection and are unaffected by network routing.
+El bloqueo de anuncios en Safari puede seguir funcionando con normalidad aunque aparezcan anuncios en otras apps. Safari usa reglas de bloqueo de contenido directamente dentro del navegador, que funcionan con independencia de la protección de DNS y no se ven afectadas por el enrutamiento de red.
 
 :::
 
-## What is Connectivity Assist and why it matters
+## Qué es Connectivity Assist y por qué importa
 
-In iOS 27, Apple renamed _Wi-Fi Assist_ to _Connectivity Assist_ and moved it to _Settings_ → _Wi-Fi_. When turned on, it allows your device to use mobile data to supplement Wi-Fi whenever the wireless connection is slow or unstable.
+En iOS 27, Apple cambió el nombre de _Wi-Fi Assist_ a _Connectivity Assist_ y lo trasladó a _Ajustes_ → _Wi-Fi_. Cuando está activada, permite que tu dispositivo use datos móviles para complementar el Wi-Fi siempre que la conexión inalámbrica sea lenta o inestable.
 
-This mechanism directly conflicts with DNS protection. When an app requests an ad domain over Wi-Fi, the query reaches AdGuard’s local tunnel and is blocked as expected. However, because no valid response is returned, iOS misinterprets the block as a network resolution failure on Wi-Fi. _Connectivity Assist_ then intervenes and automatically repeats the exact same DNS request over the cellular network. In _Split-Tunnel_ mode, this cellular fallback bypasses AdGuard’s local VPN tunnel completely. As a result, the ad domain resolves unfiltered over mobile data, and ads slip through.
+Este mecanismo entra en conflicto directo con la protección de DNS. Cuando una app solicita un dominio de anuncios por Wi-Fi, la consulta llega al túnel local de AdGuard y se bloquea como se espera. Sin embargo, como no se devuelve ninguna respuesta válida, iOS interpreta el bloqueo como un fallo de resolución de red en el Wi-Fi. _Connectivity Assist_ interviene entonces y repite automáticamente la misma consulta DNS por la red móvil. En el modo _Split-Tunnel_, este fallback móvil omite por completo el túnel VPN local de AdGuard. Como resultado, el dominio de anuncios se resuelve sin filtrar por los datos móviles y los anuncios se cuelan.
 
-## How to fix this issue
+## Cómo solucionar este problema
 
-1. Open the iOS _Settings_ app.
-2. Tap _Wi-Fi_ and make sure Wi-Fi is turned on.
-3. Scroll down to _Connectivity Assist_ and turn it off. If this option is not visible, make sure _Mobile Data_ (or _Cellular_) is turned on in _Settings_ for the toggle to appear.
-4. Verify the result: open the apps or websites where ads previously appeared to confirm they no longer load.
+1. Abre la app _Ajustes_ de iOS.
+2. Toca _Wi-Fi_ y asegúrate de que el Wi-Fi esté activado.
+3. Desplázate hasta _Connectivity Assist_ y desactívalo. Si esta opción no aparece, asegúrate de que _Datos móviles_ (o _Celular_) esté activado en _Ajustes_ para que aparezca el interruptor.
+4. Verifica el resultado: abre las apps o sitios web donde antes aparecían anuncios para confirmar que ya no se cargan.
 
 :::note
 
-Do not use the _Activity_ screen to verify the fix. AdGuard records blocked DNS queries on the Wi-Fi interface regardless of whether iOS subsequently circumvents the tunnel via cellular. As a result, the _Activity_ log will show blocked requests even when ads are actively loading on your device.
+No uses la pantalla _Actividad_ para verificar la solución. AdGuard registra las consultas DNS bloqueadas en la interfaz Wi-Fi independientemente de que iOS posteriormente eluda el túnel por la red móvil. Como resultado, el registro de _Actividad_ mostrará solicitudes bloqueadas incluso cuando se estén cargando anuncios activamente en tu dispositivo.
 
 :::
 
-If ads still get through after you turn _Connectivity Assist_ off, contact us at [support@adguard.com](mailto:support@adguard.com) so we can diagnose your setup.
+Si los anuncios siguen colándose después de desactivar _Connectivity Assist_, escríbenos a [support@adguard.com](mailto:support@adguard.com) para que podamos diagnosticar tu configuración.
 
-## Alternatives and their limitations
+## Alternativas y sus limitaciones
 
-If you prefer not to disable _Connectivity Assist_, two other configurations are sometimes used. These are workarounds with trade-offs, not a fix, and neither is an equal-value replacement for turning it off.
+Si prefieres no desactivar _Connectivity Assist_, a veces se usan otras dos configuraciones. Son soluciones alternativas con contrapartidas, no una solución definitiva, y ninguna equivale a desactivarlo.
 
-### Native implementation
+### Implementación nativa
 
-With _DNS implementation_ set to _Native_, the DNS server is configured directly by iOS rather than AdGuard. In this mode, AdGuard does not establish a local VPN tunnel, which can reduce the possibility of DNS requests being diverted by the system.
+Con la _implementación de DNS_ configurada como _Nativa_, el servidor DNS lo configura iOS directamente, no AdGuard. En este modo, AdGuard no establece un túnel VPN local, lo que puede reducir la posibilidad de que el sistema desvíe las consultas DNS.
 
-However, you lose core features of AdGuard’s DNS protection:
+Sin embargo, pierdes funciones esenciales de la protección de DNS de AdGuard:
 
-- No local DNS filtering
-- No custom DNS rules
-- No statistics on DNS requests in AdGuard
+- Sin filtrado DNS local
+- Sin reglas DNS personalizadas
+- Sin estadísticas de consultas DNS en AdGuard
 
-Additionally, the _Native_ implementation does not work while a VPN is active.
+Además, la implementación _Nativa_ no funciona mientras hay una VPN activa.
 
-### Full tunnel
+### Túnel completo
 
-In _Full-Tunnel_ mode, all DNS traffic is routed through AdGuard rather than filtered selectively. While this can prevent traffic from bypassing the tunnel, it comes with significant caveats:
+En el modo _Full-Tunnel_, todo el tráfico DNS se enruta a través de AdGuard en lugar de filtrarse de forma selectiva. Aunque esto puede impedir que el tráfico eluda el túnel, conlleva advertencias importantes:
 
-- _Full_ tunnel mode cannot run alongside other VPN apps — no other personal VPN can run at the same time.
-- It may cause connection problems: if the chosen DNS server does not respond, internet access will stop working entirely.
-- It can negatively affect certain apps and services, such as FaceTime.
+- El modo de túnel _completo_ no puede ejecutarse junto con otras apps de VPN — ninguna otra VPN personal puede ejecutarse al mismo tiempo.
+- Puede causar problemas de conexión: si el servidor DNS elegido no responde, el acceso a Internet dejará de funcionar por completo.
+- Puede afectar negativamente a ciertas apps y servicios, como FaceTime.

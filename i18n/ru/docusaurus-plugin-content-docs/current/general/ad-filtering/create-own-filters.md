@@ -1396,7 +1396,7 @@ domain.com###banner
 | [$removeparam](#removeparam-modifier)       |                      ✅                      |                      ✅                       | ✅ [*[7]](#removeparam-modifier-limitations)  |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
 | [$replace](#replace-modifier)               |                      ✅                      |                      ❌                       |                      ❌                       |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
 | [$urltransform](#urltransform-modifier)     |                      ✅                      |                      ✅                       | ✅ [*[8]](#urltransform-modifier-limitations) |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
-| [$reason](#reason-modifier)                 |                      ✅                      |                      ⏳                       |                      ⏳                       |                      ⏳                       |             ⏳              |                ⏳                 |                    ❌                     |
+| [$reason](#reason-modifier)                 |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
 | [noop](#noop-modifier)                      |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ✅              |                ✅                 |                    ❌                     |
 | [$empty 👎](#empty-modifier "устарел")       |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
 | [$mp4 👎](#mp4-modifier "устарел")           |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
@@ -2420,7 +2420,7 @@ AdGuard использует тот же синтаксис правил фил�
 - `@@||example.org^$removeheader` отменяет **все** правила `$removeheader` для URL-адресов, соответствующих `||example.org^`.
 - `@@||example.org^$removeheader=header` отменяет все правила с `$removeheader=header` для любого запроса, соответствующего `||example.org^`.
 
-Правила с `$removeheader` также можно отключить, используя правила-исключения `$document` и `$urlblock`. Но базовые правила-исключения без модификаторов не смогут этого сделать. Например, `@@||example.com^` не отключит `$removeheader=p` для запросов к `example.com`, а `@@||example.com^$urlblock` отключит.
+Правила с `$removeheader` также можно отключить, используя правила-исключения `$document` и `$urlblock`. Но базовые правила-исключения без модификаторов не смогут этого сделать. Например, `@@||example.com^` не отключит `$removeheader=p` для запросов к `example.com`, а `@@||example.com^$urlblock` отключит. A `$removeheader` rule with `$important` that outranks the exception still applies; an exception that also has `$important` outranks it in turn, for example, `@@||example.com^$document,important`.
 
 :::note
 
@@ -2683,7 +2683,7 @@ $removeparam=/^(utm_content|utm_campaign|utm_referrer)=/
 
 Эти правила удаляют указанные UTM-параметры из всех запросов, кроме запросов к `example.org`.
 
-Правила с `$removeparam` также можно отключить с помощью правил исключений с `$document` и `$urlblock`. Но базовые правила исключений без модификаторов не могут этого сделать. Например, `@@||example.com^` не отключит `$removeparam=p` для запросов к **example.com**, а вот `@@||example.com^$urlblock` — отключит.
+Правила с `$removeparam` также можно отключить с помощью правил исключений с `$document` и `$urlblock`. Но базовые правила исключений без модификаторов не могут этого сделать. Например, `@@||example.com^` не отключит `$removeparam=p` для запросов к **example.com**, а вот `@@||example.com^$urlblock` — отключит. A `$removeparam` rule with `$important` that outranks the exception still applies; an exception that also has `$important` outranks it in turn, for example, `@@||example.com^$document,important`.
 
 ##### Ограничения модификатора `$removeparam` {#removeparam-modifier-limitations}
 
@@ -2691,7 +2691,7 @@ $removeparam=/^(utm_content|utm_campaign|utm_referrer)=/
 
 [AdGuard для Chrome MV3][ext-mv3] имеет некоторые ограничения:
 
-- Регулярные выражения, отрицание и правила белого списка не поддерживаются.
+- Regular expressions, inversion (`$removeparam=~param`), and exception rules with `$removeparam`, such as `@@||example.com^$removeparam`, are not supported.
 - Каждое правило `$removeparam` с именованным параметром получает собственное декларативное правило с учитывающим параметры `urlFilter` (например, `^utm_source=`). Chrome DNR применяет перенаправление только один раз за навигацию, поэтому без этого сработало бы только правило с наивысшим приоритетом, а остальные были бы пропущены. Учитывающий параметры фильтр `urlFilter` обеспечивает срабатывание каждого правила только при наличии целевого параметра, формируя цепочку перенаправлений — по одному параметру удаляется на каждом переходе, — пока все не будут удалены. Chrome допускает до 20 переходов за одну навигацию, чего достаточно для реально используемых URL-адресов отслеживания. Эти переходы невидимы для пользователей. Пример:
 
     ```bash
@@ -3051,7 +3051,7 @@ If the full target URL with a tracking parameter is Base64-encoded, the same app
 
 #### **`$reason`** {#reason-modifier}
 
-Модификатор `$reason` позволяет добавить собственное поясняющее сообщение, которое будет отображаться на странице блокировки, когда запрос блокируется этим правилом. Этот модификатор работает только с модификатором типа содержимого `$document`.
+Модификатор `$reason` позволяет добавить собственное поясняющее сообщение, которое будет отображаться на странице блокировки, когда запрос блокируется этим правилом. This modifier only works with the `$document` content-type modifier or `$all`.
 
 **Ограничения на количество символов и требования к экранированию:**
 
@@ -3080,11 +3080,10 @@ If the full target URL with a tracking parameter is Base64-encoded, the same app
 
 :::info Совместимость
 
-- Rules with the `$reason` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with CoreLibs v1.20 or later.
-- Support for these rules is planned in:
-    - AdGuard Browser Extension — see [tsurlfilter#163](https://github.com/AdguardTeam/tsurlfilter/issues/163).
-    - AdGuard for iOS and AdGuard Mini for Mac — see [SafariConverterLib#83](https://github.com/AdguardTeam/SafariConverterLib/issues/83).
-- Блокировщик контента AdGuard не поддерживает эти правила.
+- Rules with the `$reason` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.20 or later.
+- Rules with the `$reason` modifier are supported by [AdGuard Browser Extension][ext-chr], [AdGuard for Chromium MV3][ext-mv3], and [AdGuard for Firefox][ext-ff] v5.7 or later.
+- AdGuard for iOS and AdGuard Mini for Mac do not support this modifier: Safari cannot show a custom blocking page. SafariConverterLib will discard the modifier during conversion (see [SafariConverterLib#83](https://github.com/AdguardTeam/SafariConverterLib/issues/83)).
+- AdGuard Mini for Android does not support these rules.
 
 :::
 
@@ -5037,6 +5036,8 @@ An absolute URL from the same origin is allowed from any folder.
 
 An absolute `file:` URL target is a local source. It follows the same containment rule: the ad blocker resolves it inside the directory of the file that contains the directive, and ignores a target outside this directory without downloading it. A `file:` target is resolved only when the filter itself is loaded from a `file:` URL. In a filter that is loaded from another URL, the ad blocker ignores the include without a request.
 
+A scheme-less target whose first path segment has the `userinfo@host` shape, for example `user:pass@example.org/path/includedfile.txt`, is invalid. The ad blocker rejects it with an error before it reads a file or makes a request. The error hides the username and the password. The query and the fragment are not part of the path, so a colon and an at sign in them are ignored. Both `/` and `\` separate path segments here. A colon in a later path segment is not userinfo, so `sub/file:name@2x.txt` stays a path. An at sign without a userinfo colon also stays a path, for example `file@2x.txt`. An absolute Windows path stays a path, for example `C:\filters\include.txt`, and the same target is ignored for a URL origin. A drive-relative path such as `C:file@2x.txt` is rejected because it has the userinfo shape.
+
 If an included file inside this directory is not found or unavailable, the whole filter update should fail.
 
 :::info Совместимость
@@ -5053,15 +5054,21 @@ An absolute `file:` URL target in `!#include` is supported by the [FiltersDownlo
 
 :::info Совместимость
 
+A scheme-less `!#include` target whose first path segment has the `userinfo@host` shape is rejected by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions may resolve it as a path, drop the include, or fail with a different error.
+
+:::
+
+:::info Совместимость
+
 A cyclic `!#include`, where a filter includes itself directly or through another file, is rejected with the `Cyclic include detected` error by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions may repeat the download until it fails.
 
 :::
 
-Ограничение по источнику должно быть отключено для локальных пользовательских фильтров.
+Same-origin limitation should be disabled for local custom filters.
 
 **Примеры**
 
-URL фильтра: `https://example.org/path/filter.txt`
+Filter URL: `https://example.org/path/filter.txt`
 
 ```adblock
 ! Корректный (тот же источник):
@@ -5074,15 +5081,18 @@ URL фильтра: `https://example.org/path/filter.txt`
 ! Ignored (outside the directory):
 !#include ../path2/includedfile.txt
 !
-! Некорректный (другой источник):
+! Invalid (another origin):
 !#include https://domain.com/path/includedfile.txt
+!
+! Invalid (scheme-less userinfo):
+!#include user:pass@example.org/path/includedfile.txt
 ```
 
 #### Условия {#conditions-directive}
 
-Разработчики фильтра могут использовать условия, чтобы подставлять разные правила в зависимости от типа блокировщика. Директива с условием, начинающаяся с директивы `!#if`, должна явно прерываться директивой `!#endif`. Условия поддерживают все основные логические операторы. Both operands of `&&` and `||` must be non-empty. An empty operand makes the condition invalid, for example `!#if adguard ||`.
+Filter maintainers can use conditions to supply different rules depending on the ad blocker type. A conditional directive beginning with an `!#if` directive must explicitly be terminated with an `!#endif` directive. Conditions support all basic logical operators. Both operands of `&&` and `||` must be non-empty. An empty operand makes the condition invalid, for example `!#if adguard ||`.
 
-Есть два возможных сценария:
+There are two possible scenarios:
 
 1. Если блокировщик рекламы встречает директиву `!#if` и не встречает директиву `!#else`, то он компилирует код между директивами `!#if` и `!#endif` только в том случае, если указанное условие истинно.
 
@@ -5090,7 +5100,7 @@ URL фильтра: `https://example.org/path/filter.txt`
 
 :::note
 
-Пробелы имеют значение. `!#if` является допустимой директивой, а `!# if` — нет.
+Whitespaces matter. `!#if` is a valid directive, while `!# if` is not.
 
 :::
 
@@ -5176,7 +5186,7 @@ An `!#if` condition with an empty operand, for example `!#if adguard||` or `!#if
 
 The `!#else` directive is supported by the [FiltersDownloader][gh-filters-downloader] v1.1.20 or later.
 
-It is already supported for filter lists compiled by the [FiltersRegistry][], but it still may not be supported by AdGuard products when adding a filter list with `!#else` as a custom one. Следующие продукты будут поддерживать его в указанных версиях или более поздних версиях:
+It is already supported for filter lists compiled by the [FiltersRegistry][], but it still may not be supported by AdGuard products when adding a filter list with `!#else` as a custom one. The following products will support it in the mentioned versions or later:
 
 - AdGuard для Windows, Mac и Android c [CoreLibs][] 1.13;
 - Браузерное расширение AdGuard 4.2.208;
@@ -5198,9 +5208,9 @@ A conditional block with a nested `!#if` and an outer `!#else` is resolved corre
 
 #### Правила фильтрации в Safari {#safari-affinity-directive}
 
-Лимит каждого блокировщика контента Safari — 150 000 активных правил. Но в AdGuard для Safari и AdGuard для iOS мы разделили правила на 6 блокировщиков контента, тем самым увеличив лимит правил до 900 000.
+Safari’s limit for each content blocker is 150,000 active rules. But in AdGuard Mini for Mac and AdGuard for iOS, we’ve split the rules into 6 content blockers, thus increasing the rule limit to 900,000.
 
-Какие фильтры содержатся в каждом блокировщике контента:
+Here is the composition of each content blocker:
 
 - AdGuard General — Блокировка рекламы, Языковые
 - AdGuard Privacy — Антитрекинг
@@ -5209,11 +5219,11 @@ A conditional block with a nested `!#if` and an outer `!#else` is resolved corre
 - AdGuard Other — Другие
 - AdGuard Custom — Собственные
 
-Пользовательские правила и белый список добавляются в каждый блокировщик контента.
+User rules and allowlist are added to every content blocker.
 
 :::caution
 
-Основной недостаток использования нескольких блокировщиков контента в том, что правила из разных блокировщиков применяются независимо друг от друга. На правила блокировки это не влияет, но с правилами разблокировки могут быть проблемы. Если правило блокировки есть в одном блокировщике контента, а исключение — в другом, то исключение не сработает. Разработчики фильтров используют `!#safari_cb_affinity`, чтобы указать, к какому блокировщику контента принадлежат правила.
+The main disadvantage of using multiple content blockers is that rules from different blockers are applied independently. Blocking rules are not affected by this, but unblocking rules may cause problems. If a blocking rule is in one content blocker and an exception is in another, the exception will not work. Filter maintainers use `!#safari_cb_affinity` to define Safari content blocker affinity for the rules inside of the directive block.
 
 :::
 
@@ -5265,13 +5275,13 @@ example.org#@#.adBanner
 !+ HINT_NAME1(PARAMS) HINT_NAME2(PARAMS)
 ```
 
-Можно применить несколько подсказок.
+Multiple hints can be applied.
 
 #### Подсказка `NOT_OPTIMIZED`
 
-Для каждого фильтра AdGuard существуют две версии: полная и оптимизированная. Оптимизированная версия намного легче и не содержит правил, которые не используются вообще или используются редко.
+For each filter, AdGuard compiles two versions: full and optimized. Optimized version is much more lightweight and does not contain rules which are not used at all or used rarely.
 
-Частота использования правил определяется собранной [статистикой по рекламным фильтрам](../tracking-filter-statistics). Но оптимизация основана также на исходной конфигурации для каждого фильтра. Например, вот так это выглядит для Базового фильтра:
+Rules usage frequency comes from the collected [filter rules statistics](../tracking-filter-statistics). But filters optimization is based on more than that — some filters have specific configuration. This is how it looks like for Base filter:
 
 ```text
 "filter": Базовый фильтр AdGuard,
@@ -5289,21 +5299,21 @@ example.org#@#.adBanner
 - **maxPercent** — верхняя граница значения `percent`
 - **strict** — если включены `percent < minPercent` или `percent > maxPercent` и строгий режим, то компиляция фильтра должна завершиться неудачно, в противном случае должны использоваться оригинальные правила
 
-Другими словами, `percent` — это «уровень сжатия». Например, для Базового фильтра он настроен на 40%. Это означает, что алгоритм оптимизации должен убрать 60% правил.
+In other words, `percent` is the "compression level". For instance, for the Base filter it is configured to 40%. It means that optimization algorithm should strip 60% of rules.
 
-В итоге, вот так выглядят версии Базового фильтра для Браузерного расширения AdGuard для Chrome:
+Eventually, here are the two versions of the Base filter for AdGuard Browser Extension:
 
 - полная: https://filters.adtidy.org/extension/chromium/filters/2.txt
 - оптимизированная: https://filters.adtidy.org/extension/chromium/filters/2_optimized.txt
 
-**Если вы хотите добавить правило, которое не должно удаляться при оптимизации, используйте подсказку `NOT_OPTIMIZED`:**
+**If you want to add a rule which should not be removed at optimization use the `NOT_OPTIMIZED` hint:**
 
 ```adblock
 !+ NOT_OPTIMIZED
 ||example.org^
 ```
 
-**А такое правило не будет оптимизировано только для AdGuard для Android:**
+**And this rule will not be optimized only for AdGuard for Android:**
 
 ```adblock
 !+ NOT_OPTIMIZED PLATFORM(android)
@@ -5312,7 +5322,7 @@ example.org#@#.adBanner
 
 #### Подсказки `PLATFORM` и `NOT_PLATFORM`
 
-Записи этого типа позволяют указывать платформу, для которой применяется правило. Ниже представлен список используемых платформ и ссылки на Базовый фильтр для каждой из них:
+Used to specify the platforms to apply the rules. List of existing platforms and links to Base filter, for example, for each of them:
 
 - `windows` — AdGuard для Windows — [https://filters.adtidy.org/windows/filters/2.txt](https://filters.adtidy.org/windows/filters/2.txt)
 
@@ -5354,14 +5364,14 @@ The `corelibs` alias stands for `windows,mac,cli,android`, i.e. all [CoreLibs][]
 
 **Примеры**
 
-Это правило будет действовать только в AdGuard для Windows, Mac и Android:
+This rule will be available only in AdGuard for Windows, Mac, Android:
 
 ```adblock
 !+ PLATFORM(windows,mac,android)
 ||example.org^
 ```
 
-За исключением AdGuard для Safari, AdGuard Content Blocker и AdGuard для iOS, это правило доступно на всех платформах:
+Except for AdGuard Mini for Mac, AdGuard Mini for Android, and AdGuard for iOS, this rule is available on all platforms:
 
 ```adblock
 !+ NOT_PLATFORM(ext_safari, ext_android_cb, ios)
@@ -5370,9 +5380,9 @@ The `corelibs` alias stands for `windows,mac,cli,android`, i.e. all [CoreLibs][]
 
 #### `NOT_VALIDATE`
 
-Эта подсказка используется для пропуска проверки правила. Она актуальна для правил, поддержка которых ещё не добавлена в компилятор фильтров, или для правил, которые были ошибочно отклонены.
+This hint is used to skip validation of the rule. It is useful for rules for which support has not yet been added to the filters compiler, or for rules that are incorrectly discarded.
 
-**Если вы хотите добавить правило, которое не нужно проверять, используйте подсказку `NOT_VALIDATE`:**
+**If you want to add a rule that should not be validated, use the `NOT_VALIDATE` hint:**
 
 ```adblock
 !+ NOT_VALIDATE
@@ -5394,13 +5404,13 @@ example.org#%#//scriptlet('new-scriptlet', 'arg')
 
 ## Отладка правил фильтрации
 
-Хоть самые простые правила фильтрации и возможно придумать «в уме», для чего-то чуть более сложного вам потребуются дополнительная помощь в их отладке и повторении. Есть инструменты, которые помогут вам в этом. Вы можете использовать «Инструменты разработчика» в Chrome и их аналоги в других браузерах, но большинство продуктов AdGuard предоставляют и другой инструмент — Журнал фильтрации.
+It may be possible to create simple filtering rules "in your head" but for anything even slightly more complicated you will need additional tools to debug and iterate them. There are tools to assist you with that. You can use DevTools in Chrome and its analogs in other browsers but most AdGuard products provide another one — Filtering log.
 
 ### Журнал фильтрации
 
-Журнал фильтрации — продвинутый инструмент, который полезен в основном разработчикам фильтров. В нём отображаются все веб-запросы, проходящие через AdGuard, даётся исчерпывающая информация по каждому из них, предлагаются различные опции сортировки и другие полезные возможности.
+Filtering log is an advanced tool that will be helpful mostly to filter developers. It lists all web requests that pass through AdGuard, gives you exhaustive information on each of them, offers multiple sorting options, and has other useful features.
 
-В зависимости от того, какой продукт AdGuard вы используете, журнал фильтрации может находиться в разных местах.
+Depending on which AdGuard product you are using, Filtering log can be located in different places.
 
 - В **AdGuard для Windows** вы найдёте его во вкладке настроек *Блокировка рекламы* или через меню трея
 - В **AdGuard для Mac** он располагается в разделе *Настройки → Дополнительно → Журнал фильтрации*
@@ -5409,17 +5419,17 @@ example.org#%#//scriptlet('new-scriptlet', 'arg')
 
 :::note
 
-В **AdGuard для iOS** и в **AdGuard для Safari** Журнал фильтрации отсутствует из-за особенностей реализации блокировщиков контента в Safari. AdGuard сам не видит веб-запросы и поэтому не может отображать их.
+In **AdGuard for iOS** and **AdGuard Mini for Mac**, Filtering log does not exist because of the way content blockers are implemented in Safari. AdGuard does not see the web requests and therefore cannot display them.
 
 :::
 
 ### Режим отладки селекторов {#selectors-debug-mode}
 
-Иногда может понадобиться проверить производительность того или иного селектора или таблицы стилей. Чтобы сделать это без непосредственного взаимодействия с JavaScript, вы можете использовать свойство стиля `debug`. Когда `ExtendedCss` встречает это свойство, он включает режим отладки для конкретного селектора или для всех селекторов, в зависимости от значения `debug`.
+Sometimes, you might need to check the performance of a given selector or a stylesheet. In order to do it without interacting with JavaScript directly, you can use a special `debug` style property. When `ExtendedCss` meets this property, it enables the debugging mode either for a single selector or for all selectors, depending on the `debug` value.
 
-Откройте консоль браузера, находясь на веб-странице, чтобы посмотреть статистику по времени, затраченному на применение селектора(-ов). В режиме отладки следующая статистика отображается в виде объекта, где каждый из отлаживаемых селекторов является ключом, а значение — объектом с такими свойствами:
+Open the browser console while on a web page to see the timing statistics for selector(s) that were applied there. Debugging mode displays the following stats as object where each of the debugged selectors are keys, and value is an object with such properties:
 
-**Всегда выводится:**
+**Always printed:**
 
 - `selectorParsed` — текст разобранного селектора, может отличаться от входного
 - `timings` — список узлов DOM, соответствующих селектору
@@ -5429,44 +5439,44 @@ example.org#%#//scriptlet('new-scriptlet', 'arg')
     - `standardDeviation` — стандартное отклонение
     - `timingsSum` — общее время, ушедшее на все применения селектора на текущей странице
 
-**Выводится только для удаления псевдонимов:**
+**Printed only for remove pseudos:**
 
 - `removed` — флаг, сигнализирующий об удалении элементов
 
-**Выводится, если элементы не удалены:**
+**Printed if elements are not removed:**
 
 - `matchedElements` — список узлов DOM, соответствующих селектору
 - `styleApplied` — объявление обработанного стиля правила, связанного с селектором
 
 **Примеры**
 
-**Отладка конкретного селектора:**
+**Debugging a single selector:**
 
-Когда значение свойства `debug` равно `true`, информация только по этому селектору будет отображена в консоли браузера.
+When the value of the `debug` property is `true`, only information about this selector will be shown in the browser console.
 
 ```adblock
 #$?#.banner { display: none; debug: true; }
 ```
 
-**Включение глобальной отладки:**
+**Enabling global debug:**
 
-Когда значение свойства `debug` равно `global`, в консоли будет отображаться информация по всем CSS-селекторам, которые были применены на данной странице, для всех правил из любого из включённых фильтров.
+When the value of the `debug` property is `global`, the console will display information about all extended CSS selectors that have matches on the current page, for all the rules from any of the enabled filters.
 
 ```adblock
 #$?#.banner { display: none; debug: global; }
 ```
 
-**Тестирование расширенных селекторов без AdGuard**
+**Testing extended selectors without AdGuard**
 
-ExtendedCss может быть выполнен на любой странице без использования какого-либо продукта AdGuard. Для этого скопируйте и запустите следующий код в консоли браузера:
+ExtendedCss can be executed on any page without using any AdGuard product. In order to do that you should copy and execute the following code in a browser console:
 
 ```js
 !function(e,t,d){C=e.createElement(t),C.src=d,C.onload=function(){alert("ExtendedCss loaded successfully")},s=e.getElementsByTagName(t)[0],s?s.parentNode.insertBefore(C,s):(h=e.getElementsByTagName("head")[0],h.appendChild(C))}(document,"script","https://AdguardTeam.github.io/ExtendedCss/extended-css.min.js");
 ```
 
-Или установите пользовательский скрипт [ExtendedCssDebugger](https://github.com/AdguardTeam/Userscripts/blob/master/extendedCssDebugger/extended-css.debugger.user.js).
+Alternatively, install the [ExtendedCssDebugger userscript](https://github.com/AdguardTeam/Userscripts/blob/master/extendedCssDebugger/extended-css.debugger.user.js).
 
-Теперь вы можете использовать `ExtendedCss` глобально и запустить его метод [`query()`](https://github.com/AdguardTeam/ExtendedCss#extended-css-query) как `Document.querySelectorAll()`.
+Now you can now use the `ExtendedCss` from global scope, and run its method [`query()`](https://github.com/AdguardTeam/ExtendedCss#extended-css-query) as `Document.querySelectorAll()`.
 
 **Примеры**
 
@@ -5479,9 +5489,9 @@ ExtendedCss.query(selector);
 
 ### Отладка скриптлетов {#debug-scriptlets}
 
-Если вы используете Браузерное расширение AdGuard и хотите отладить правило [скриптлета](#scriptlets) или [доверенного скриптлета](#trusted-scriptlets), то можете получить дополнительную информацию, открыв журнал фильтрации. В этом случае скриптлеты перейдут в режим отладки и будут записывать больше информации в браузерную консоль.
+If you are using AdGuard Browser Extension and want to debug a [scriptlet](#scriptlets) or a [trusted scriptlet](#trusted-scriptlets) rule, you can get additional information by opening the Filtering log. In that case, scriptlets will switch to debug mode and there will be more information in the browser console.
 
-Следующие скриптлеты разработаны специально для отладки:
+The following scriptlets are especially developed for debug purposes:
 
 - [`debug-current-inline-script`](https://github.com/AdguardTeam/Scriptlets/blob/master/wiki/about-scriptlets.md#debug-current-inline-script)
 - [`debug-on-property-read`](https://github.com/AdguardTeam/Scriptlets/blob/master/wiki/about-scriptlets.md#debug-on-property-read)
@@ -5491,7 +5501,7 @@ ExtendedCss.query(selector);
 - [`log-eval`](https://github.com/AdguardTeam/Scriptlets/blob/master/wiki/about-scriptlets.md#log-eval)
 - [`log`](https://github.com/AdguardTeam/Scriptlets/blob/master/wiki/about-scriptlets.md#log)
 
-Следующие скриптлеты тоже могут быть использованы для отладки:
+The following scriptlets also may be used for debug purposes:
 
 - [`json-prune`](https://github.com/AdguardTeam/Scriptlets/blob/master/wiki/about-scriptlets.md#json-prune)
 - [`prevent-fetch`](https://github.com/AdguardTeam/Scriptlets/blob/master/wiki/about-scriptlets.md#prevent-fetch)
@@ -5551,6 +5561,7 @@ ExtendedCss.query(selector);
 [ext-mv3]: #what-product "MV3 versions of AdGuard Browser Extension for Chrome, Microsoft Edge, and Opera"
 [ext-mv3]: #what-product "MV3 versions of AdGuard Browser Extension for Chrome, Microsoft Edge, and Opera"
 [ext-ff]: #what-product "Браузерное расширение AdGuard для Firefox"
+[ext-ff]: #what-product "AdGuard Browser Extension for Firefox"
 [ios-app]: #what-product "AdGuard для iOS и AdGuard Pro для iOS"
 [ios-app]: #what-product "AdGuard for iOS and AdGuard Pro for iOS"
 [mini-mac]: #what-product "AdGuard Mini for Mac"

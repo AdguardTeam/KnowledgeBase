@@ -23,3 +23,4 @@ Her er nogle problemer, som kan opleves, og løsninger samt guider og vejledning
 - [Sådan løses fejlen `MOZILLA_PKIX_ERROR_KEY_PINNING_FAILURE`](/adguard-for-windows/solving-problems/mozilla-error.md)
 - [Sådan indsamles et netværksdump med WireShark](/adguard-for-windows/solving-problems/network-dump.md)
 - [Sådan skiftes tilbage til v7 efter opdatering til v8.0](/adguard-for-windows/solving-problems/switch-back-to-v7.md)
+- [Web of Trust is no longer supported](/adguard-for-windows/solving-problems/web-of-trust.md)
