@@ -9,7 +9,7 @@ This article covers AdGuard for Windows, a multifunctional ad blocker that prote
 
 :::
 
-The Web of Trust (WOT) userscript is no longer supported. We have renamed it to **Web of Trust (deprecated)** and replaced its code with an empty placeholder — it no longer runs on any website.
+The Web of Trust (WOT) userscript is no longer supported. We have renamed it to *Web of Trust (deprecated)* and replaced its code with an empty placeholder — it no longer runs on any website.
 
 :::note
 
