@@ -1,6 +1,6 @@
 ---
 title: Tor Browser'da filtrelemeyi ayarlama
-sidebar_position: 10
+sidebar_position: 11
 ---
 
 :::info

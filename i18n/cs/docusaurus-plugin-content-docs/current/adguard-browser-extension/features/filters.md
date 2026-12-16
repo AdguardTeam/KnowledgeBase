@@ -68,7 +68,7 @@ Když přidáte webovou stránku na _Seznam povolených_, nebo použijete nástr
 
 ## Seznam povolených {#allowlist}
 
-_Seznam povolených_ se používá k vyloučení určitých webových stránek z filtrování. Na webové stránky uvedené v tomto seznamu se nevztahuje žádné z pravidel blokování.
+_Seznam povolených_ se používá k vyloučení určitých webových stránek z filtrování. Na webové stránky uvedené v tomto seznamu se nevztahuje žádné z pravidel blokování. The extension applies the allowlist as a document-wide [`$document`](/general/ad-filtering/create-own-filters#document-modifier) exception, equivalent to `@@||example.com^$document`. As a result, it also disables `$removeparam` and `$removeheader` rules for the websites on the list.
 
 ![Allowlist \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/allowlist.png)
 

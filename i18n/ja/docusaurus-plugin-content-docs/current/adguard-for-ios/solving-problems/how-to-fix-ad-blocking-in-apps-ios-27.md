@@ -1,46 +1,46 @@
 ---
-title: How to fix ad blocking in apps on iOS 27
+title: iOS 27以降で、アプリ内広告がブロックされない場合
 sidebar_position: 6
 ---
 
 :::info
 
-この記事は、システムレベルでお使いのデバイスを保護する多機能な広告ブロッカー、「AdGuard for iOS」についてです。 To see how it works firsthand, [download the AdGuard app](https://agrd.io/download-kb-adblock).
+この記事は、システムレベルでお使いのデバイスを保護する多機能な広告ブロッカー、「AdGuard for iOS」についてです。どのように機能するのかを、実際に触って確認するには、[AdGuard アプリ](https://agrd.io/download-kb-adblock)をダウンロードしてください。
 
 :::
 
-Even with [DNS protection](/adguard-for-ios/features/dns-protection/) enabled, you may sometimes encounter ads in apps and browsers other than Safari. On devices running iOS 27 or later with _AdGuard_ DNS implementation in _Split-Tunnel_ mode, the system feature _Connectivity Assist_ can interfere with DNS protection.
+「[DNS通信を保護](/adguard-for-ios/features/dns-protection/)」を有効にしていても、Safari以外のアプリやブラウザで広告が表示されることがあります。 iOS 27以降をご利用で、「_AdGuard_」DNS実装が「_Split-Tunnel_」モードになっている場合、iOSの「_接続アシスト_」という機能がDNS保護に干渉する可能性があります。
 
-Because this is a known issue, AdGuard proactively displays a one-time warning dialog — **Connectivity Assist may affect ad blocking** — when all of the following conditions are met:
+これは既知の問題であるため、以下の条件がすべて満たされた場合、AdGuardは事前に1回限りの警告ダイアログ（「**接続アシストが広告ブロックに影響を与える可能性があります。**」）を表示します:
 
-- The device runs iOS 27 or later
-- _DNS protection_ is enabled
-- _DNS implementation_ is set to _AdGuard_
-- _Tunnel mode_ is set to _Split_
-- The warning has not been shown or dismissed before
+- デバイスがiOS 27以降になっている
+- 「_DNS通信を保護_」がオンになっている
+- 「_DNSの実装_」が「_AdGuard_」に設定されている
+- 「_トンネルモード_」が「_Split-tunnel_」に設定されている
+- 警告が以前に表示または閉じられてことがない
 
-![Connectivity Assist warning dialog](https://cdn.adtidy.org/content/kb/ad_blocker/iOS/connectivity-assist-warning-new.png)
+![Connectivity Assist 警告ダイアログ](https://cdn.adtidy.org/content/kb/ad_blocker/iOS/connectivity-assist-warning-new.png)
 
-This alert can appear on the main screen, the _Protection_ screen, or the _DNS protection_ screen. It points only to a potential conflict: iOS restricts third-party apps from reading system toggles, so AdGuard cannot detect whether _Connectivity Assist_ is actually turned on. If you have already dismissed the dialog, it will not appear again.
+このアラートは、メイン画面、_保&#x8B77;_&#x753B;面、または「_DNS通信を保護_」画面に表示される場合があります。 ※このアラートは、潜在的な競合を示しているに過ぎません。iOSはサードパーティ製アプリがシステムの有効/無効を読み取ることを制限しているため、AdGuardは「_接続アシスト_」機能が実際にオンになっているかどうかを検出できず、オフの場合でも表示されます。すでにダイアログを閉じた場合は、再度表示されません。
 
 :::note
 
-Ad blocking in Safari may continue working normally even when ads appear in other apps. Safari uses content blocking rules directly inside the browser, which operate independently of DNS protection and are unaffected by network routing.
+他のアプリで広告が表示されても、Safariでの広告ブロックは正常に機能し続ける場合があります。 Safariはブラウザ内で直接コンテンツブロックルールを使用しており、「DNS通信を保護」とは独立して動作し、ネットワークルーティングの影響を受けません。
 
 :::
 
-## What is Connectivity Assist and why it matters
+## 「接続アシスト」とは何か、なぜ重要なのか
 
-In iOS 27, Apple renamed _Wi-Fi Assist_ to _Connectivity Assist_ and moved it to _Settings_ → _Wi-Fi_. When turned on, it allows your device to use mobile data to supplement Wi-Fi whenever the wireless connection is slow or unstable.
+iOS 27では、Appleは「_Wi-Fi アシスト_」の名称を「_接続アシスト_」に変更し、_設定_ → 「_Wi-Fi_」に移動しました。オンにすると、ワイヤレス接続が遅い場合や不安定な場合に、デバイスでモバイルデータ通信を使用してWi-Fiを補完できるようになります。
 
-This mechanism directly conflicts with DNS protection. When an app requests an ad domain over Wi-Fi, the query reaches AdGuard’s local tunnel and is blocked as expected. However, because no valid response is returned, iOS misinterprets the block as a network resolution failure on Wi-Fi. _Connectivity Assist_ then intervenes and automatically repeats the exact same DNS request over the cellular network. In _Split-Tunnel_ mode, this cellular fallback bypasses AdGuard’s local VPN tunnel completely. As a result, the ad domain resolves unfiltered over mobile data, and ads slip through.
+この仕組みは「DNS通信を保護」機能と直接競合します。アプリがWi-Fi経由で広告ドメインをリクエストすると、お問い合わせはAdGuardのローカルトンネルに到達し、想定どおりブロックされます。しかし、有効なレスポンスが返されないため、iOSはブロックをWi-Fiでのネットワーク解決の失敗と誤認します。その後、「_接続アシスト_」が介入し、セルラーネットワーク経由でまったく同じDNSリクエストを自動的に繰り返します。 「_Split-Tunnel_」モードでは、このセルラーフォールバックはAdGuardのローカルVPNトンネルを完全にバイパスします。その結果、広告ドメインがモバイルデータ経由でフィルタリングされずに解決され、広告がすり抜けます。
 
-## How to fix this issue
+## この問題を解決する方法
 
-1. Open the iOS _Settings_ app.
-2. Tap _Wi-Fi_ and make sure Wi-Fi is turned on.
-3. Scroll down to _Connectivity Assist_ and turn it off. If this option is not visible, make sure _Mobile Data_ (or _Cellular_) is turned on in _Settings_ for the toggle to appear.
-4. Verify the result: open the apps or websites where ads previously appeared to confirm they no longer load.
+1. iOSの「_設定_」アプリを開きます。
+2. 「Wi-Fi」をタップして、Wi-Fiがオンになっていることを確認してください。
+3. 「接続アシスト」までスクロールダウンして、オフにしてください。このオプションが表示されない場合は、有効/無効スイッチが表示されるように、_設&#x5B9A;_&#x3067;「_モバイルデータ通信_」（または「_モバイル通信_」）がオンになっていることを確認してください。
+4. 結果の確認: 以前広告が表示されていたアプリやウェブサイトを開き、広告が読み込まれなくなったことを確認します。
 
 :::note
 

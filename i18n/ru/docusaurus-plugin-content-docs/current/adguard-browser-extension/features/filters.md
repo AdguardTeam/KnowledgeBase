@@ -68,7 +68,7 @@ Importing a ready-to-use filter list is better done in the _Custom filters_ tab.
 
 ## Белый список {#allowlist}
 
-_Белый список_ используется, чтобы исключить конкретные сайты из фильтрования. Ни одно из правил блокировки не будет применено на сайты в данном списке.
+_Белый список_ используется, чтобы исключить конкретные сайты из фильтрования. Ни одно из правил блокировки не будет применено на сайты в данном списке. The extension applies the allowlist as a document-wide [`$document`](/general/ad-filtering/create-own-filters#document-modifier) exception, equivalent to `@@||example.com^$document`. As a result, it also disables `$removeparam` and `$removeheader` rules for the websites on the list.
 
 ![Белый список \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/allowlist.png)
 

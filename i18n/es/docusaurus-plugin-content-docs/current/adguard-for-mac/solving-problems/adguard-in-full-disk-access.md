@@ -1,6 +1,6 @@
 ---
 title: Why AdGuard appears in Full Disk Access on macOS
-sidebar_position: 14
+sidebar_position: 16
 ---
 
 :::info

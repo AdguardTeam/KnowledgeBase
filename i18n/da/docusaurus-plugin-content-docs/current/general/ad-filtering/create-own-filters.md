@@ -1396,7 +1396,7 @@ Disse modifikatorer er i stand til fuldstændigt at ændre basisreglers adfærd.
 | [$removeparam](#removeparam-modifier)       |                      ✅                      |                      ✅                       | ✅ [*[7]](#removeparam-modifier-limitations)  |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
 | [$replace](#replace-modifier)               |                      ✅                      |                      ❌                       |                      ❌                       |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
 | [$urltransform](#urltransform-modifier)     |                      ✅                      |                      ✅                       | ✅ [*[8]](#urltransform-modifier-limitations) |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
-| [$reason](#reason-modifier)                 |                      ✅                      |                      ⏳                       |                      ⏳                       |                      ⏳                       |             ⏳              |                ⏳                 |                    ❌                     |
+| [$reason](#reason-modifier)                 |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
 | [noop](#noop-modifier)                      |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ✅              |                ✅                 |                    ❌                     |
 | [$empty 👎](#empty-modifier "udfaset")       |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
 | [$mp4 👎](#mp4-modifier "udfaset")           |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
@@ -1460,76 +1460,76 @@ I så fald vil reglen `$badfilter` deaktivere den modsvarende regel for domæner
 **Eksempler**
 
 - `/some$domain=example.com|example.org|example.io` deaktiveres for `example.com` af `/some$domain=example.com,badfilter`
-- `/some$domain=example.com|example.org|example.io` is disabled for `example.com` and `example.org` by `/some$domain=example.com|example.org,badfilter`
-- `/some$domain=example.com|example.org` and `/some$domain=example.io` are disabled completely by `/some$domain=example.com|example.org|example.io,badfilter`
-- `/some$domain=example.com|example.org|example.io` is disabled completely by `/some$domain=example.*,badfilter`
-- `/some$domain=example.*` is disabled for `example.com` and `example.org` by `/some$domain=example.com|example.org,badfilter`
-- `/some$domain=example.com|example.org|example.io` is NOT disabled for `example.com` by `/some$domain=example.com|~example.org,badfilter` because the value of `$domain` modifier contains a negated domain
+- `/some$domain=example.com|eksempel.org|example.io` er deaktiveret for `example.com` og `example.org` af `/some$domain=example.com|example.org,badfilter`
+- `/some$domain=example.com|example.org` og `/some$domain=example.io` er helt deaktiveret af `/some$domain=example.com|example.org|example.io,badfilter`
+- `/some$domain=example.com|example.org|example.io` er helt deaktiveret af `/some$domain=example.*,badfilter`
+- `/some$domain=example.*` er deaktiveret for `example.com` og `example.org` af `/some$domain=example.com|example.org,badfilter`
+- `/some$domain=example.com|example.org|example.io` er IKKE deaktiveret for `example.com` af `/some$domain=example.com|~example.org,badfilter`, da værdien af modifikatoren `$domain` indeholder et negeret domæne
 
-##### `$badfilter` modifier limitations {#badfilter-modifier-limitations}
+##### `$badfilter`-modifikatorbegrænsninger {#badfilter-modifier-limitations}
 
 :::caution Begrænsninger
 
-In [AdGuard for Chromium MV3][ext-mv3], a rule with the `$badfilter` modifier is applied in DNR only if it fully cancels the source rule. We cannot calculate it if it is only partially canceled. [Examples][badfilter-in-mv3].
+I [AdGuard til Chromium MV3][ext-mv3], anvendes en regel med modifikatoren `$badfilter` kun i DNR, såfremt den helt annullerer kildereglen. Beregning er ikke mulig, hvis den kun delvist annulleres. [Eksempler][badfilter-in-mv3].
 
 :::
 
 :::info Kompatibilitet
 
-Rules with `$badfilter` modifier are not supported by AdGuard Mini for Android.
+Regler med modifikatoren `$badfilter` understøttes ikke af AdGuard Mini til Android.
 
 :::
 
 #### **`$cookie`** {#cookie-modifier}
 
-The `$cookie` modifier completely changes rule behavior. Instead of blocking a request, this modifier makes AdGuard suppress or modify the `Cookie` and `Set-Cookie` headers.
+Modifikatoren `$cookie` ændrer regeladfærden fuldstændigt. I stedet for at blokere en forespørgsel, får denne modifikator AdGuard til at undertrykke eller ændre headerne `Cookie` og `Set-Cookie`.
 
 **Flere regler matchende én enkelt forespørgsel**
 
-In case if multiple `$cookie` rules match a single request, we will apply each of them one by one.
+Matcher flere `$cookie`-regler én enkelt forespørgsel, anvendes hver af dem én efter én.
 
 **Syntaks**
 
 ```adblock
-$cookie [= name[; maxAge = seconds [; sameSite = strategy ]]]
+$cookie [= navn[; maxAge = sekunder [; sameSite = strategi ]]]
 ```
 
 hvor:
 
-- **`name`** — optional, string or regular expression to match cookie name.
-- **`seconds`** — number of seconds for current time to offset the expiration date of cookie.
-- **`strategy`** — string for [Same-Site](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite) strategy to be applied to the cookie.
+- **`navn`** — valgfrit, streng eller regulært udtryk til at matche cookienavnet.
+- **`sekunder`** — antal sekunder fra det aktuelle tidspunkt til udskydelse af cookieudlløbsdatoen.
+- **`strategy`** — streng til [Same-Site](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite)-strategi, der skal anvendes på cookien.
 
-For example,
+F.eks.
 
 ```adblock
-||example.org^$cookie=NAME;maxAge=3600;sameSite=lax
+||example.org^$cookie=NAME;maksAge=3600;sameSite=lax
 ```
 
-every time AdGuard encounters a cookie called `NAME` in a request to `example.org`, it will do the following:
+hver gang AdGuard støder på en cookie kaldet `NAME` i en forespørgsel til `example.org`, sker flg.:
 
-- Set its expiration date to current time plus `3600` seconds
-- Makes the cookie use [Same-Site](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite) "lax" strategy.
+- Dens udløbsdato sættes til aktuelt tidspunkt plus `3600` sekunder
+- Får cookien til at bruge [Same-Site](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite) "lax"-strategien.
 
-**Escaping special characters**
+**Escape af specialtegn**
 
-If regular expression `name` is used for matching, two characters must be escaped: comma `,` and dollar sign `$`. Use backslash `\` to escape each of them. For example, escaped comma looks like this: `\,`.
+Bruges det regulære udtryk `name` til matchning, skal to tegn escapes: Komma `,` og dollartegn `$`. Brug en omvendt skråstreg, `\`, til at escape hver af dem. F.eks. ser et escaped komma således ud: `\,`.
 
 **Eksempler**
 
-- `||example.org^$cookie` blocks **all** cookies set by `example.org`; this is an equivalent to setting `maxAge=0`
-- `$cookie=__cfduid` blocks CloudFlare cookie everywhere
-- `$cookie=/__utm[a-z]/` blocks Google Analytics cookies everywhere
-- `||facebook.com^$third-party,cookie=c_user` prevents Facebook from tracking you even if you are logged in
+- `||example.org^$cookie` blokerer **alle** cookies sat af `example.org`; svarer til indstillingen `maxAge=0`
+- `$cookie=__cfduid` blokerer CloudFlare-cookies overalt
+- `$cookie=/__utm[a-z]/` blokerer Google Analytics-cookies overalt
+- `||facebook.com^$third-party,cookie=c_user` forhindrer Facebook i at spore brugeren, selv hvis indlogget
 
-There are two methods to deactivate `$cookie` rules: the primary method involves using an exception marked with `@@` — `@@||example.org^$cookie`. The alternative method employs a `$urlblock` exception (also included under the `$document` exception alias — `$elemhide,jsinject,content,urlblock,extension`). Here's how it works:
+Der er to metoder til deaktivering af `$cookie`-regler: Den primære metode involverer brug af en undtagelse markeret med `@@` — `@@||example.org^$cookie`. Den alternative metode anvender en `$urlblock`-undtagelse (også inkluderet under `$document`-undtagelsesaliaset — `$elemhide,jsinject,content,urlblock,extension`). Sådan fungerer det:
 
-- `@@||example.org^$cookie` unblocks all cookies set by `example.org`
-- `@@||example.org^$urlblock` unblocks all cookies set by `example.org` and disables blocking of all requests sent from `example.org`
-- `@@||example.org^$cookie=concept` unblocks a single cookie named `concept`
-- `@@||example.org^$cookie=/^_ga_/` unblocks every cookie that matches the regular expression
+- `@@||example.org^$cookie` afblokerer alle cookies sat af `example.org`
+- `@@||example.org^$urlblock` afblokerer alle cookies sat af `example.org` og deaktiverer blokering af alle forespørgsler sendt fra `example.org`
+- `@@||example.org^$cookie=concept` afblokerer én enkelt cookie ved navn `concept`
+- `@@||example.org^$cookie=/^_ga_/` afblokerer hver cookie matchende det regulære udtryk
 
-##### `$cookie` modifier limitations {#cookie-modifier-limitations}
+##### `$cookie`-modifikatorbegrænsninger {#cookie-modifier-limitations}
 
 :::caution Begrænsninger
 
@@ -2420,7 +2420,7 @@ Use `@@` to negate `$removeheader`:
 - `@@||example.org^$removeheader` negates **all** `$removeheader` rules for URLs that match `||example.org^`.
 - `@@||example.org^$removeheader=header` negates the rule with `$removeheader=header` for any request matching `||example.org^`.
 
-`$removeheader` rules can also be disabled by `$document` and `$urlblock` exception rules. But basic exception rules without modifiers will not do that. For example, `@@||example.com^` will not disable `$removeheader=p` for requests to `example.com`, but `@@||example.com^$urlblock` will.
+`$removeheader` rules can also be disabled by `$document` and `$urlblock` exception rules. But basic exception rules without modifiers will not do that. For example, `@@||example.com^` will not disable `$removeheader=p` for requests to `example.com`, but `@@||example.com^$urlblock` will. A `$removeheader` rule with `$important` that outranks the exception still applies; an exception that also has `$important` outranks it in turn, for example, `@@||example.com^$document,important`.
 
 :::note
 
@@ -2594,7 +2594,7 @@ You can also use regular expressions to match query parameters and/or their valu
 
 - `$removeparam=/regexp/[options]` — removes query parameters that matches the `regexp` regular expression from URLs of any request. Unlike basic syntax, it means *"remove query parameters normalized to a `name=value` string which match the `regexp` regular expression"*. `[options]` here is the list of regular expression options. At the moment, the only supported option is `i` which makes matching case-insensitive.
 
-**Escaping special characters**
+**Escape af specialtegn**
 
 Special characters should be URL-encoded in a rule to correctly match the URL text.
 
@@ -2683,7 +2683,7 @@ $removeparam=/^(utm_content|utm_campaign|utm_referrer)=/
 
 With these rules, specified UTM parameters will be removed from any request save for requests to `example.org`.
 
-`$removeparam` rules can also be disabled by `$document` and `$urlblock` exception rules. But basic exception rules without modifiers do not do that. For example, `@@||example.com^` will not disable `$removeparam=p` for requests to **example.com**, but `@@||example.com^$urlblock` will.
+`$removeparam` rules can also be disabled by `$document` and `$urlblock` exception rules. But basic exception rules without modifiers do not do that. For example, `@@||example.com^` will not disable `$removeparam=p` for requests to **example.com**, but `@@||example.com^$urlblock` will. A `$removeparam` rule with `$important` that outranks the exception still applies; an exception that also has `$important` outranks it in turn, for example, `@@||example.com^$document,important`.
 
 ##### `$removeparam` modifier limitations {#removeparam-modifier-limitations}
 
@@ -2691,7 +2691,7 @@ With these rules, specified UTM parameters will be removed from any request save
 
 [AdGuard for Chromium MV3][ext-mv3] has some limitations:
 
-- Regular expressions, negation and allowlist rules are not supported.
+- Regular expressions, inversion (`$removeparam=~param`), and exception rules with `$removeparam`, such as `@@||example.com^$removeparam`, are not supported.
 - Each `$removeparam` rule with a named parameter gets its own declarative rule with a param-aware `urlFilter` (e.g. `^utm_source=`). Chrome DNR applies a redirect only once per navigation, so without this, only the highest-priority rule would fire and the rest would be skipped. The param-aware `urlFilter` makes each rule fire only when its target parameter is present, forming a redirect chain — one parameter stripped per hop — until all are removed. Chrome allows up to 20 hops per navigation, which is enough for real-world tracking URLs. These hops are invisible to users. Eksempel:
 
     ```bash
@@ -3051,7 +3051,7 @@ In [AdGuard for Chromium MV3][ext-mv3], the `$urltransform` modifier has the fol
 
 #### **`$reason`** {#reason-modifier}
 
-The `$reason` modifier allows you to add a custom explanation message that will be displayed on the blocking page when a request is blocked by this rule. This modifier only works with the `$document` content-type modifier.
+The `$reason` modifier allows you to add a custom explanation message that will be displayed on the blocking page when a request is blocked by this rule. This modifier only works with the `$document` content-type modifier or `$all`.
 
 **Character limitations and escaping requirements:**
 
@@ -3080,10 +3080,9 @@ Instead of custom text, you can use predefined tokens that will be automatically
 
 :::info Kompatibilitet
 
-- Regler med modifikatoren `$reason` understøttes af AdGuard til Windows, Mac, Android og Linux med CoreLibs fra v1.20.
-- Understøttelse af disse regler er planlagt til:
-    - AdGuard Browser Extension — se [tsurlfilter#163](https://github.com/AdguardTeam/tsurlfilter/issues/163).
-    - AdGuard til iOS og AdGuard Mini til Mac — se [SafariConverterLib#83](https://github.com/AdguardTeam/SafariConverterLib/issues/83).
+- Rules with the `$reason` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.20 or later.
+- Rules with the `$reason` modifier are supported by [AdGuard Browser Extension][ext-chr], [AdGuard for Chromium MV3][ext-mv3], and [AdGuard for Firefox][ext-ff] v5.7 or later.
+- AdGuard for iOS and AdGuard Mini for Mac do not support this modifier: Safari cannot show a custom blocking page. SafariConverterLib will discard the modifier during conversion (see [SafariConverterLib#83](https://github.com/AdguardTeam/SafariConverterLib/issues/83)).
 - AdGuard Mini for Android does not support these rules.
 
 :::
@@ -3839,7 +3838,7 @@ The `:matches-attr()` pseudo-class allows selecting an element by its attributes
 - `name` — required, simple string *or* string with wildcard *or* regular expression for attribute name matching
 - `value` — optional, simple string *or* string with wildcard *or* regular expression for attribute value matching
 
-**Escaping special characters**
+**Escape af specialtegn**
 
 For **regexp** patterns `"` and `\` should be **escaped**, e.g. `div:matches-attr(class=/[\\w]{5}/)`.
 
@@ -3895,7 +3894,7 @@ The `:matches-property()` pseudo-class allows selecting an element by matching i
 - `name` — required, simple string *or* string with wildcard *or* regular expression for element property name matching
 - `value` — optional, simple string *or* string with wildcard *or* regular expression for element property value matching
 
-**Escaping special characters**
+**Escape af specialtegn**
 
 For **regexp** patterns `"` and `\` must be escaped, e.g. `div:matches-property(prop=/[\\w]{4}/)`.
 
@@ -5037,6 +5036,8 @@ An absolute URL from the same origin is allowed from any folder.
 
 Et absolut `file:` URL-mål er en lokal kilde. Den følger den samme begrænsningsregel: Adblockeren opløser den i mappen for filen indeholdende direktivet og ignorerer et mål uden for denne mappe uden at downloade den. Et `file:`-mål opløses kun, når selve filteret indlæses fra en `file:`-URL. I et filter indlæst fra en anden URL ignorerer adblockeren include uden en forespørgsel.
 
+A scheme-less target whose first path segment has the `userinfo@host` shape, for example `user:pass@example.org/path/includedfile.txt`, is invalid. The ad blocker rejects it with an error before it reads a file or makes a request. The error hides the username and the password. The query and the fragment are not part of the path, so a colon and an at sign in them are ignored. Both `/` and `\` separate path segments here. A colon in a later path segment is not userinfo, so `sub/file:name@2x.txt` stays a path. An at sign without a userinfo colon also stays a path, for example `file@2x.txt`. An absolute Windows path stays a path, for example `C:\filters\include.txt`, and the same target is ignored for a URL origin. A drive-relative path such as `C:file@2x.txt` is rejected because it has the userinfo shape.
+
 If an included file inside this directory is not found or unavailable, the whole filter update should fail.
 
 :::info Kompatibilitet
@@ -5047,13 +5048,19 @@ Ignoring an `!#include` that points outside the directory of the file that conta
 
 :::info Kompatibilitet
 
-Et absolut `file:` URL-mål i `!#include` understøttes af [FiltersDownloader][gh-filters-downloader] fra v4.0.0. Tidligere versioner kan opbygge en fordoblet sti og fejle i filteropdateringen, eller afvise en sådan include.
+An absolute `file:` URL target in `!#include` is supported by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions may build a doubled path and fail the filter update, or reject such an include.
 
 :::
 
 :::info Kompatibilitet
 
-En cyklisk `!#include`, hvor et filter inkluderer sig selv direkte eller via en anden fil, afvises med fejlen `Cyclic include detected` af [FiltersDownloader][gh-filters-downloader] fra v4.0.0. Tidligere versioner kan gentage downloaden, indtil den mislykkes.
+A scheme-less `!#include` target whose first path segment has the `userinfo@host` shape is rejected by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions may resolve it as a path, drop the include, or fail with a different error.
+
+:::
+
+:::info Kompatibilitet
+
+A cyclic `!#include`, where a filter includes itself directly or through another file, is rejected with the `Cyclic include detected` error by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions may repeat the download until it fails.
 
 :::
 
@@ -5076,6 +5083,9 @@ Filter URL: `https://example.org/path/filter.txt`
 !
 ! Invalid (another origin):
 !#include https://domain.com/path/includedfile.txt
+!
+! Invalid (scheme-less userinfo):
+!#include user:pass@example.org/path/includedfile.txt
 ```
 
 #### Conditions {#conditions-directive}
@@ -5550,6 +5560,7 @@ The following scriptlets also may be used for debug purposes:
 [ext-mv3]: #what-product "MV3 versions of AdGuard Browser Extension for Chrome, Microsoft Edge, and Opera"
 [ext-mv3]: #what-product "MV3 versions of AdGuard Browser Extension for Chrome, Microsoft Edge, and Opera"
 [ext-ff]: #what-product "AdGuard Browserudvidelse til Firefox"
+[ext-ff]: #what-product "AdGuard Browser Extension for Firefox"
 [ios-app]: #what-product "AdGuard til iOS og AdGuard til iOS Pro"
 [ios-app]: #what-product "AdGuard for iOS and AdGuard Pro for iOS"
 [mini-mac]: #what-product "AdGuard Mini til Mac"

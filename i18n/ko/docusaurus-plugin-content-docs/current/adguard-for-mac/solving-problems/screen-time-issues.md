@@ -1,6 +1,6 @@
 ---
 title: 스크린 타임과의 비호환성
-sidebar_position: 11
+sidebar_position: 12
 ---
 
 :::info

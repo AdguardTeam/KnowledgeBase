@@ -1,6 +1,6 @@
 ---
 title: 浏览器助手
-sidebar_position: 8
+sidebar_position: 7
 ---
 
 :::info
