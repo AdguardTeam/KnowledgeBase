@@ -123,7 +123,7 @@ AdGuard [extends CSS](#extended-css-selectors) and lets filters developers handl
 
 ### Trusted filters {#trusted-filters}
 
-Some rules can be used only in trusted filters. This category includes:
+Some rules can be used only in trusted filters, for example JavaScript rules and trusted scriptlets. Trusted filters include:
 
 - filter lists [created by the AdGuard team](../adguard-filters),
 - custom filter lists installed as `trusted`,
@@ -4305,7 +4305,7 @@ div:remove-attr(/^data-(foo|bar)$/i)
 
 ##### `:remove-attr()` limitations {#extended-css-remove-attr-limitations}
 
-The `:remove-attr()` pseudo-class works only at the end of a selector. All style properties declared in the same rule are ignored except for the [`debug` pseudo-property](#selectors-debug-mode). Unlike the [`remove-attr` scriptlet](#scriptlets), the pseudo-class does not require a [trusted filter](#trusted-filters).
+The `:remove-attr()` pseudo-class works only at the end of a selector. All style properties declared in the same rule are ignored except for the [`debug` pseudo-property](#selectors-debug-mode).
 
 #### Pseudo-class `:remove-class()` {#extended-css-remove-class}
 
@@ -4340,7 +4340,7 @@ div:remove-class(/^ad-/)
 
 ##### `:remove-class()` limitations {#extended-css-remove-class-limitations}
 
-The `:remove-class()` pseudo-class works only at the end of a selector. All style properties declared in the same rule are ignored except for the [`debug` pseudo-property](#selectors-debug-mode). Unlike the [`remove-class` scriptlet](#scriptlets), the pseudo-class does not require a [trusted filter](#trusted-filters).
+The `:remove-class()` pseudo-class works only at the end of a selector. All style properties declared in the same rule are ignored except for the [`debug` pseudo-property](#selectors-debug-mode).
 
 #### Pseudo-class `:is()` {#extended-css-is}
 
@@ -4943,7 +4943,7 @@ More information about scriptlets can be found [on GitHub](https://github.com/Ad
 
 :::caution Restrictions
 
-Scriptlets rules can only be used [**in trusted filters**](#trusted-filters).
+Scriptlet rules can be used in any filter list. Trusted scriptlets (names starting with `trusted-` or `ubo-trusted-`) remain restricted to trusted filters.
 
 :::
 
@@ -4951,13 +4951,17 @@ Scriptlets rules can only be used [**in trusted filters**](#trusted-filters).
 
 Scriptlet rules are not supported by AdGuard Mini for Android.
 
+Using scriptlet rules in non-trusted filter lists is supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs] v1.24 or later.
+
 The full syntax of scriptlet exception rules is supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs] v1.16 or later, and AdGuard Browser Extension for Chrome, Firefox, and Edge with [TSUrlFilter] v3.0 or later. Previous versions only support exception rules that disable specific scriptlets.
 
 :::
 
 ### Trusted scriptlets {#trusted-scriptlets}
 
-Trusted scriptlets are [scriptlets](#scriptlets) with extended functionality. It means the same syntax and restrictions. Trusted scriptlet names are prefixed with `trusted-`, e.g. `trusted-set-cookie`, to be easily distinguished from common scriptlets.
+Trusted scriptlets are [scriptlets](#scriptlets) with extended functionality. They use the same syntax as regular scriptlets. Trusted scriptlet names are prefixed with `trusted-`, e.g. `trusted-set-cookie`, to be easily distinguished from common scriptlets. For compatibility with uBO, the `ubo-trusted-` prefix is also supported, e.g. `ubo-trusted-set-cookie`.
+
+The scriptlet exception rule without a name, e.g. `example.org#@%#//scriptlet()`, disables all scriptlets, including trusted ones. Therefore, it can be used only in trusted filters.
 
 :::note
 
@@ -4967,7 +4971,7 @@ Trusted scriptlets are not compatible with other ad blockers except AdGuard.
 
 :::caution Restrictions
 
-Trusted scriptlets rules can only be used [**in trusted filters**](#trusted-filters).
+Trusted scriptlet rules and the scriptlet exception rule without a name can be used only in [**trusted filters**](#trusted-filters).
 
 :::
 
