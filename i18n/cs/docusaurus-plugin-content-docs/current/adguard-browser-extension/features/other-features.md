@@ -29,21 +29,21 @@ Sekce _Další nastavení_ obsahuje řadu různých nastavení, která souvisej�
 
 ![Additional settings \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/additional_settings.png)
 
-Enabling _Use optimized filters_ activates lightweight versions of the ad-blocking rules. It focuses only on the most popular filters to save internet traffic and system memory, which is ideal for mobile browsing.
+Zapnutím možnosti _Použít optimalizované filtry_ se aktivují odlehčené verze pravidel pro blokování reklam. Zaměřuje se pouze na nejoblíbenější filtry, aby šetřil internetový provoz a systémovou paměť, což je ideální pro prohlížení stránek na mobilních zařízeních.
 
-You can invert the _Allowlist_ will unblock ads on all websites by default, except for the specific domains you manually add to your list
+Můžete nastavit _Seznam povolených_ tak, aby ve výchozím nastavení odblokovával reklamy na všech webových stránkách, s výjimkou konkrétních domén, které do seznamu ručně přidáte
 
-You can also add the AdGuard item to the browser’s context menu, enable the display of the number of blocked ads on the AdGuard icon, and toggle notifications about extension updates.
+Můžete také přidat položku AdGuard do kontextového menu prohlížeče, zapnout zobrazení počtu zablokovaných reklam na ikoně AdGuard a zapnout či vypnout oznámení o aktualizacích rozšíření.
 
-Additionally, this section lets you enable notifications about the AdGuard app, open the _Filtering log_, clear the statistics of blocked ads and trackers, or reset the settings.
+V této sekci můžete navíc povolit oznámení o aplikaci AdGuard, otevřít _Záznam filtrování_, vymazat statistiky blokovaných reklam a slídičů nebo obnovit nastavení.
 
-Besides, you can opt to help us with the development of filters by sending the statistics on applied rules: which ones are triggered, on which websites, and how often. This option is disabled by default as we do not collect user data without consent. Yet, if you enable it, all data will be strictly anonymized.
+Kromě toho nám můžete pomoci s vývojem filtrů zasíláním statistik o použitých pravidlech: které z nich se spouští, na kterých webových stránkách a jak často. Tato možnost je ve výchozím nastavení vypnutá, protože neshromažďujeme údaje uživatelů bez jejich souhlasu. Pokud ji zapnete, budou všechna data přísně anonymizovaná.
 
-You can also choose to help us improve the extension by sending us anonymized usage data. This includes the names of the screens you interact with, the names of the buttons you click, and session identifiers. These insights help us understand where users run into friction, refine the experience, and make the extension faster and easier to use. The _Send anonymized usage data_ option is disabled by default. If you enable it, all data will be strictly anonymized and used only internally. It will never be shared with third parties.
+Můžete se také rozhodnout, že nám pomůžete vylepšit rozšíření tím, že nám zašlete anonymizované údaje o používání. To zahrnuje názvy obrazovek, se kterými pracujete, názvy tlačítek, na která klikáte, a identifikátory relací. Tyto poznatky nám pomáhají pochopit, kde uživatelé narážejí na potíže, vylepšit uživatelský zážitek a učinit rozšíření rychlejší a snadněji použitelné. Možnost _Odeslat anonymizované údaje o používání_ je ve výchozím nastavení deaktivována. Pokud tuto funkci povolíte, budou všechny údaje přísně anonymizovány a použity pouze interně. Nikdy je nebudeme sdílet s třetími stranami.
 
 :::note
 
-The _Send anonymized usage data_ option can also be enabled on the post-installation page in Chromium-based browsers.
+Možnost _Odeslat anonymizované údaje o používání_ lze také povolit na stránce po instalaci v prohlížečích založených na Chromiu.
 
 :::
 

@@ -1,5 +1,5 @@
 ---
-title: Web of Trust is no longer supported
+title: Web of Trust understøttes ikke længere
 sidebar_position: 14
 ---
 
@@ -9,30 +9,30 @@ Denne artikel omhandler AdGuard til Windows, en multifunktionel adblocker, der b
 
 :::
 
-The Web of Trust (WOT) userscript is no longer supported. We have renamed it to _Web of Trust (deprecated)_ and replaced its code with an empty placeholder — it no longer runs on any website.
+Web of Trust (WOT)-userscriptet understøttes ikke længere. Vi har omdøbt den til _Web of Trust (udfaset)_ og erstattet dens kode med en tom pladsholder — den kører ikke længere på noget websted.
 
 :::note
 
-You may still see it in your extensions list, but it is completely inactive. It will be removed from the default extensions list in an upcoming app update.
+Den ses muligvis stadig på listen over udvidelser, men den er helt inaktiv. Den fjernes fra listen over standardudvidelser i en kommende app-opdatering.
 
 :::
 
-## Why it was disabled
+## Derfor blev den deaktiveret
 
-The Web of Trust userscript became broken and started interfering with regular browsing: warning messages stopped displaying properly, and popular services (such as Discord) failed to open.
+Web of Trust-userscriptet gik i stykker og begyndte at forstyrre almindelig browsing: Advarselsmeddelelser ophørte med at blive vist ordentligt, og populære tjenester (såsom Discord) kunne ikke åbnes.
 
-Because Web of Trust relies on third-party APIs and external data, we cannot fix these errors on our side. To prevent broken pages and unexpected behavior, we replaced the script with an inactive placeholder.
+Da Web of Trust afhænger af tredjeparts-API'er og eksterne data, kan vi ikke rette disse fejl i vores ende. For at forhindre ødelagte sider og uventet adfærd erstattede vi scriptet med en inaktiv pladsholder.
 
-## Alternative: Browsing security
+## Alternativ: Browsingsikkerhed
 
-To stay protected from malicious and phishing websites, turn on _Browsing security_ in _Protection_.
+For at forblive beskyttet mod skadelige og phishing-websteder, slå _Browsingsikkerhed_ til i _Beskyttelse_.
 
-Browsing security warns you before you visit suspicious or malware-infected pages and blocks access to untrusted domains. For details on how it works, see our [Browsing security guide](/adguard-for-windows/protection/browsing-security.md).
+Browsingsikkerhed advarer, før mistænkelige eller malware-inficerede sider besøges, og blokerer adgang til upålidelige domæner. For detaljer om, hvordan det fungerer, se vores [guide til Browsingsikkerhed](/adguard-for-windows/protection/browsing-security.md).
 
-## How to remove the userscript manually
+## Sådan fjernes userscriptet manuelt
 
-If Web of Trust is still visible in your extensions list:
+Hvis Web of Trust stadig er synlig på listen over udvidelser:
 
-1. Open AdGuard for Windows and select _Protection_ in the sidebar.
-2. Click _Extensions_.
-3. Disable _Web of Trust (deprecated)_.
+1. Åbn AdGuard til Windows og vælg _Beskyttelse_ på sidebjælken.
+2. Klik på _Udvidelser_.
+3. Deaktivér _Web of Trust (udfaset)_.
