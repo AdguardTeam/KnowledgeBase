@@ -19,7 +19,7 @@ sidebar_position: 6
 - 「_トンネルモード_」が「_Split-tunnel_」に設定されている
 - 警告が以前に表示または閉じられてことがない
 
-![Connectivity Assist 警告ダイアログ](https://cdn.adtidy.org/content/kb/ad_blocker/iOS/connectivity-assist-warning-new.png)
+![接続アシスト 警告ダイアログ \*mobile](https://cdn.adtidy.org/content/kb/ad_blocker/iOS/connectivity-assist-warning-new.png)
 
 このアラートは、メイン画面、_保&#x8B77;_&#x753B;面、または「_DNS通信を保護_」画面に表示される場合があります。 ※このアラートは、潜在的な競合を示しているに過ぎません。iOSはサードパーティ製アプリがシステムの有効/無効を読み取ることを制限しているため、AdGuardは「_接続アシスト_」機能が実際にオンになっているかどうかを検出できず、オフの場合でも表示されます。すでにダイアログを閉じた場合は、再度表示されません。
 
@@ -44,32 +44,32 @@ iOS 27では、Appleは「_Wi-Fi アシスト_」の名称を「_接続アシス
 
 :::note
 
-Do not use the _Activity_ screen to verify the fix. AdGuard records blocked DNS queries on the Wi-Fi interface regardless of whether iOS subsequently circumvents the tunnel via cellular. As a result, the _Activity_ log will show blocked requests even when ads are actively loading on your device.
+結果を確認するためにAdGuardアプリの「_アクティビティ_」画面を使用しないでください。 AdGuardは、iOSがその後セルラー経由でトンネルを回避するかどうかにかかわらず、Wi-Fiインターフェイス上でブロックされたDNSクエリを記録します。その結果、お使いのデバイスで広告がアクティブに読み込まれている場合でも、「_アクティビティ_」ログにはブロックされたリクエストが表示されます。
 
 :::
 
-If ads still get through after you turn _Connectivity Assist_ off, contact us at [support@adguard.com](mailto:support@adguard.com) so we can diagnose your setup.
+「_接続アシスト_」をオフにしても広告が表示され続ける場合は、[support@adguard.com](mailto:support@adguard.com) までご連絡ください。設定状況を確認させていただきます。
 
-## Alternatives and their limitations
+## 代替手段とその制限事項
 
-If you prefer not to disable _Connectivity Assist_, two other configurations are sometimes used. These are workarounds with trade-offs, not a fix, and neither is an equal-value replacement for turning it off.
+「接続アシスト」を無効にしたくない場合は、他の2つの設定が使用されることがあります。 ※これらはあくまでもトレードオフを伴う回避策であり、解決策ではありません。また、どちらもオフにすることと同等の代替手段にはなりません。
 
-### Native implementation
+### ネイティブ実装
 
-With _DNS implementation_ set to _Native_, the DNS server is configured directly by iOS rather than AdGuard. In this mode, AdGuard does not establish a local VPN tunnel, which can reduce the possibility of DNS requests being diverted by the system.
+「_DNSの実装_」を「_ネイティブ_」に設定すると、DNSサーバーはAdGuardではなくiOSによって直接設定されます。このモードでは、AdGuardはローカルVPNトンネルを確立しないため、システムによってDNSリクエストが迂回される可能性を低減できます。
 
-However, you lose core features of AdGuard’s DNS protection:
+ただし、以下のAdGuardのDNS保護の主要機能が失われます:
 
-- No local DNS filtering
-- No custom DNS rules
-- No statistics on DNS requests in AdGuard
+- ローカルDNSフィルタリング
+- カスタムDNSルール
+- AdGuardアプリ内の、DNSリクエストに関する統計情報
 
-Additionally, the _Native_ implementation does not work while a VPN is active.
+また、VPNが有効な間は、「_ネイティブ_」実装は機能しません。
 
-### Full tunnel
+### Full-Tunnel
 
-In _Full-Tunnel_ mode, all DNS traffic is routed through AdGuard rather than filtered selectively. While this can prevent traffic from bypassing the tunnel, it comes with significant caveats:
+_Full-Tunnel_ モードでは、すべてのDNSトラフィックが選択的にフィルタリングされるのではなく、AdGuardを経由してルーティングされます。これによりトラフィックがトンネルをバイパスするのを防ぐことができますが、重大な注意点があります:
 
-- _Full_ tunnel mode cannot run alongside other VPN apps — no other personal VPN can run at the same time.
-- It may cause connection problems: if the chosen DNS server does not respond, internet access will stop working entirely.
-- It can negatively affect certain apps and services, such as FaceTime.
+- フルトンネルモードは、他のVPNアプリと同時に実行することはできません。他の個人用VPNを同時に実行することはできません。
+- 接続の問題が発生する可能性があります: 選択したDNSサーバーが応答しない場合、インターネットアクセスが完全に機能しなくなります。
+- FaceTimeなどの特定のアプリやサービスに悪影響を及ぼす可能性があります。
