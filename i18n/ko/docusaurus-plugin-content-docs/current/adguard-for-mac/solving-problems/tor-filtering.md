@@ -1,6 +1,6 @@
 ---
 title: Tor Browser에서 필터링 설정
-sidebar_position: 10
+sidebar_position: 11
 ---
 
 :::정보

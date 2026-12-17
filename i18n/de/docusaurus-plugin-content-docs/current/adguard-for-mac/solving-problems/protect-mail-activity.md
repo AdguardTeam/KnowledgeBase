@@ -1,6 +1,6 @@
 ---
 title: Mail-Aktivitäten und AdGuard schützen
-sidebar_position: 8
+sidebar_position: 9
 ---
 
 :::info

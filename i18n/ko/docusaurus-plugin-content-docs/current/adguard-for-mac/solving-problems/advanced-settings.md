@@ -1,6 +1,6 @@
 ---
 title: 고급 설정
-sidebar_position: 9
+sidebar_position: 10
 ---
 
 :::정보
