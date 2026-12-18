@@ -1,6 +1,6 @@
 ---
 title: 解决安装问题
-sidebar_position: 5
+sidebar_position: 6
 ---
 
 :::info

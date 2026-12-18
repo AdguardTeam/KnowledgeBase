@@ -15,6 +15,7 @@ Here are some problems you may encounter and workarounds, guides, and instructio
 - [Protection cannot be enabled](/adguard-for-mac/solving-problems/protection-cannot-be-enabled.md)
 - [How to install AdGuard on macOS High Sierra and above](/adguard-for-mac/solving-problems/high-sierra-compatibility.md)
 - [Compatibility issues with different macOS versions](/adguard-for-mac/solving-problems/big-sur-issues.md)
+- [How to collect logs](/adguard-for-mac/solving-problems/how-to-collect-logs.md)
 - [Installation problems solving](/adguard-for-mac/solving-problems/installation-issues.md)
 - [Launch issues](/adguard-for-mac/solving-problems/launch-issues.md)
 - [iCloud Private Relay and AdGuard](/adguard-for-mac/solving-problems/icloud-private-relay.md)

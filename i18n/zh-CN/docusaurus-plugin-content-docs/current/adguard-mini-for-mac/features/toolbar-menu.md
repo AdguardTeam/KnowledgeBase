@@ -1,6 +1,6 @@
 ---
 title: Safari 工具栏菜单
-sidebar_position: 8
+sidebar_position: 7
 ---
 
 ![Safari 工具栏助手](https://cdn.adtidy.org/content/kb/ad_blocker/mini_mac/assistant.png)

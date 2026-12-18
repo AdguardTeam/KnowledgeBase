@@ -377,21 +377,21 @@ Meizu a presque la même approche aux limitations des processus en arrière-plan
 
 - Allez dans les **Paramètres avancés** → ouvrez **Gestionnaire de batterie** → définissez le **Plan d'alimentation** sur **Performances**;
 - Ensuite, choisissez les **Applications protégées** dans le **Gestionnaire de batterie** et vérifiez si AdGuard est protégé ;
-- Go to **Apps** section and tap AdGuard there → choose **Battery** → enable **Power-intensive prompt** and **Keep running after screen is off**.
+- Allez dans la section **Applications** et appuyez sur AdGuard là → choisissez **Batterie** → activez **Prompt à forte consommation d'énergie** et **Continuer à fonctionner lorsque l'écran est éteint**.
 
 ## Nokia
 
-Nokia devices running Android 9+ have **The Evenwell Power saver** disabled, which was the main culprit for killing background processes. If AdGuard still gets killed on your Nokia phone, check out the [legacy instruction](https://dontkillmyapp.com/hmd-global).
+Dans les appareils Nokia fonctionnant sous Android 9+ le **Mode économie d'énergie Evenwell** est désactivé, cette fonctionnalité était coupable de l'arrêt des processus en arrière-plan. Si AdGuard est toujours bloqué sur votre téléphone Nokia, consultez les [anciennes instructions](https://dontkillmyapp.com/hmd-global).
 
 ### Nokia 1 (Android Go)
 
-1. [Install ADB](https://www.xda-developers.com/install-adb-windows-macos-linux/) on your computer;
+1. [Installez ADB](https://www.xda-developers.com/install-adb-windows-macos-linux/) sur votre ordinateur ;
 
-1. Connect your phone with a data cable;
+1. Connectez votre téléphone avec un câble de données ;
 
 1. Activez les [options pour développeurs](https://developer.android.com/studio/debug/dev-options.html) ;
 
-1. Enable **USB debugging** within Developer options on your phone;
+1. Activez le **débogage USB ** dans les options du développeur sur votre téléphone ;
 
 1. Désinstallez le paquet **com.evenwell.emm** via les commandes ADB suivantes :
 
@@ -399,15 +399,15 @@ Nokia devices running Android 9+ have **The Evenwell Power saver** disabled, whi
 
 ### Nokia 3.1 et 5.1
 
-On these devices there is a task killer called **DuraSpeed** that terminates all background apps. It can't be uninstalled or disabled by regular means. These actions require ADB, and even then, when disabled, DuraSpeed will re-enable itself on reboot. You need a tasker app like [MacroDroid](https://play.google.com/store/apps/details?id=com.arlosoft.macrodroid) for automatic DuraSpeed's disabling.
+Sur ces appareils, il y a un gestionnaire de tâches appelé **DuraSpeed** qui termine toutes les applications en arrière-plan. Il ne peut pas être désinstallé ou désactivé par des moyens habituels. Ces actions nécessitent ADB, et même alors, s'il est désactivé, DuraSpeed se réactivera au redémarrage. Vous avez besoin d'une application de gestion des tâches comme [MacroDroid](https://play.google.com/store/apps/details?id=com.arlosoft.macrodroid) pour la désactivation automatique de DuraSpeed.
 
-1. [Install ADB](https://www.xda-developers.com/install-adb-windows-macos-linux/) on your computer;
+1. [Installez ADB](https://www.xda-developers.com/install-adb-windows-macos-linux/) sur votre ordinateur ;
 
-1. Connect your phone with a data cable;
+1. Connectez votre téléphone avec un câble de données ;
 
 1. Activez les [options pour développeurs](https://developer.android.com/studio/debug/dev-options.html) ;
 
-1. Enable **USB debugging** within Developer options on your phone;
+1. Activez le **débogage USB ** dans les options du développeur sur votre téléphone ;
 
 1. Autorisez à MacroDroid (ou toute autre application d'automatisation choisie) la possibilité d'écrire dans le stockage de paramètres globaux en saisissant cette commande :
 
@@ -415,10 +415,10 @@ On these devices there is a task killer called **DuraSpeed** that terminates all
 
 1. Créez une tâche déclenchée au **Démarrage de l'appareil** qui exécute les opérations suivantes :
 
-    - System Setting: type **Global**, name `setting.duraspeed.enabled`, value **-1**
-    - System Setting: type **System**, name `setting.duraspeed.enabled`, value **-1**
-    - System Setting: type **Global**, name `setting.duraspeed.enabled`, value **0**
-    - System Setting: type **System**, name `setting.duraspeed.enabled`, value **0**
+    - Paramètre système : type **Global**, nom `setting.duraspeed.enabled`, valeur **-1**
+    - Paramètre système : type **System**, nom `setting.duraspeed.enabled`, valeur **-1**
+    - Paramètres du système : type **Global**, nom `setting.duraspeed.enabled`, valeur **0**
+    - Paramètre système : type **System**, nom `setting.duraspeed.enabled`, valeur **0**
 
     ![Nokia tasker *mobile](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/nokia_tasker.png)
 
@@ -441,13 +441,13 @@ From now on, AdGuard should work normally and use the standard Android battery o
 
 An alternative, more permanent solution for more tech-savvy users:
 
-1. [Install ADB](https://www.xda-developers.com/install-adb-windows-macos-linux/) on your computer;
+1. [Installez ADB](https://www.xda-developers.com/install-adb-windows-macos-linux/) sur votre ordinateur ;
 
-1. Connect your phone with a data cable;
+1. Connectez votre téléphone avec un câble de données ;
 
 1. Activez les [options pour développeurs](https://developer.android.com/studio/debug/dev-options.html);
 
-1. Enable **USB debugging** within Developer options on your phone;
+1. Activez le **débogage USB ** dans les options du développeur sur votre téléphone ;
 
 1. Désinstallez le paquet **com.evenwell.powersaving.g3** via les commandes ADB suivantes :
 

@@ -1,6 +1,6 @@
 ---
 title: How AdGuard Browser Assistant works on macOS 27+
-sidebar_position: 12
+sidebar_position: 13
 ---
 
 :::info

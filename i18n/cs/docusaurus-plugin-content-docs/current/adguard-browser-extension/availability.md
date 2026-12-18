@@ -9,7 +9,7 @@ Tento článek je o Rozšíření prohlížeče AdGuard, které chrání pouze v
 
 :::
 
-[Rozšíření prohlížeče AdGuard](https://adguard.com/adguard-browser-extension/overview.html) je bezplatné rozšíření, které funguje v pěti oblíbených prohlížečích: Chrome, Firefox, Edge, Opera a Yandex. You can find and install it via your browser’s web store or download it from our official website.
+[Rozšíření prohlížeče AdGuard](https://adguard.com/adguard-browser-extension/overview.html) je bezplatné rozšíření, které funguje v pěti oblíbených prohlížečích: Chrome, Firefox, Edge, Opera a Yandex. Můžete si ji najít a nainstalovat prostřednictvím internetového obchodu svého prohlížeče nebo si ji stáhnout z našich oficiálních webových stránek.
 
 ![AdGuard Browser Extension for Chrome \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/ad_blocker_browser_extension_overview.png)
 
@@ -17,8 +17,8 @@ Tento článek je o Rozšíření prohlížeče AdGuard, které chrání pouze v
 
 :::note
 
-We have a standalone extension for Safari [AdGuard Mini for Mac](/adguard-mini-for-mac/) (formerly AdGuard for Safari). Due to the unique architecture and strict requirements of Safari’s extension framework, it was developed as a separate application and has some functional differences compared to the extension described in this article.
+Máme samostatné rozšíření pro prohlížeč Safari [AdGuard Mini pro Mac](/adguard-mini-for-mac/) (dříve AdGuard pro Safari). Vzhledem k jedinečné architektuře a přísným požadavkům rámce pro rozšíření prohlížeče Safari byla tato aplikace vyvinuta jako samostatná aplikace a vykazuje některé funkční rozdíly oproti rozšíření popsanému v tomto článku.
 
 :::
 
-**Do not forget that the functionality of each extension is strictly limited by the browser’s capabilities.** While extensions provide essential ad-blocking features, they cannot match the system-wide capabilities of desktop programs like [AdGuard for Windows](/adguard-for-windows/) and [AdGuard for Mac](/adguard-for-mac/). If you are looking for comprehensive protection that goes beyond the browser, you can read more about the [benefits of standalone apps](/adguard-browser-extension/comparison-standalone).
+**Nezapomeňte, že funkčnost každého rozšíření je striktně omezena možnostmi daného prohlížeče.** Ačkoli rozšíření nabízejí základní funkce blokování reklam, nemohou se vyrovnat systémovým možnostem desktopových programů, jako jsou [AdGuard pro Windows](/adguard-for-windows/) a [AdGuard pro Mac](/adguard-for-mac/). Pokud hledáte komplexní ochranu, která přesahuje rámec prohlížeče, můžete si přečíst více o [výhodách samostatných aplikací](/adguard-browser-extension/comparison-standalone).

@@ -1,6 +1,6 @@
 ---
 title: 屏幕时间兼容性问题
-sidebar_position: 11
+sidebar_position: 12
 ---
 
 :::info

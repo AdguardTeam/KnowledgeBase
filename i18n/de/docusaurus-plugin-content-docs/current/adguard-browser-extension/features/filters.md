@@ -68,7 +68,7 @@ Wenn Sie eine Website zur _Zulassungsliste_ hinzufügen oder mithilfe des Assist
 
 ## Positivliste {#allowlist}
 
-Mit der _Zulassungsliste_ können Sie bestimmte Websites von der Filterung ausnehmen. Keine der Sperrregeln gilt für die Websites in dieser Liste.
+Mit der _Zulassungsliste_ können Sie bestimmte Websites von der Filterung ausnehmen. Keine der Sperrregeln gilt für die Websites in dieser Liste. The extension applies the allowlist as a document-wide [`$document`](/general/ad-filtering/create-own-filters#document-modifier) exception, equivalent to `@@||example.com^$document`. As a result, it also disables `$removeparam` and `$removeheader` rules for the websites on the list.
 
 ![Zulassungsliste \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/allowlist.png)
 

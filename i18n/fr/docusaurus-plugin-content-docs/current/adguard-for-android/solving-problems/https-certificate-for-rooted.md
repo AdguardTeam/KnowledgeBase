@@ -9,7 +9,7 @@ Cet article concerne AdGuard pour Android, un bloqueur de publicité multifoncti
 
 :::
 
-AdGuard for Android can [filter encrypted HTTPS traffic](/general/https-filtering/what-is-https-filtering), thus blocking most ads and trackers on websites. Sur les appareils rootés, AdGuard vous permet de filtrer le trafic HTTPS dans les applications. Le filtrage HTTPS nécessite d'ajouter le certificat de l'AC AdGuard à la liste des certificats de confiance.
+AdGuard pour Android peut [filtrer le trafic HTTPS chiffré](/general/https-filtering/what-is-https-filtering), bloquant ainsi la plupart des publicités et des traqueurs sur les sites web. Sur les appareils rootés, AdGuard vous permet de filtrer le trafic HTTPS dans les applications. Le filtrage HTTPS nécessite d'ajouter le certificat de l'AC AdGuard à la liste des certificats de confiance.
 
 Sur les appareils non rootés, les certificats d'AC peuvent être installés dans le **stockage utilisateur**. Seul un sous-ensemble restreint d'applications (principalement des navigateurs) reconnaît les certificats d'autorité de certification installés dans le stockage de l'utilisateur, ce qui signifie que le filtrage HTTPS ne fonctionnera que pour ces applications.
 
