@@ -5,16 +5,16 @@ sidebar_position: 1
 
 AdGuard для Linux, также известный как AdGuard CLI, представляет собой блокировщик рекламы командной строки. Вы можете использовать его на устройствах Linux или macOS.
 
-## Supported Linux distributions
+## Поддерживаемые дистрибутивы Linux
 
-AdGuard CLI supports the following Linux distributions:
+AdGuard CLI поддерживает следующие дистрибутивы Linux:
 
-- Debian stable 10 or later
-- Ubuntu LTS 22.04, 24.04, or later
-- RHEL 8.0 or later
-- Fedora 35 or later
+- Debian stable 10 или более поздняя версия
+- Ubuntu LTS 22.04, 24.04 или более поздняя версия.
+- RHEL 8.0 или более поздняя версия
+- Fedora 35 или более поздняя версия
 
-On Linux distributions that are **not based on Debian or Red Hat**, the automatic certificate installation script may not work properly.
+В дистрибутивах Linux, **не основанных на Debian или Red Hat**, скрипт автоматической установки сертификатов может работать некорректно.
 
 Ниже приведены команды, которые могут вам понадобиться для входа в систему, включения защиты и управления настройками AdGuard.
 

@@ -1,45 +1,36 @@
 ---
-title: AdGuard per Windows v8
+title: AdGuard per Windows
 sidebar_position: 1
 ---
 
 :::info
 
-Questo articolo descrive AdGuard per Windows v8.0, un blocca-inserzioni completo che protegge il tuo dispositivo a livello di sistema. Questo è una versione beta ancora in fase di sviluppo. Per provarlo, scarica la [versione beta di AdGuard per Windows](https://agrd.io/windows_beta).
+Questo articolo riguarda AdGuard per Windows, un blocca-inserzioni multifunzionale che protegge il tuo dispositivo a livello di sistema. To see how it works, [download the AdGuard app](https://agrd.io/download-kb-adblock).
 
 :::
 
-AdGuard per Windows è uno strumento facile da usare che blocca banner, popup, annunci video e tracker fastidiosi. Ma non solo: aiuta a risparmiare traffico, caricare le pagine web più velocemente e proteggere il computer da siti web indesiderati e potenzialmente dannosi. AdGuard ti protegge anche dai siti di phishing e tiene lontani i bambini da contenuti inappropriati.
+AdGuard per Windows è uno strumento facile da usare che blocca banner, popup, annunci video e tracker fastidiosi. But that’s not all: it helps you save traffic, load web pages faster, and protect your computer from potentially malicious websites. AdGuard ti protegge anche dai siti di phishing e tiene lontani i bambini da contenuti inappropriati.
 
-## Requisiti di sistema
+- [Protection](/adguard-for-windows/protection/protection.md)
 
-- **OS version:** Microsoft Windows 10 or higher
-- **RAM:** at least 6 GB
-- **Processor:** 2-core, 2.0 GHz (or faster)
-- **Free disk space:** at least 4 GB.
+  Settings to configure _Ad blocking_, _Tracking protection_, _DNS protection_, _Annoyance blocking_, _Browsing security_, _Parental control_, and _Extensions_
 
----
+- [Statistics](/adguard-for-windows/statistics/statistics.md)
 
-![Schermata iniziale](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/main_screen.png)
+  Detailed information about blocked ads, trackers, and data usage
 
-Nella schermata Iniziale, troverai un commutatore per abilitare o disabilitare la protezione AdGuard, oltre a icone per _Bloccaggio inserzioni_, _Protezione dal tracciamento_, _protezione DNS_ e _Bloccaggio fastidi_. Le impostazioni principali possono essere richiamate tramite il menu' laterale sinistro.
+- [App management](/adguard-for-windows/app-management/app-management.md)
 
-## [Protezione](/adguard-for-windows/protection/)
+  Settings to customize traffic filtering and routing for each app and browser
 
-Impostazioni per configurare _Bloccaggio inserzioni_, _Protezione dal tracciamento_, _Protezione DNS_, _Bloccaggio fastidi_, _Sicurezza di navigazione_, _Controllo genitori_ e _Estensioni_.
+- [Settings](/adguard-for-windows/settings/settings.md)
 
-## [Statistiche](/adguard-for-windows/statistics/)
+  Language and theme, license information, support, and advanced and network settings
 
-Informazioni dettagliate su inserzioni bloccate, tracciatori e uso dei dati.
+- [Installation](/adguard-for-windows/installation.md)
 
-## [Gestione app](/adguard-for-windows/app-management/)
+  Installation, removal, and system requirements for AdGuard for Windows
 
-Impostazioni per personalizzare il filtraggio e l'instradamento del traffico per ciascuna app e ciascun browser.
+- [Solving problems](/adguard-for-windows/solving-problems/solving-problems.md)
 
-## [Impostazioni](/adguard-for-windows/settings/)
-
-Opzioni per selezionare lingua e tema, vedere documenti legali, controllare le informazioni sulla licenza e contattare l'assistenza. Le impostazioni avanzate e le impostazioni della rete dedicata sono presenti anche lì.
-
-Clicca _Controlla aggiornamenti_ per verificare se la tua versione dell'app, i filtri e le estensioni sono aggiornati.
-
-![Controlla aggiornamenti](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/checking_for_updates.png)
+  Known issues, logs, and possible solutions

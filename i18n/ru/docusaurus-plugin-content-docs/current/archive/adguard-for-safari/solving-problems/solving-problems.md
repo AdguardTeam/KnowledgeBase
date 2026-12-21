@@ -11,8 +11,8 @@ sidebar_position: 1
 
 Вот некоторые проблемы, с которыми вы можете столкнуться, а также обходные пути и инструкции, которые вам могут понадобиться.
 
-- [Rule limit issues](/archive/adguard-for-safari/solving-problems/rule-limit.md)
-- [Filtering doesn’t work and ads aren’t blocked](/archive/adguard-for-safari/solving-problems/ads-not-blocked.md)
-- [Filtering doesn’t stop when AdGuard for Safari is disabled](/archive/adguard-for-safari/solving-problems/filters-after-disable.md)
-- [How to collect logs in AdGuard for Safari](/archive/adguard-for-safari/solving-problems/logs.md)
-- [AdGuard for Safari doesn’t work in private tabs on macOS Sonoma](/archive/adguard-for-safari/solving-problems/private-sonoma.md)
+- [Проблемы с лимитом правил](/archive/adguard-for-safari/solving-problems/rule-limit.md)
+- [Фильтрация не работает, и реклама не блокируется](/archive/adguard-for-safari/solving-problems/ads-not-blocked.md)
+- [Фильтрация не прекращается после отключения AdGuard для Safari](/archive/adguard-for-safari/solving-problems/filters-after-disable.md)
+- [Как собрать логи в AdGuard для Safari](/archive/adguard-for-safari/solving-problems/logs.md)
+- [AdGuard для Safari не работает в приватных вкладках в macOS Sonoma](/archive/adguard-for-safari/solving-problems/private-sonoma.md)

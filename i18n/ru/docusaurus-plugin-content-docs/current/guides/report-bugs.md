@@ -86,8 +86,8 @@ sidebar_position: 4
 
 ### AdGuard для Safari
 
-1. Проверьте [репозиторий Safari](https://github.com/AdguardTeam/AdGuardForSafari/issues), чтобы убедиться, что о проблеме ещё не сообщалось.
+1. Проверьте [репозиторий Safari](https://github.com/AdguardTeam/AdguardMiniForMac/issues), чтобы убедиться, что о проблеме ещё не сообщалось.
 
-2. Откройте [страницу для создания новых задач](https://github.com/AdguardTeam/AdGuardForSafari/issues/new/choose) и выберите *Отчёт об ошибке*.
+2. Откройте [страницу для создания новых задач](https://github.com/AdguardTeam/AdguardMiniForMac/issues/new/choose) и выберите *Отчёт об ошибке*.
 
 3. Заполните форму. Если возможно, приложите скриншоты или запись экрана.

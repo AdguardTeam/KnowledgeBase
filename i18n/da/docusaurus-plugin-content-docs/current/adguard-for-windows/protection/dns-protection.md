@@ -3,46 +3,40 @@ title: DNS-beskyttelse
 sidebar_position: 4
 ---
 
-:::info
+DNS-beskyttelse giver mere kontrol over, hvordan enheden opretter forbindelse til internet. Der er tre hovedårsager til, at det kan være nyttigt:
 
-This article describes AdGuard for Windows v8.0, a comprehensive ad blocker that protects your device at the system level. This is a beta release that is still under development. To try it, download the [beta version of AdGuard for Windows](https://agrd.io/windows_beta).
+## 1. Beskyttelse af fortroligheden overfor ISP'en
 
-:::
+Inden et websted kan tilgås, f.eks. `google.com`, sender webbrowseren en forespørgsel til en DNS-server for at få webstedets IP-adresse oplyst. Normalt tilhører DNS-serveren ISP'en, hvilket betyder, at denne kan spore de websteder, som besøges. Skifter til en anden DNS-server, såsom AdGuard DNS, kan ISP'en ikke længere se brugerens onlineaktivitet.
 
-DNS protection gives you more control over how your device connects to the Internet. There are three main reasons why it can be useful:
+## 2. Kryptering af DNS-trafik
 
-## 1. Protect your privacy from your ISP
+Moderne protokoller, såsom DNS-over-TLS og DNS-over-HTTPS sikrer, at DNS-forespørgslerne krypteres. Dette beskytter dem mod at blive opsnappet, ændret eller overvåget af angribere.
 
-Every time you open a website, for example `google.com`, your browser sends a request to a DNS server to get the IP address of the website in return. Usually, the DNS server belongs to your ISP, which means they can track the websites you visit. If you switch to another DNS server, such as AdGuard DNS, your ISP no longer sees your online activity.
+## 3. Blokering af uønsket indhold på DNS-niveau
 
-## 2. Encrypt your DNS traffic
+DNS-beskyttelse kan bortfiltrere annoncer, trackere, phishing-websteder og andet skadeligt eller irriterende indhold, før det overhovedet indlæses i webbrowseren eller i apps. [Læs mere om DNS-filtrering](https://adguard-dns.io/kb/general/dns-filtering/)
 
-Modern protocols like DNS-over-TLS and DNS-over-HTTPS ensure that your DNS requests are encrypted. This protects them from being intercepted, modified, or spied on by attackers.
+![DNS-beskyttelse \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/dns.png)
 
-## 3. Block unwanted content at the DNS level
+Her er, hvad der kan opsættes i DNS-beskyttelse:
 
-DNS protection can filter out ads, trackers, phishing websites, and other harmful or annoying content before it even loads in your browser or apps. [Learn more about DNS filtering](https://adguard-dns.io/kb/general/dns-filtering/)
+## Valg af DNS-server
 
-![DNS protection](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/dns.png)
+![DNS-servere \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/dns_server.png)
 
-Here’s what you can configure in DNS protection:
+Der kan vælges mellem flere betroede DNS-udbydere. AdGuard selv tilbyder flere valgmuligheder til forskellige behov:
 
-## Choose a DNS server
+- AdGuard DNS — blokerer annoncer og trackere.
 
-![DNS servers](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/dns_server.png)
+- AdGuard DNS Family Protection — blokerer annoncer, trackere og voksenindhold.
 
-You can select from multiple trusted DNS providers. AdGuard itself offers several options for different needs:
+- AdGuard DNS Non-filtering — leverer en sikker og pålidelig forbindelse uden nogen filtrering.
 
-- AdGuard DNS — blocks ads and trackers.
+Der kan anvendes en af vores offentlige servere, tilføjes en egen tilpasset DNS-server eller vælges en anden pålidelig mulighed fra vores [liste over pålidelige DNS-udbydere](https://adguard-dns.io/kb/general/dns-providers/).
 
-- AdGuard DNS Family Protection — blocks ads, trackers, and adult content.
+## Tilføjelse af DNS-filtre og -regler
 
-- AdGuard DNS Non-filtering — provides a secure and reliable connection without any filtering.
+For at finjustere beskyttelsen kan der oprettes egne DNS-filtre ved brug af [DNS-regelsyntaks](https://adguard-dns.io/kb/general/dns-filtering-syntax/) eller impores færdiglavede [DNS-filtre](https://filterlists.com).
 
-You can use one of our public servers, add your own custom DNS server, or pick another trusted option from our [list of trusted DNS providers](https://adguard-dns.io/kb/general/dns-providers/).
-
-## Add DNS filters and rules
-
-To fine-tune protection, you can create your own DNS filters using [DNS rule syntax](https://adguard-dns.io/kb/general/dns-filtering-syntax/) or import ready-made [DNS filters](https://filterlists.com).
-
-In addition, you can create custom DNS rules to block, unblock, or redirect domains as needed. Use our built-in rule constructor.
+Derudover kan der oprettes tilpassede DNS-regler til at blokere, afblokere eller omdirigere domæner efter behov. Brug vores indbyggede regelkonstruktør.

@@ -1,6 +1,6 @@
 ---
 title: Resolución de problemas de instalación
-sidebar_position: 5
+sidebar_position: 6
 ---
 
 :::info

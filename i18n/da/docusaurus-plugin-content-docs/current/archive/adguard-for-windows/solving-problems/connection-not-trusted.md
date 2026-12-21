@@ -1,97 +1,96 @@
 ---
-title: Certificate-related issues
+title: Certifikatrelaterede problemer
 sidebar_position: 2
 ---
 
 :::info
 
-This article covers AdGuard for Windows, a multifunctional ad blocker that protects your device at the system level. For at se, hvordan den fungerer, [download AdGuard-appen](https://agrd.io/download-kb-adblock)
+Denne artikel omhandler AdGuard til Windows, en multifunktionel adblocker, der beskytter enheden på systemniveau. For at se, hvordan den fungerer, [download AdGuard-appen](https://agrd.io/download-kb-adblock)
 
 :::
 
-To be able to filter HTTPS-traffic and efficiently block ads and trackers, AdGuard generates a special (and unique) root certificate and installs it into the system storage. You can learn more about why a certificate is required by reading [this article](/general/https-filtering/what-is-https-filtering).
+For at kunne filtrere HTTPS-trafik og effektivt blokere annoncer og trackere, genererer AdGuard et særligt (og unikt) rodcertifikat og installerer dette i systemlageret. Der kan læses mere om, hvorfor et certifikat kræves, i [denne artikel](/general/https-filtering/what-is-https-filtering).
 
-Normally browsers trust the AdGuard certificate once it's added to the system certificate storage during the installation process. But in some cases this is not enough and you may come across warnings or errors. This happens most often in Firefox-based browsers like Mozilla Firefox, PaleMoon, Waterfox, etc., or in Yandex.Browser.
+Normalt stoler webbrowsere på AdGuard-certifikatet, når det er føjet til systemcertifikatlageret under installationsprocessen. I visse tilfælde er dette dog ikke nok, og advarsler eller fejl vil kunne ses. Dette sker oftest i Firefox-baserede webbrowsere såsom Mozilla Firefox, PaleMoon, Waterfox mv. eller i Yandex.Browser.
 
-Here are some common issues:
+Her er nogle almindelige problemer:
 
-- [*Potential Security Risk* error in Firefox-based browsers](#potential-security-risk-error-in-firefox-based-browsers)
-- [Yandex.Browser certificate warning](#yandexbrowser-certificate-warning)
-- [Non-official add-ons don’t update in Firefox-based browsers](#non-official-add-ons-dont-update-in-firefox-based-browsers)
+- [_Potential sikkerhedsrisiko_-fejl i Firefox-baserede webbrowsere](#potential-security-risk-error-in-firefox-based-browsers)
+- [Yandex.Browser-certifikatadvarsel](#yandexbrowser-certificate-warning)
+- [Ikke-officielle tilføjelser opdateres ikke i Firefox-baserede webbrowsere](#non-official-add-ons-dont-update-in-firefox-based-browsers)
 
-## *Potential Security Risk* error in Firefox-based browsers
+## _Potentiel sikkerhedsrisiko_-fejl i Firefox-baserede webbrowsere
 
-![Security risk error](https://cdn.adtidy.org/public/Adguard/kb/en/certificate/cert_error_en.png)
+![Sikkerhedsrisiko-fejl](https://cdn.adtidy.org/public/Adguard/kb/en/certificate/cert_error_en.png)
 
-Old FireFox versions, as well as browsers based on them, do not trust certificates from the system storage, but only those from their local storage. Since v68, FireFox trusts the system certificates, but you still can face the "Connection is untrusted" error. If something like this happens, first try to click the *Reinstall Certificate* button — you will find it in the *Network* tab.
+Gamle FireFox-versioner, såvel som webbrowsere baseret herpå, har ikke tillid til certifikater fra systemlageret, men kun til dem fra deres lokale lager. Siden v68 har FireFox tillid til systemcertifikaterne, men fejlen "Forbindelsen er ikke betroet" kan stadig opleves. Sker noget lignende, prøv først at klikke på _Geninstallér Certifikat_-knappen, der kan findes under fanen _Netværk_.
 
-![Reinstall Certificate](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/reinstall.jpg)
+![Geninstallér certifikat](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/reinstall.jpg)
 
-If that doesn't help, follow the instructions for manually adding the AdGuard certificate to the FireFox storage.
+Hjælper dette ikke, følg da vejledningen for manuel tilføjelse af AdGuard-certifikatet til FireFox-lageret.
 
-> This instruction is for Firefox browser. Names of buttons and menu items may differ in other Firefox-based browsers.
+> Denne vejledning er til Firefox-webbrowseren. Betegnelser på knapper og menupunkter kan afvige i andre Firefox-baserede webbrowsere.
 
-1. Run AdGuard.
+1. Kør AdGuard.
 
-1. Go to [https://local.adguard.org/cert](https://local.adguard.org/cert) and click the *Download* button. The browser should start downloading **cert.cer** file.
+2. Gå til [https://local.adguard.org/cert](https://local.adguard.org/cert) og klik på knappen _Download_. Webbrowseren bør så begynde at downloade cert.cer-filen.
 
-    :::note
+   :::note
 
-    You can also open the download page by clicking the link via the AdGuard app at *Settings → Network → HTTPS filtering*.
+   Downloadsiden kan også åbnes i AdGuard-appen ved at klikke på linket under _Indstillinger → Netværk → HTTPS-filtrering_.
 
+   :::
 
-:::
+   ![Certifiatindstillinger](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/link.jpeg)
 
-    ![Certificate settings](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/link.jpeg)
+3. Åbn først webbrowseren og dernæst _Indstillinger_.
 
-1. Open your browser and then open *Settings*.
+4. Gå til fanen _Fortrolighed og Sikkerhed_.
 
-1. Go to *Privacy & Security* tab.
+5. Rul ned til _Certifikater_ og klik på knappen _Vis certifikater_.
 
-1. Scroll down to *Certificates* and click the *View Certificates* button.
+   ![Vis certifikater-vindue](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/import1.jpeg)
 
-    ![View certificates window](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/import1.jpeg)
+6. Vælg fanen _Myndigheder_.
 
-1. Select *Authorities* tab.
+7. Klik på _Importere..._.
 
-1. Click *Import...*.
+   ![Certifikatindstillinger — import](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/import2.jpeg)
 
-    ![Certificate settings — import](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/import2.jpeg)
+8. Find den downloadede **cert.cer**-fil, og klik på _Åbn_.
 
-1. Browse the downloaded **cert.cer** file and click *Open*.
+9. Markér afkrydsningsfeltet _Stol på denne CA til at identificere websteder_, og klik dernæst på OK\*.
 
-1. Check the *Trust this CA to identify websites* box and then click *OK*.
+   ![Certifikatindstillinger — checkbox](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/cert_checkbox.jpg)
 
-    ![Certificate settings — checkbox](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/cert_checkbox.jpg)
+AdGuard-certifikatet er nu installeret. Efter genstart af webbrowseren burde fejlen være forsvundet.
 
-You've successfully installed AdGuard certificate. Restart the browser and the error should go away.
+## Yandex.Browser-certifikatadvarsel
 
-## Yandex.Browser certificate warning
+Anvendes både AdGuard til Windows og Yandex.Browser, har denne advarsel muligvis været vist:
 
-If you are a user of both AdGuard for Windows and Yandex.Browser you may have come across this warning:
+![Yandex-certificatadvarsel](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/yandex-cert.png)
 
-![Yandex certificate warning](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/yandex-cert.png)
+### Hvorfor dette sker
 
-### Why is this happening
+Både AdGuard og Yandex tager brugernes internetsikkerhed meget alvorligt. Den nuværende Yandex-politik er at advare brugerne om ethvert certifikat, webbrowseren ikke genkender. Dette er ikke ubegrundet, da ondsindede apps nogle gange kan injicere deres egne certifikater og bruge dem til at skade systemet og stjæle fortrolige data.
 
-Both AdGuard and Yandex take users' security on the Internet very seriously. Current Yandex policy is to warn their users about any certificate that is not recognized by the browser. This is not unsubstantiated, because sometimes malicious apps can inject their own certificates and use this to harm the system and steal private data.
+AdGuard føjer dog også sit certifikat til de betroede. Dette fører til den førnævnte advarselsbesked.
 
-However, AdGuard also adds its certificate to the trusted ones. This leads to the warning message you have encountered.
+### Sådan løses problemet
 
-### How to solve the problem
+Den nemmeste måde er at klikke på knappen _Gå til websted_. Dette fortæller Yandex.Browser, at AdGuard-certifikatet skal betragtes som pålideligt, i det mindste i et stykke tid. Normalt vises denne besked ikke længere, dog vil den muligvis af ukendte årsager dukker igen op af og til. I så tilfælde trykkes blot på den samme knap igen _(vær dog helt sikker på, at det også er AdGuards certifikat!)_.
 
-The easiest way is to click the **Go to site** button. This will tell Yandex.Browser to remember AdGuard certificate as a trusted one, at least for a while. Normally, you won't have to see this message anymore, but it is not beyond the realm of possibility for it to appear occasionally, for whatever reasons. In such cases, simply press the same button again *(make sure it is AdGuard's certificate!)*.
+Deaktivering af HTTPS-filtreringen i AdGuard vil også forhindre Yandex.Browser i at vise denne besked igen, men det har en høj pris: Alle annoncer indlæst via HTTPS (inkl. Yandexs egne annoncer) vil blive vist på websteder såsom YouTube, Facebook, Instagram mv. Dette fraråder vi kraftigt, såfremt en højkvalitets adblocking ønskes bibeholdt.
 
-Disabling the HTTPS filtering in AdGuard will also prevent Yandex.Browser from showing this message again, but it comes with a big price: all ads that are loaded by HTTPS (including **Yandex's own ads**) will show up — on such websites as YouTube, Facebook, Instagram, and many more. We strongly advise against it if you want to keep the quality of ad blocking high.
+## Ikke-officielle tilføjelser opdateres ikke i Firefox-baserede webbrowsere
 
-## Non-official add-ons don’t update in Firefox-based browsers
+Anvendes Firefox-baserede webbrowsere med tilføjelser, som ikke er fra Mozillas officielle katalog — og HTTPS-filtrering er aktiveret i AdGuard — vil disse tilføjelser ikke kunne opdateres. Her er årsagen.
 
-If you use Firefox-based browsers and have add-ons that aren’t from Mozilla’s official catalog — and HTTPS filtering is enabled in AdGuard — those add-ons won’t be able to update. Here’s why.
+For at opdatere tilføjelser tjekker Firefox, om forbindelsen til opdateringsserveren er sikret med et certifikat udstedt af en betroet certifikatmyndighed (CA). Firefox-baserede webbrowsere har kun tillid til certifikater fra CA'er inkluderet i Mozillas indbyggede liste — et sikkerhedstiltag til blokering af potentielt usikre opdateringer.
 
-To update add-ons, Firefox checks whether the connection to the update server is secured with a certificate issued by a trusted certificate authority (CA). Firefox-based browsers only trust certificates from CAs included in Mozilla’s built-in list — it’s a security measure to block potentially unsafe updates.
+Selvom AdGuards certifikat er sikkert, findes det ikke på listen. Det er årsagen til, at Mozilla-domæner undtages fra HTTPS-filtrering i AdGuard.
 
-AdGuard’s certificate, although secure, isn’t on that list. That is why Mozilla domains are excluded from HTTPS filtering in AdGuard.
+Ikke-officielle tilføjelser bruger imidlertid tredjepartsservere til opdateringer, og disse er ikke undtaget fra HTTPS-filtrering som standard. Når Firefox derfor tjekker forbindelsen, ser den AdGuards certifikat i stedet for det oprindelige – og blokerer opdateringen.
 
-However, non-official add-ons use third-party servers for updates, and those are not excluded from HTTPS filtering by default. So when Firefox checks the connection, it sees AdGuard’s certificate instead of the original one — and blocks the update.
-
-If you need to check for updates for such add-ons, consider temporarily disabling AdGuard.
+Ved behov for at tjekke for opdateringer til sådanne tilføjelser, overvej midlertidigt at deaktivere AdGuard.

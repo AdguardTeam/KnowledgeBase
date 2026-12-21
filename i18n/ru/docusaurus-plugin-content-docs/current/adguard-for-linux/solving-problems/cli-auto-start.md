@@ -1,15 +1,15 @@
 ---
-title: Starting AdGuard for Linux automatically
+title: Автоматический запуск AdGuard для Linux
 sidebar_position: 1
 ---
 
-If you want AdGuard CLI to start automatically, configure it as a systemd service. This allows AdGuard protection to launch either at login or at system startup. Choose the option that best fits your needs.
+Если вы хотите, чтобы AdGuard CLI запускался автоматически, настройте его как службу systemd. Это позволяет запускать защиту AdGuard либо при входе в систему, либо при запуске системы. Выберите вариант, который лучше всего соответствует вашим потребностям.
 
-## Start AdGuard CLI at login
+## Запускать AdGuard CLI при входе в систему
 
-To start AdGuard CLI automatically at login, create a user-level systemd service.
+Чтобы AdGuard CLI автоматически запускался при входе в систему, создайте пользовательскую службу systemd.
 
-1. Create the service file `~/.config/systemd/user/adguard-cli.service` and add the following configuration:
+1. Создайте файл службы `~/.config/systemd/user/adguard-cli.service` и добавьте в него следующую конфигурацию:
 
 ```ini
 [Unit]
@@ -31,18 +31,18 @@ RemainAfterExit=yes
 WantedBy=default.target
 ```
 
-1. Run the following commands to enable the service:
+1. Выполните следующие команды, чтобы включить службу:
 
 ```sh
 systemctl --user daemon-reload
 systemctl --user enable --now adguard-cli
 ```
 
-## Start AdGuard CLI at system startup
+## Запускать AdGuard CLI при запуске системы
 
-If you want AdGuard protection to start at system startup, create a system-level service.
+Если вы хотите, чтобы защита AdGuard запускалась при старте системы, создайте службу системного уровня.
 
-1. Create the service file `/etc/systemd/system/adguard-cli.service` and add the following configuration:
+1. Создайте файл службы `/etc/systemd/system/adguard-cli.service` и добавьте в него следующую конфигурацию:
 
 ````ini
 [Unit]
@@ -64,9 +64,9 @@ User=username
 [Install]
 WantedBy=multi-user.target
 
-In the `User=username` parameter, replace `username` with your Linux username.
+В параметре `User=username` замените `username` на имя пользователя Linux.
 
-1. Run the following commands to enable the service:
+1. Выполните следующие команды, чтобы включить службу:
 
 ```sh
 systemctl daemon-reload

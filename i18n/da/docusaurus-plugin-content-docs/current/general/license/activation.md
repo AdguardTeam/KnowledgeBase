@@ -3,7 +3,7 @@ title: Sådan sker aktivering
 sidebar_position: 3
 ---
 
-For at aktivere licensen, gå i AdGuard-produktet til sektionen *Licens* og find feltet *Log ind* eller knappen *Aktivér*. Brug e-mailen og adgangskoden fra AdGuard-kontoen til indlogning. Er ingen konto oprettet endnu, tilbydes oprettelsen af en.
+For at aktivere licensen, gå i AdGuard-produktet til sektionen *Licens* og find feltet *Log ind* eller knappen *Aktivér*. Brug e-mailen og adgangskoden fra AdGuard-kontoen til indlogning. Er ingen konto oprettet endnu, tilbydes oprettelse af en.
 
 :::note
 
@@ -11,25 +11,39 @@ For licensaktivering via AdGuard-kontoen kræves en gyldig licens med mindst én
 
 :::
 
-Alternativt kan en [licensnøgle](../what-is#license-key) bruges til licensaktiveringen.
+Alternativt kan en [licensnøgle (aktiveringskode)](../what-is#license-key) bruges til licensaktiveringen.
 
 **Nedenfor findes trin-for-trin aktiveringsvejledninger til hver platform.**
 
 ### Aktivering af AdGuard til Windows
 
-1. Klik på *Aktivér* på skærmen med den udløbne licens.
+For at aktivere en eksisterende licens, åbn menuen (⋮) øverst til højre på skærmen *Licens* og klik på *Allerede købt?*.
 
-    ![Udløbet licens-skærm *border](https://cdn.adtidy.org/blog/new/eapwtexp.png)
+![Licensskærm *border](https://cdn.adtidy.org/content/kb/ad_blocker/general/already_purchased_license.png)
 
-    Alternativt, vælg *Licens* øverste til højre på hovedskærmen og klik på *Aktivér*.
+Der kan også klikkes på *Allerede købt?* på prøveperiodeudløbsskærmen, som appen viser, når prøveperioden slutter.
 
-    ![Hovedskærm *border](https://cdn.adtidy.org/blog/new/ca313hmain-screen.png)
+![Prøveperiodeudløbsskærm *border](https://cdn.adtidy.org/content/kb/ad_blocker/general/trial_expired.png)
 
-    ![Licensskærm *border](https://cdn.adtidy.org/blog/new/n7nkclicense-screen.png)
+Vælg dernæst en af de to muligheder:
 
-1. Aktivér licensen ved brug af den foretrukne metode. Er licensen tilknyttet en e-mailadresse, klik på *AdGuard-konto* eller vælg et socialt netværk tilknyttet denne e-mailadresse. Alternativt, angiv licensnøglen.
+- **Log ind** — der omdirigeres til webbrowseren. Log ind på AdGuard-kontoen eller tilmeld der. Har kontoen en gyldig licens med en ledug enhedsplads, anvendes den automatisk af appen.
 
-    ![Licensaktivering *border](https://cdn.adtidy.org/blog/new/lnzz5activate-license.png)
+  ![Log ind via webbrowseren *border](https://cdn.adtidy.org/content/kb/ad_blocker/general/already_purchased_choice.png)
+
+  Var webbrowserfanen lukket, eller hentede appen ikke licensen, klik på *Genåbn loginsiden* eller brug *Opdatér licensstatus* i den samme menu (⋮).
+
+- **Indtast aktiveringskode** — indtast koden fra købsmailen eller fra en forhandler. Koden er også tilgængelig i [AdGuard-kontoen](https://adguardaccount.com/) og på skærmen *Licens* på en anden enhed, hvor AdGuard allerede er aktiveret.
+
+    ![Licenser i konto *border](https://cdn.adtidy.org/content/kb/ad_blocker/general/licenses_in_account.png)
+
+  :::note
+
+    *Log ind* virker kun, hvis licensen allerede er i AdGuard-kontoen. Ha es en aktiveringskode, der endnu ikke er tilknyttet kontoen, så tilknyt den først: Åbn fanen *Licenser* i kontoen, klik på *Tilknyt licens*, indtast nøglen og klik på *Tilknyt*.
+
+    ![Tilknyt licens i AdGuard-kontoen *border](https://cdn.adtidy.org/content/kb/ad_blocker/general/bind_license_to_account.png)
+
+:::
 
 ### Aktivering af AdGuard til Mac
 
@@ -73,7 +87,7 @@ Alternativt kan en [licensnøgle](../what-is#license-key) bruges til licensaktiv
 
     ![Købsskærm *mobile_border](https://cdn.adtidy.org/blog/new/10j5bhpurchase-page.png)
 
-1. Brug e-mailadresse eller sociale mediekonto til aktivering af licensen.
+1. Brug e-mailadresse eller social mediekonto til aktivering af licensen.
 
     ![Loginskærm *mobile_border](https://cdn.adtidy.org/blog/new/prnjdlogin-page.png)
 

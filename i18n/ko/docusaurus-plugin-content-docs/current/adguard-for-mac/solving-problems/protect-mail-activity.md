@@ -1,6 +1,6 @@
 ---
 title: 메일 활동 및 AdGuard 보호
-sidebar_position: 8
+sidebar_position: 9
 ---
 
 :::정보

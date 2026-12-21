@@ -9,16 +9,16 @@ sidebar_position: 2
 
 :::
 
-[Браузерное расширение AdGuard](https://adguard.com/adguard-browser-extension/overview.html) — это бесплатное расширение, которое работает в пяти популярных браузерах: Chrome, Firefox, Edge, Opera и Яндекс Браузер. You can find and install it via your browser’s web store or download it from our official website.
+[Браузерное расширение AdGuard](https://adguard.com/adguard-browser-extension/overview.html) — это бесплатное расширение, которое работает в пяти популярных браузерах: Chrome, Firefox, Edge, Opera и Яндекс Браузер. Вы можете легко найти расширение в интернет-магазине вашего браузера или на нашем официальном сайте.
 
 ![Браузерное расширение AdGuard для Chrome \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/ad_blocker_browser_extension_overview.png)
 
-![Available for most popular browsers \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/extension_for_browsers.png)
+![Доступно для большинства популярных браузеров \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/extension_for_browsers.png)
 
 :::note
 
-We have a standalone extension for Safari [AdGuard Mini for Mac](/adguard-mini-for-mac/) (formerly AdGuard for Safari). Due to the unique architecture and strict requirements of Safari’s extension framework, it was developed as a separate application and has some functional differences compared to the extension described in this article.
+У нас есть отдельное расширение для Safari — [AdGuard Mini для Mac](/adguard-mini-for-mac/) (ранее AdGuard для Safari). Из-за уникальной архитектуры и строгих требований платформы расширений Safari оно было разработано как отдельное приложение и имеет некоторые функциональные отличия от расширения, описанного в этой статье.
 
 :::
 
-**Do not forget that the functionality of each extension is strictly limited by the browser’s capabilities.** While extensions provide essential ad-blocking features, they cannot match the system-wide capabilities of desktop programs like [AdGuard for Windows](/adguard-for-windows/) and [AdGuard for Mac](/adguard-for-mac/). If you are looking for comprehensive protection that goes beyond the browser, you can read more about the [benefits of standalone apps](/adguard-browser-extension/comparison-standalone).
+**Не забывайте, что функциональность каждого расширения строго ограничена возможностями браузера.** Хотя расширения предоставляют основные функции блокировки рекламы, они не могут сравниться по возможностям с такими программами для ПК, как [AdGuard для Windows](/adguard-for-windows/) и [AdGuard для Mac](/adguard-for-mac/). Если вам нужна комплексная защита, которая не ограничивается браузером, вы можете узнать больше о [преимуществах отдельных приложений](/adguard-browser-extension/comparison-standalone).

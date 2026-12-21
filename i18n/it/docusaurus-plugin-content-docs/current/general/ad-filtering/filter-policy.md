@@ -50,7 +50,7 @@ I filtri di blocco degli annunci di AdGuard includono:
 
 - Filtro di base di AdGuard
 - Filtro Inserzioni Mobili di AdGuard
-- Filtri regionali divisi per principio linguistico: cinese, olandese, francese, tedesco, giapponese, russo, spagnolo/portoghese, turco e ucraino
+- Regional filters divided by language principle — Chinese, Dutch, French, German, Italian, Japanese, Polish, Russian, Spanish/Portuguese, Turkish, and Ukrainian
 
 ### Lo scopo di questi filtri
 
@@ -163,7 +163,6 @@ Per una migliore personalizzazione, i filtri anti-fastidi sono divisi a seconda 
 - Filtro per Banner App Mobili di AdGuard
 - Filtro per Widget di AdGuard
 - Filtro Altri Fastidi di AdGuard
-- Filtro Anti-Fastidi di AdGuard: un filtro combinato che include tutti i 5 filtri anti-fastidi specializzati
 
 ### Lo scopo di questi filtri
 

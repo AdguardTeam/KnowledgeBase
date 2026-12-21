@@ -1,6 +1,6 @@
 ---
 title: Configurando a filtragem no navegador Tor
-sidebar_position: 10
+sidebar_position: 11
 ---
 
 :::info

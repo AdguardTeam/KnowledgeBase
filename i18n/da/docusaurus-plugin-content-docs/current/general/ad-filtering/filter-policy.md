@@ -48,7 +48,7 @@ Et **filter** (eller en **filterliste**) er et sæt filtreringsregler designet t
 
 AdGuard-adblockingfiltre omfatter:
 
-- AdGuard Basisfilter
+- AdGuard Base-filter
 - AdGuard Mobilannoncefilter
 - Regionale filtre opdelt efter sprogprincip — fransk, hollandsk, japansk, kinesisk, russisk, spansk/portugisisk, tysk, tyrkisk og ukrainsk
 
@@ -163,7 +163,6 @@ For bedre tilpasning er irritationsfiltre opdelt jf. efter deres formål:
 - AdGuard Mobil-app bannerfilter
 - AdGuard Widget-filter
 - AdGuard Andre irritationsfilter
-- AdGuard Irritationsfilter — et kombineret filter indeholdende alle 5 specialiserede irritationsfiltre
 
 ### Formålet med disse filtre
 

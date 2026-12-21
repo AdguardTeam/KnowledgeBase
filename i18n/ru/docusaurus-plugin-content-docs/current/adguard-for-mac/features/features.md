@@ -11,7 +11,7 @@ sidebar_position: 1
 
 - [Главное окно](/adguard-for-mac/features/main.md)
 
-  Main screen with statistics on blocked ads and trackers and access to main settings
+  Главный экран со статистикой по заблокированной рекламе и трекерам, с доступом к основным настройкам
 
 - [Основные](/adguard-for-mac/features/general.md)
 

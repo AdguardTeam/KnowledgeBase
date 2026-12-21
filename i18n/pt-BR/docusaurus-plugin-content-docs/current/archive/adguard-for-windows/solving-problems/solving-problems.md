@@ -9,16 +9,17 @@ Este artigo aborda o AdGuard para Windows, um bloqueador de anúncios multifunci
 
 :::
 
-Aqui estão alguns problemas que você pode encontrar e as suas respectivas soluções, além de guias e instruções úteis.
+Aqui estão alguns problemas que você pode encontrar e soluções, guias e instruções que pode precisar.
 
-- [Compatibilidade do driver WFP](/archive/adguard-for-windows/solving-problems/wfp-driver/)
-- [Problemas relacionados a certificados](/archive/adguard-for-windows/solving-problems/connection-not-trusted/)
-- [Como coletar registros do AdGuard](/archive/adguard-for-windows/solving-problems/adguard-logs/)
-- [Como coletar registros de instalação do AdGuard](/adguard-for-windows/solving-problems/installation-logs/)
-- [Como coletar registros do sistema Windows](/adguard-for-windows/solving-problems/system-logs/)
-- [Erros comuns do instalador](/adguard-for-windows/solving-problems/common-installer-errors/)
-- [Guia de configurações avançadas (baixo nível)](/archive/adguard-for-windows/solving-problems/low-level-settings/)
-- [Como criar um arquivo dump](/adguard-for-windows/solving-problems/dump-file/)
-- [Possíveis vazamentos de DNS](/archive/adguard-for-windows/solving-problems/dns-leaks/)
-- [Problemas conhecidos do AdGuard para Windows](/adguard-for-windows/solving-problems/known-issues/)
-- [Como corrigir o erro `MOZILLA_PKIX_ERROR_KEY_PINNING_FAILURE`](/adguard-for-windows/solving-problems/mozilla-error/)
+- [WFP driver compatibility](/archive/adguard-for-windows/solving-problems/wfp-driver/)
+- [Certificate-related issues](/archive/adguard-for-windows/solving-problems/connection-not-trusted/)
+- [How to restore AdGuard on Windows 7 after the root certificate update](/archive/adguard-for-windows/solving-problems/root-certificate-sectigo/)
+- [How to collect AdGuard logs](/archive/adguard-for-windows/solving-problems/adguard-logs/)
+- [How to collect AdGuard installation logs](/adguard-for-windows/solving-problems/installation-logs/)
+- [How to collect Windows system logs](/adguard-for-windows/solving-problems/system-logs/)
+- [Common installer errors](/adguard-for-windows/solving-problems/common-installer-errors/)
+- [Advanced (low-level) Settings guide](/archive/adguard-for-windows/solving-problems/low-level-settings/)
+- [How to create a dump file](/adguard-for-windows/solving-problems/dump-file/)
+- [Possible DNS leaks](/archive/adguard-for-windows/solving-problems/dns-leaks/)
+- [Known issues of AdGuard for Windows](/adguard-for-windows/solving-problems/known-issues/)
+- [How to fix the `MOZILLA_PKIX_ERROR_KEY_PINNING_FAILURE` error](/adguard-for-windows/solving-problems/mozilla-error/)

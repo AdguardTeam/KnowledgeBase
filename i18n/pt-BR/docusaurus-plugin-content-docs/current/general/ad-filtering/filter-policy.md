@@ -50,7 +50,7 @@ Os filtros de bloqueio de anúncios AdGuard incluem:
 
 - Filtro base do AdGuard
 - Filtro de anúncios para dispositivos móveis do AdGuard
-- Filtros regionais divididos por idiomas: chinês, holandês, francês, alemão, japonês, russo, espanhol, português, turco e ucraniano
+- Regional filters divided by language principle — Chinese, Dutch, French, German, Italian, Japanese, Polish, Russian, Spanish/Portuguese, Turkish, and Ukrainian
 
 ### O propósito desses filtros
 
@@ -163,7 +163,6 @@ Para melhor personalização, os filtros de incômodo são divididos por finalid
 - Filtro de banners para aplicativos móveis do AdGuard
 - Filtro de widgets do AdGuard
 - Filtro de outros aborrecimentos do AdGuard
-- Filtro contra elementos irritantes do AdGuard: um filtro combinado que inclui todos os 5 filtros especializados contra elementos irritantes
 
 ### O propósito desses filtros
 

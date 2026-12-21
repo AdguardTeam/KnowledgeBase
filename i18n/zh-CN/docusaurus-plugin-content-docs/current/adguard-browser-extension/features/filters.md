@@ -5,7 +5,7 @@ sidebar_position: 2
 
 :::info
 
-这篇文章是关于 AdGuard 浏览器扩展，它只能保护用户的浏览器。 要全面保护设备，请[下载 AdGuard 应用程序](https://agrd.io/download-kb-adblock)。
+这篇文章是关于 AdGuard 浏览器扩展，它只能保护用户的浏览器。要全面保护设备，请[下载 AdGuard 应用程序](https://agrd.io/download-kb-adblock)。
 
 :::
 
@@ -68,7 +68,7 @@ When you add a website to _Allowlist_ or use the Assistant tool to hide an eleme
 
 ## 白名单 {#allowlist}
 
-_Allowlist_ is used to exclude specific websites from filtering. None of the blocking rules will apply to the websites on this list.
+_Allowlist_ is used to exclude specific websites from filtering. None of the blocking rules will apply to the websites on this list. The extension applies the allowlist as a document-wide [`$document`](/general/ad-filtering/create-own-filters#document-modifier) exception, equivalent to `@@||example.com^$document`. As a result, it also disables `$removeparam` and `$removeheader` rules for the websites on the list.
 
 ![Allowlist \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/allowlist.png)
 

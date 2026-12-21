@@ -1,6 +1,6 @@
 ---
 title: 설치 문제 해결
-sidebar_position: 5
+sidebar_position: 6
 ---
 
 :::정보

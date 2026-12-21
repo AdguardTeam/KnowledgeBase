@@ -1,24 +1,18 @@
 ---
-title: Filter editor
+title: Filtereditor
 sidebar_position: 2
 ---
 
-:::info
+![Filter-editor \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/settings/editor.png)
 
-This article describes AdGuard for Windows v8.0, a comprehensive ad blocker that protects your device at the system level. This is a beta release that is still under development. To try it, download the [beta version of AdGuard for Windows](https://agrd.io/windows_beta).
+Filter-editoren er et værktøj, der muliggør at se og håndtere filtre på de individuelle reglelniveauer. Filtre er kombineret i tematiske kategorier: _Adblocking_, _Fortrolighed_, _Sprogspecifikke_ filtre, _Tilpassede_ og _Andre_.
 
-:::
+Med denne filter-editor er det muligt at:
 
-![Filter editor](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/settings/editor.png)
+- Få vist alle de filtre, som p.t. er slået til
 
-The Filter editor is a tool that allows you to view and manage filters at the level of individual rules. Filters are combined into thematic categories: _Ad Blocking_, _Privacy_, _Language-specific_ filters, _Custom_, and _Other_.
+- Redigere eksisterende filtreringsregler, tilføj egne tilpassede regler eller importere færdiglavede regler
 
-With the Filter editor, you can:
+Filter-editoren er særlig nyttig for avancerede brugere, som ønsker at finjustere adblocking ved nøje at styre, hvad der blokeres eller tillades. Mangles færdighed i at oprette egne regler, har vi en artikel, der kan hjælpe med at opnå den.
 
-- See all the filters that are currently enabled
-
-- Edit existing filtering rules, add your own custom rules, or import ready-to-use ones
-
-The Filter editor is especially useful for advanced users who want to fine-tune ad blocking by precisely controlling what is blocked or allowed. If you’re not familiar with creating your own rules, we have an article to help you learn how.
-
-[How to create own rules](/general/ad-filtering/create-own-filters/)
+[Sådan oprettes egne regler](general/ad-filtring/create-own-filters/)

@@ -3,24 +3,20 @@ title: App-indstillinger
 sidebar_position: 1
 ---
 
-:::info
+![App-indstillinger \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/settings/main_settings_1.png)
 
-This article describes AdGuard for Windows v8.0, a comprehensive ad blocker that protects your device at the system level. This is a beta release that is still under development. To try it, download the [beta version of AdGuard for Windows](https://agrd.io/windows_beta).
+Her kan de primære app-indstillinger justeres: Vælg mellem lyse og mørke temaer, indstil app-sprog, muliggør, at AdGuard starter ved systemopstart samt tillad tavs, automatisk opdatering. Det er også muligt at vælge opdateringskanalen og angive, hvor ofte AdGuard tjekker for filteropdateringer.
 
-:::
+Det kan vælges at indsende to typer data til os: Anonymiserede data om app-brug for at hjælpe os med at forbedre produktet samt nedbrudsrapporter, hvis appen lukker uventet.
 
-![App settings](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/settings/1_app_settings.png)
+I [_Filter-editor_](/adguard-for-windows/settings/app-settings/filter-editor.md) kan egne filtreringsregler tilføjes eller færdiglavede filtre importeres.
 
-Here you can adjust the main app settings: choose between light and dark themes, set the app language, enable AdGuard to launch at system startup, and allow silent automatic updates. It’s also possible to select the update channel and specify how often AdGuard checks for filter updates.
+Indstillingerne [_Netværk_](/adguard-for-windows/settings/app-settings/network-settings.md) omfatter alle indstillinger relateret til netværksfiltrering, samt hvordan AdGuard interagerer med systems netværk.
 
-If you wish, you can agree to send anonymized app usage data to help us improve the product.
+[_Avanceret_](/adguard-for-windows/settings/app-settings/advanced-settings.md) settings are intended for experienced users. De er sjældent nødvendige i daglig brug og bør kun ændres, såfremt man ved, hvad man foretager sig, eller hvis vores support beder herom.
 
-In case of issues, you can change the logging level to create detailed logs for the support team.
+![App-indstillinger \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/settings/main_settings_2.png)
 
-In [_Filter editor_](/adguard-for-windows/settings/app-settings/filter-editor.md), you can add your own filtering rules or import ready-to-use filters.
+Klik på _Tjek for opdateringer_ for at se, om app-versionen, filtrene og udvidelserne er opdaterede.
 
-[_Network_ settings](/adguard-for-windows/settings/app-settings/network-settings.md) include all options related to network filtering and how AdGuard interacts with your system’s network.
-
-[_Advanced_](/adguard-for-windows/settings/app-settings/advanced-settings.md) settings are intended for experienced users. They are rarely needed in everyday use and should only be changed if you know what you’re doing or if our support team asks you to.
-
-![App settings](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/settings/2_app_settings.png)
+![Søg efter opdateringer \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/checking_for_updates.png)

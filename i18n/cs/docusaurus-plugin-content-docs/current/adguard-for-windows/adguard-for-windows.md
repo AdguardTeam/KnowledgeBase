@@ -1,45 +1,36 @@
 ---
-title: AdGuard pro Windows v8
+title: AdGuard pro Windows
 sidebar_position: 1
 ---
 
 :::info
 
-Tento článek popisuje AdGuard pro Windows v8.0, multifunkční blokátor reklam, který chrání vaše zařízení na úrovni systému. Jedná se o beta verzi, která je stále ve vývoji. Chcete-li vyzkoušet, stáhněte si [beta verzi AdGuard pro Windows](https://agrd.io/windows_beta).
+Tento článek popisuje AdGuard pro Windows, multifunkční blokátor reklam, který chrání vaše zařízení na úrovni systému. Chcete-li se podívat, jak to funguje, [stáhněte si aplikaci AdGuard](https://agrd.io/download-kb-adblock).
 
 :::
 
-AdGuard pro Windows je snadno použitelný nástroj, který blokuje otravné bannery, vyskakovací okna, videoreklamy a slídiče. To ale není vše: pomáhá šetřit data, rychleji načítat webové stránky a chránit počítač před nežádoucím a potenciálně škodlivými weby. AdGuard vás také chrání před krádeží identity a chrání vaše děti před nevhodným obsahem.
+AdGuard pro Windows je snadno použitelný nástroj, který blokuje otravné bannery, vyskakovací okna, videoreklamy a slídiče. But that’s not all: it helps you save traffic, load web pages faster, and protect your computer from potentially malicious websites. AdGuard vás také chrání před krádeží identity a chrání vaše děti před nevhodným obsahem.
 
-## Požadavky na systém
+- [Protection](/adguard-for-windows/protection/protection.md)
 
-- **Verze OS:** Microsoft Windows 10 nebo vyšší
-- **RAM:** alespoň 6 GB
-- **Procesor:** 2jádrový, 2,0 GHz (nebo rychlejší)
-- **Volné místo na disku:** alespoň 4 GB.
+  Settings to configure _Ad blocking_, _Tracking protection_, _DNS protection_, _Annoyance blocking_, _Browsing security_, _Parental control_, and _Extensions_
 
----
+- [Statistics](/adguard-for-windows/statistics/statistics.md)
 
-![Home screen](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/main_screen.png)
+  Detailed information about blocked ads, trackers, and data usage
 
-Na domovské obrazovce najdete přepínač pro zapnutí nebo vypnutí AdGuard ochrany, stejně jako ikony pro _Blokování reklam_, _Ochranu před sledováním_, _Ochranu DNS_ a _Blokování obtěžování_. Hlavní nastavení je přístupné přes menu na levé straně.
+- [App management](/adguard-for-windows/app-management/app-management.md)
 
-## [Ochrana](/adguard-for-windows/protection/)
+  Settings to customize traffic filtering and routing for each app and browser
 
-Nastavení pro konfiguraci _Blokování reklam_, _Ochrana před sledováním_, _Ochrana DNS_, _Blokování obtěžování_, _Bezpečné prohlížení_, _Rodičovská ochrana_ a _Rozšíření_.
+- [Settings](/adguard-for-windows/settings/settings.md)
 
-## [Statistiky](/adguard-for-windows/statistics/)
+  Language and theme, license information, support, and advanced and network settings
 
-Podrobné informace o zablokovaných reklamách, slídičích a využití dat.
+- [Installation](/adguard-for-windows/installation.md)
 
-## [Správa aplikací](/adguard-for-windows/app-management/)
+  Installation, removal, and system requirements for AdGuard for Windows
 
-Nastavení pro přizpůsobení filtrování a směrování provozu pro každou aplikaci a prohlížeč.
+- [Solving problems](/adguard-for-windows/solving-problems/solving-problems.md)
 
-## [Nastavení](/adguard-for-windows/settings/)
-
-Možnosti výběru jazyka a motivu, zobrazení právních dokumentů, kontroly informací o licenci a kontaktování podpory. Pokročilá nastavení a nastavení sítě se také nacházejí zde.
-
-Kliknutím na _Zkontrolovat aktualizace_ zjistíte, zda jsou verze aplikace, filtry a rozšíření aktuální.
-
-![Check for updates](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/checking_for_updates.png)
+  Known issues, logs, and possible solutions

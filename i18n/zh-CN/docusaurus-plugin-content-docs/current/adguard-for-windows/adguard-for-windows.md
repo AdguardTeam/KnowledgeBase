@@ -1,45 +1,36 @@
 ---
-title: AdGuard Windows版 v8
+title: AdGuard Windows版
 sidebar_position: 1
 ---
 
 :::info
 
-本文适用于 Windows 版的 AdGuard v8.0，一款全面的广告拦截器，可在系统层面保护您的设备。 这是一个仍在开发中的 Beta 测试版本。 要试用，请下载 [适用于 Windows 的 AdGuard 测试版](https://agrd.io/windows_beta)。
+本文适用于 Windows 版的 AdGuard，它是一种多功能广告拦截器，可在系统级别保护用户的设备。 To see how it works, [download the AdGuard app](https://agrd.io/download-kb-adblock).
 
 :::
 
-Windows 版 AdGuard 是一款易于使用的工具，可拦截烦人的横幅广告、弹窗、视频广告及跟踪器。 不仅如此，它还能帮您节省流量、加快网页加载速度，并保护您的电脑免受不良及潜在恶意网站的侵扰。 AAdGuard 还能保护用户远离钓鱼网站，并让孩子远离不当内容。
+Windows 版 AdGuard 是一款易于使用的可拦截烦人横幅，弹窗，视频广告和跟踪器的工具。 But that’s not all: it helps you save traffic, load web pages faster, and protect your computer from potentially malicious websites. AdGuard 还可以保护用户免受网络钓鱼网站的侵害，并让孩子远离不当内容。
 
-## 系统要求
+- [Protection](/adguard-for-windows/protection/protection.md)
 
-- **OS version:** Microsoft Windows 10 or higher
-- **RAM:** at least 6 GB
-- **Processor:** 2-core, 2.0 GHz (or faster)
-- **Free disk space:** at least 4 GB.
+  Settings to configure _Ad blocking_, _Tracking protection_, _DNS protection_, _Annoyance blocking_, _Browsing security_, _Parental control_, and _Extensions_
 
----
+- [Statistics](/adguard-for-windows/statistics/statistics.md)
 
-![主页](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/main_screen.png)
+  Detailed information about blocked ads, trackers, and data usage
 
-在主屏幕上，您会看到一个用于开启或关闭 AdGuard 防护的开关，以及「广告拦截」、「跟踪保护」、「DNS 保护」和「烦扰拦截」的图标。 主要设置可通过左侧菜单访问。
+- [App management](/adguard-for-windows/app-management/app-management.md)
 
-## [保护](/adguard-for-windows/protection/)
+  Settings to customize traffic filtering and routing for each app and browser
 
-配置「广告拦截」、「跟踪保护」、「DNS 保护」、「烦扰拦截」、「浏览安全」、「家长控制」和「扩展」的设置。
+- [Settings](/adguard-for-windows/settings/settings.md)
 
-## [统计数据](/adguard-for-windows/statistics/)
+  Language and theme, license information, support, and advanced and network settings
 
-关于被拦截的广告、跟踪器及数据使用量的详细信息。
+- [Installation](/adguard-for-windows/installation.md)
 
-## [应用管理](/adguard-for-windows/app-management/)
+  Installation, removal, and system requirements for AdGuard for Windows
 
-为每个应用和浏览器自定义流量过滤及路由的设置。
+- [Solving problems](/adguard-for-windows/solving-problems/solving-problems.md)
 
-## [设置](/adguard-for-windows/settings/)
-
-选择语言和主题、查看法律文件、检查许可证信息以及联系支持的选项。 高级设置和网络设置也在此处。
-
-点击「检查更新」可查看应用版本、过滤器及扩展是否为最新。
-
-![检查更新](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/checking_for_updates.png)
+  Known issues, logs, and possible solutions

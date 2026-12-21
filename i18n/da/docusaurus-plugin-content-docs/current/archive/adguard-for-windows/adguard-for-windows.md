@@ -1,30 +1,30 @@
 ---
-title: AdGuard til Windows
+title: AdGuard til Windows v7
 sidebar_position: 1
 ---
 
 :::info
 
-This article covers AdGuard for Windows, a multifunctional ad blocker that protects your device at the system level. To see how it works, [download the AdGuard app](https://agrd.io/download-kb-adblock)
+Denne artikel omhandler AdGuard til Windows, en multifunktionel adblocker, der beskytter enheden på systemniveau. For at se, hvordan den fungerer, [download AdGuard-appen](https://agrd.io/download-kb-adblock)
 
 :::
 
-- [Features](/archive/adguard-for-windows/features/features.md)
+- [Funktioner](/archive/adguard-for-windows/features/features.md)
 
-  Main features and settings available in AdGuard for Windows
+  Primære funktioner og indstillinger tilgængelige i AdGuard til Windows
 
 - [Installation](/archive/adguard-for-windows/installation.md)
 
-  Installation, removal, and system requirements for AdGuard for Windows
+  Installation, afinstallation og systemkrav for AdGuard til Windows
 
-- [Browser Assistant](/archive/adguard-for-windows/browser-assistant.md)
+- [Browser Assistent](/archive/adguard-for-windows/browser-assistant.md)
 
-  An extension that complements the desktop app and allows you to manage filtering from your browser
+  En udvidelse, der supplerer computer-appen og muliggør håndtering af filtrering fra webbrowseren
 
-- [Solving problems](/archive/adguard-for-windows/solving-problems/solving-problems.md)
+- [Løsning af problemer](/archive/adguard-for-windows/solving-problems/solving-problems.md)
 
-  Known issues and possible solutions
+  Kendte problemer og mulige løsninger
 
-- [Documentation for admins](/archive/adguard-for-windows/admins-documentation.md)
+- [Dokumentation til admins](/archive/adguard-for-windows/admins-documentation.md)
 
-  Configuration guide for system administrators
+  Opsætningsvejledning til systemadministratorer

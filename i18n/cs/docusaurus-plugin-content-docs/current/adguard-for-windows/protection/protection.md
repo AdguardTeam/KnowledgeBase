@@ -3,26 +3,24 @@ title: Ochrana
 sidebar_position: 1
 ---
 
-:::info
+![Home screen \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/main_screen.png)
 
-Tento článek popisuje AdGuard pro Windows v8.0, multifunkční blokátor reklam, který chrání vaše zařízení na úrovni systému. Jedná se o beta verzi, která je stále ve vývoji. Chcete-li vyzkoušet, stáhněte si [beta verzi AdGuard pro Windows](https://agrd.io/windows_beta).
+Na domovské obrazovce najdete přepínač pro zapnutí nebo vypnutí AdGuard ochrany, stejně jako ikony pro _Blokování reklam_, _Ochranu před sledováním_, _Ochranu DNS_ a _Blokování obtěžování_. Hlavní nastavení je přístupné přes menu na levé straně.
 
-:::
-
-![Protection tab](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/protection_section.png)
+![Protection tab \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/protection_section.png)
 
 Záložka _Ochrana_ obsahuje všechna klíčová bezpečnostní a filtrovací nastavení. Zde můžete ovládat _Blokování reklam_, _Ochranu před sledováním_, _Blokování obtěžování_, _DNS ochranu_, _Bezpečné prohlížení_, _Rodičovskou ochranu_ a _Rozšíření_. Můžete také spravovat AdGuard Assistant — nástroj, který vám umožňuje ovládat jeho funkčnost bez nutnosti otevírat aplikaci. Každá z těchto funkcí je popsána v samostatném článku.
 
-[Blokování reklam](/adguard-for-windows/protection/ad-blocking)
+[Ad blocking](/adguard-for-windows/protection/ad-blocking)
 
-[Ochrana před sledováním](/adguard-for-windows/protection/tracking-protection)
+[Tracking protection](/adguard-for-windows/protection/tracking-protection)
 
-[Blokování obtěžování](/adguard-for-windows/protection/annoyance-blocking)
+[Annoyance blocking](/adguard-for-windows/protection/annoyance-blocking)
 
-[DNS ochrana](/adguard-for-windows/protection/dns-protection)
+[DNS protection](/adguard-for-windows/protection/dns-protection)
 
-[Bezpečné prohlížení](/adguard-for-windows/protection/browsing-security)
+[Browsing security](/adguard-for-windows/protection/browsing-security)
 
-[Rodičovská ochrana](/adguard-for-windows/protection/parental-control)
+[Parental control](/adguard-for-windows/protection/parental-control)
 
-[Rozšíření](/adguard-for-windows/protection/extensions)
+[Extensions](/adguard-for-windows/protection/extensions)

@@ -3,12 +3,6 @@ title: 詳細設定
 sidebar_position: 4
 ---
 
-:::info
-
-This article describes AdGuard for Windows v8.0, a comprehensive ad blocker that protects your device at the system level. This is a beta release that is still under development. To try it, download the [beta version of AdGuard for Windows](https://agrd.io/windows_beta).
-
-:::
-
 The _Advanced settings_ section contains options that go beyond what most users usually need. AdGuard for Windows works perfectly out of the box, but these settings can be useful in special cases or for troubleshooting.
 
 :::caution
@@ -23,7 +17,7 @@ If you want AdGuard to skip filtering a specific app, enter its full file path h
 
 ## AdGuardのポップアップ通知を有効にする
 
-この機能を有効にすると、AdGuardのポップアップ通知が表示されるようになります。 あまり頻繁には表示されず、重要な情報のみが含まれます。 You can also reopen the latest notification from the tray menu.
+この機能を有効にすると、AdGuardのポップアップ通知が表示されるようになります。あまり頻繁には表示されず、重要な情報のみが含まれます。 You can also reopen the latest notification from the tray menu.
 
 ## フィルタ・サブスクリプションURLを自動的に傍受する
 

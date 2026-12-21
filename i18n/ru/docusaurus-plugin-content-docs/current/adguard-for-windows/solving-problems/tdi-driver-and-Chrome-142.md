@@ -1,13 +1,7 @@
 ---
 title: Проблемы с фильтрацией в Chrome 142+ при использовании TDI-драйвера
-sidebar_position: 1
+sidebar_position: 2
 ---
-
-:::info
-
-В этой статье описывается AdGuard для Windows v8.0 — комплексный блокировщик рекламы, который защищает ваше устройство на системном уровне. Это бета-релиз, который ещё находится в стадии разработки. Чтобы начать им пользоваться, скачайте [бета-версию AdGuard для Windows](https://agrd.io/windows_beta).
-
-:::
 
 Некоторые пользователи AdGuard для Windows могут заметить, что [приложение перестаёт фильтровать трафик в браузерах на основе Chromium](https://github.com/AdguardTeam/AdguardForWindows/issues/5771). Начиная с Chrome версии 142 и выше, трафик браузера просто не отображается на уровне TDI-драйвера, а значит, AdGuard не может проверять и фильтровать его.
 
@@ -35,11 +29,11 @@ AdGuard уже считает TDI-драйвер устаревшим и пла�
 
 ## Постоянное решение
 
-From v8.0 RC, we’ve added experimental support for the SockFilter driver. It fixes the issue by solving conflicts in the WFP stack. [More information](/adguard-for-windows/settings/app-settings/network-settings/).
+Начиная с версии 8.0 RC, мы добавили экспериментальную поддержку драйвера SockFilter. Это решит проблему, устранив конфликты в стеке WFP. [Дополнительная информация](/adguard-for-windows/settings/app-settings/network-settings/).
 
-To use it, go to _Settings → Network → Traffic filtering_, enable traffic filtering, and select _SockFilter (Experimental)_ from the list of available options.
+Для использования этой функции перейдите в _Настройки → Сеть → Фильтрация трафика_, включите фильтрацию трафика и выберите _SockFilter (Экспериментальная версия)_ из списка доступных параметров.
 
-Since it’s experimental, there may be bugs. If you notice anything unusual, unexpected, or just plain broken, **you can switch back to TDI or WFP at any time** in the same section.
+Поскольку это экспериментальная версия, в ней могут быть ошибки. Если вы заметите что-либо необычное, неожиданное или просто неисправное, **вы можете в любой момент переключиться обратно на TDI или WFP** в том же разделе.
 
 ## Временное решение
 
@@ -96,7 +90,7 @@ Since it’s experimental, there may be bugs. If you notice anything unusual, un
 - Щёлкните правой кнопкой мыши _Policies_ → _New_ → _Key_ и назовите его `Google`
 - Внутри `Google` создайте ещё один ключ с именем `Chrome`
 
-Повторите ту же логику для Chromium, Edge, Brave, Vivaldi, Yandex Browser и т. д. В итоге у вас должен получиться ключ, выглядящий как `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\<Vendor>\<Product>\`.
+Повторите ту же логику для Chromium, Edge, Brave, Vivaldi, Yandex Browser и т. д. You should end up with a key that looks like `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\<Vendor>\<Product>`.
 
 1. Добавьте необходимые значения реестра:
 

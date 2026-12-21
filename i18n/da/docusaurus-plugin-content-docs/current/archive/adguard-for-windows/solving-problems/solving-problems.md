@@ -5,14 +5,15 @@ sidebar_position: 1
 
 :::info
 
-This article covers AdGuard for Windows, a multifunctional ad blocker that protects your device at the system level. To see how it works, [download the AdGuard app](https://agrd.io/download-kb-adblock)
+Denne artikel omhandler AdGuard til Windows, en multifunktionel adblocker, der beskytter enheden på systemniveau. For at se, hvordan den fungerer, [download AdGuard-appen](https://agrd.io/download-kb-adblock)
 
 :::
 
-Here are some problems you may encounter and workarounds, guides, and instructions you may need.
+Her er nogle problemer, som kan opleves, og løsninger samt guider og vejledninger, der muligvis bliver brug for.
 
-- [WFP driver compatibility](/archive/adguard-for-windows/solving-problems/wfp-driver/)
-- [Certificate-related issues](/archive/adguard-for-windows/solving-problems/connection-not-trusted/)
+- [WFP-driverkompatibilitet](/archive/adguard-for-windows/solving-problems/wfp-driver/)
+- [Certificatrelaterede problemer](/archive/adguard-for-windows/solving-problems/connection-not-trusted/)
+- [Sådan genoprettes AdGuard på Windows 7 efter rodcertifikatopdateringen](/archive/adguard-for-windows/solving-problems/root-certificate-sectigo/)
 - [How to collect AdGuard logs](/archive/adguard-for-windows/solving-problems/adguard-logs/)
 - [How to collect AdGuard installation logs](/adguard-for-windows/solving-problems/installation-logs/)
 - [How to collect Windows system logs](/adguard-for-windows/solving-problems/system-logs/)

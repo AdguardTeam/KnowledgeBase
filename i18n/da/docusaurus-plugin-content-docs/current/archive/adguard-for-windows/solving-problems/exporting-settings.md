@@ -5,7 +5,7 @@ sidebar_position: 12
 
 :::info
 
-This article covers AdGuard for Windows, a multifunctional ad blocker that protects your device at the system level. To see how it works, [download the AdGuard app](https://agrd.io/download-kb-adblock)
+This article covers AdGuard for Windows, a multifunctional ad blocker that protects your device at the system level. For at se, hvordan den fungerer, [download AdGuard-appen](https://agrd.io/download-kb-adblock)
 
 :::
 
@@ -23,6 +23,6 @@ As an alternative, the following method is also available:
 6. Extract the contents of the ZIP file from the first step and replace the following files:
    - `adguard.db` → `C:\ProgramData\Adguard`
    - `agflm_dns.db` and `agflm_standard.db` → `C:\ProgramData\Adguard\FLM`
-7. Launch AdGuard.
+7. Start AdGuard.
 
 All set!

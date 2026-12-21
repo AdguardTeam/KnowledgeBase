@@ -173,119 +173,119 @@ Pour configurer le travail en arrière-plan d'AdGuard pour les appareils Xiaomi,
 
 ## Samsung
 
-On many Samsung devices, apps that have been unused for three days will not be able to start from the background. To prevent this, you should turn off the **Adaptive Battery** and **Put apps to sleep** options wherever possible. Note that after an app or OS update, these settings often revert to their default values and must be turned off again.
+Sur de nombreux appareils Samsung, toute application inutilisée pendant 3 jours ne pourra pas démarrer en arrière-plan. Il est conseillé de désactiver les options **Batterie adaptative** et **Mise en veille des applications** dans la mesure du possible pour éviter cela. Notez qu'après une mise à jour de l'application ou du système d'exploitation, ces paramètres reviennent souvent à leurs valeurs par défaut et doivent être à nouveau désactivés.
 
 ### Android 11+
 
-On Android 11, Samsung prevents apps (including AdGuard) from working in the background by default, unless you exclude them from battery optimizations. To ensure that AdGuard will not be terminated in the background:
+Sur Android 11, Samsung empêchera par défaut les applications (y compris AdGuard) de fonctionner en arrière-plan, à moins que vous ne les excluiez des optimisations de la batterie. Pour s'assurer qu'AdGuard ne sera pas tué en arrière-plan :
 
-1. Lock AdGuard in **Recent apps**: open **Recent apps**, find AdGuard, and long-press the AdGuard app icon.
+1. Verrouillez AdGuard dans les **Applications récentes** : ouvrez les **Applications récentes**, trouvez AdGuard, puis maintenez appuyée l’icône de l’application AdGuard.
 
-1. To keep AdGuard working properly:
+1. Pour assurer le bon fonctionnement d'AdGuard :
 
-    Go to **Settings** → **Apps** → **AdGuard** → **Battery** → **Optimize battery usage**
+    Allez dans **Paramètres** → **Apps** → **AdGuard** → **Batterie** → **Optimiser l'utilisation de la batterie**
 
     ![Samsung](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/samsung-a11-optimize.png)
 
-    In the drop-down menu, select **All**. Then find AdGuard on the list and set the state for it to **Don’t optimize** (on some models, there may be a switch that you need to toggle off).
+    Dans le menu déroulant, sélectionnez **Tous.**. Recherchez ensuite AdGuard dans la liste et définissez son état sur **Ne pas optimiser** (sur certains modèles, il peut y avoir un commutateur que vous devez désactiver).
 
     ![Samsung](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/samsung-a11-optimize-2.png)
 
-    On some devices, the relevant setting may be named differently and be located in other places. Among the possible paths is **Settings** → **Apps** → (⁝) menu → **Special access** → **Optimize battery usage**. Find AdGuard on the list and uncheck it.
+    Sur certains appareils, le paramètre concerné peut être nommé différemment et se trouver à d'autres endroits. L’un des chemins possibles est **Paramètres** → **Applications** → menu (⁝) → **Accès spécial** → **Optimiser l’utilisation de la batterie**. Trouvez AdGuard dans la liste et décochez-le.
 
-1. Disable automatic optimization:
+1. Désactiver l'optimisation automatique :
 
-    Open **Battery** → (⁝) menu → **Automation** and toggle off all the settings there.
+    Ouvrez le menu **Batterie** → menu (⁝) → **Automatisation** → Désactivez tous les paramètres.
 
-    Again, the exact path may differ. For example, on some devices you should go to phone **Settings** → **Device care** → (⁝) menu → **Advanced** and isable **Auto optimization** and **Optimize settings**.
+    Encore une fois, le chemin exact peu varier. Par exemple, sur certains appareils, vous devez accéder aux **Paramètres** du téléphone → **Maintenance de l’appareil** → menu (⁝) → **Avancé**, puis désactiver **Optimisation automatique** et **Optimiser les paramètres**.
 
-1. If your phone has this option, disable **Adaptive battery**:
+1. Si votre téléphone a cette option, désactivez la **Batterie adaptative** :
 
-    Open phone **Settings** → **Battery** → **More battery settings** and toggle off **Adaptive battery**
+    Ouvrez les **Paramètres** → **Batterie** → **Plus de paramètres de batterie** et désactivez la **Batterie adaptative**
 
-1. Disable **Sleeping apps** (the exact name of this setting and the path to it may vary depending on the device):
+1. Désactivez les **applications de veille** (le nom exact de ce paramètre et le chemin d'accès peuvent varier en fonction de l'appareil) :
 
-    Open phone **Settings** → **Battery** → **Background usage limits** and disable **Put unused apps to sleep**
+    Ouvrez les **Paramètres** → **Batterie** → **Limites d'utilisation en arrière-plan** et désactivez **Mettre les applications inutilisées en veille**
 
-If you’re still experiencing issues, try these additional battery optimization adjustments:
+Si vous rencontrez toujours des problèmes, essayez ces réglages supplémentaires pour optimiser la batterie :
 
- 1. Navigate to **Settings** → **Apps** → **AdGuard** → **Battery** and turn on the **Optimised** option:
+ 1. Accédez à **Paramètres** → **Applications** → **AdGuard** → **Batterie**, puis activez l'option **Optimisé** :
 
-    ![Optimised settings *mobile](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/app__battery_optimised_mode.png)
+    ![Paramètres optimisés *mobile](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/app__battery_optimised_mode.png)
 
- 1. Go to **Settings** → **Battery** → **Background usage limits** → **Never auto sleeping apps**:
+ 1. Accédez à **Paramètres** → **Batterie** → **Limites d'utilisation en arrière-plan** → **Ne jamais mettre en veille automatiquement les applications**:
 
-    ![Never auto sleeping apps settings *mobile](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/background_usage_limits.png)
+    ![Paramètres ne jamais mettre en veille automatiquement les applications *mobile](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/background_usage_limits.png)
 
- 1. Choose AdGuard from the list of apps. If you don’t see it, return to step 1 and make sure that the *Optimized* battery mode is active:
+ 1. Choisissez AdGuard dans la liste d'applications. Si vous ne la voyez pas, retournez à l'étape 1 et assurez-vous que le mode de batterie *Optimisé* est actif :
 
-    ![Choose the app *mobile](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/never_auto_sleeping_apps.png)
+    ![Choisir l'application *mobile](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/never_auto_sleeping_apps.png)
 
 ### Android 9 & 10
 
-- Go to **Phone settings** → **Device care**, tap the **Battery** item, go to (⁝) **3-dot menu** → **Settings**, and uncheck **Put unused apps to sleep** and **Auto-disable unused apps**.
+- Accédez aux **Paramètres du téléphone** → **Maintenance de l'appareil**, appuyez sur l'élément **Batterie**, accédez au **menu à trois points** (⁝) → **Paramètres**, puis décochez les options **Mettre les applications inutilisées en veille** et **Désactiver automatiquement les applications inutilisées**.
 
-- In **Phone settings** → **Apps** → **Sleep as Android** → **Battery**, check that **Background restriction** is set to **App can use battery in background** for AdGuard.
+- Dans les **Paramètres du téléphone** → **Applications** → **Veille Android** → **Batterie**, vérifiez que l'option **Restriction en arrière-plan** est réglée sur **L'application peut utiliser la batterie en arrière-plan** pour AdGuard.
 
-- Remove AdGuard from **Sleeping apps**:
+- Supprimez AdGuard des **Applications en veille** :
 
-    1. Go to **Phone settings** → **Device care**:
+    1. Accédez aux **paramètres du téléphone** → **Maintenance de l'appareil** :
 
         ![Samsung *mobile_border](https://cdn.adtidy.org/public/Adguard/screenshots/android/samsung1en.png)
 
-    1. Tap **Battery**:
+    1. Appuyez sur **Batterie** :
 
         ![Samsung *mobile_border](https://cdn.adtidy.org/public/Adguard/screenshots/android/samsung2en.png)
 
-    1. Tap the **3-dot menu** → **Settings**:
+    1. Appuyez sur le **menu à trois points** →**Paramètres** :
 
         ![Samsung *mobile_border](https://cdn.adtidy.org/public/Adguard/screenshots/android/samsung3en.png)
 
-    1. Tap **Sleeping apps**:
+    1. Appuyez sur **Applications en veille** :
 
         ![Samsung *mobile_border](https://cdn.adtidy.org/public/Adguard/screenshots/android/samsung45en.png)
 
-    1. Wake up AdGuard using the trash can icon:
+    1. Réveillez AdGuard en utilisant l'icône de la corbeille :
 
         ![Samsung *mobile_border](https://cdn.adtidy.org/public/Adguard/screenshots/android/samsung6en.png)
 
 ### Anciens appareils Samsung
 
-For early Samsung devices, there is no huge need for setting up the background operation, but if in your case the AdGuard app is getting closed or disappears from the recent tasks after a while, do the following:
+Pour les anciens appareils Samsung, il n'est pas vraiment nécessaire de configurer le fonctionnement en arrière-plan, mais si dans votre cas l'application AdGuard se ferme ou disparaît des tâches récentes après un certain temps, procédez comme suit :
 
-- Tap the **Recent tasks** button, tap the **Additional settings** icon. Elle devrait ressembler à ceci :
+- Appuyez sur le bouton **Tâches récentes** , appuyez sur l'icône **Paramètres supplémentaires** . Elle devrait ressembler à ceci :
 
- ![Samsung settings *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/oldsamsung_1.png)
+ ![Paramètres Samsung *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/oldsamsung_1.png)
 
-- Tap **Lock Apps**:
+- Appuyez sur **Verrouiller les applications** :
 
- ![Samsung settings *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/oldsamsung_2.png)
+ ![Paramètres Samsung *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/oldsamsung_2.png)
 
-- Tap the lock icon:
+- Appuyez sur l'icône de verrouillage :
 
- ![Samsung settings *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/oldsamsung_3.png)
+ ![Paramètres Samsung *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/oldsamsung_3.png)
 
 ## Huawei
 
-Huawei and their Android customization **EMUI** belongs to the most troublesome on the market with respect to non-standard background process limitations. On default settings, virtually all apps that work in background will face problems and ultimately break.
+Huawei et leur personnalisation d'Android **EMUI** sont parmi les plus problématiques sur le marché en ce qui concerne les limitations non standard des processus d'arrière-plan. Avec les paramètres par défaut, pratiquement toutes les applications qui fonctionnent en arrière-plan rencontreront des problèmes et finiront par s'arrêter.
 
 ### Lancement de l'application sur certains appareils EMUI 8, 9 et 10 (Huawei P20, Huawei P20 Lite, Huawei Mate 10…)
 
-This feature may or may not be available for all devices or may be labeled differently.
+Cette fonctionnalité peut être ou ne pas être disponible pour tous les appareils ou peut être étiquetée différemment.
 
-1. Go to phone **Settings** → **Battery** → **App launch**:
+1. Allez aux **Réglages** du téléphone → **Batterie** → **Lancement de l'application** :
 
     ![Huawei *mobile_border](https://cdn.adtidy.org/public/Adguard/screenshots/android/huawei1en.png)
 
-1. Turn off **Manage all automatically**:
+1. Désactivez **Gérer tout automatiquement** :
 
     ![Huawei *mobile_border](https://cdn.adtidy.org/public/Adguard/screenshots/android/huawei2en.png)
 
-1. Set AdGuard to **Manage manually** and enable all toggles:
+1. Réglez AdGuard sur **Gérer manuellement** et activez tous les bascules :
 
     ![Huawei *mobile_border](https://cdn.adtidy.org/public/Adguard/screenshots/android/huawei3en.png)
 
-1. Disable **Startup manager** that prevents apps from running automatically after the phone starts up:
+1. Désactivez le **Gestionnaire de démarrage** qui empêche les applications de s'exécuter automatiquement après le démarrage du téléphone :
 
     Accédez aux **Paramètres** → **Tout** → **Gestionnaire de démarrage** → Désactivez pour AdGuard
 
@@ -295,33 +295,33 @@ This feature may or may not be available for all devices or may be labeled diffe
 
 :::note
 
-On phones with EMUI 9+ (Android P+) there is a task killer app called PowerGenie which forces to quit all apps not whitelisted by Huawei and does not give users any configuration options. See below how to uninstall it.
+Sur les téléphones équipés d'EMUI 9+ (Android P+), il existe une application de fermeture forcée des tâches appelée PowerGenie qui force la fermeture de toutes les applications ne figurant pas sur la liste blanche de Huawei et n'offre aucune option de configuration aux utilisateurs. Voyez ci-dessous comment le désinstaller.
 
 :::
 
-Huawei is extremely inventive in breaking apps on their devices. In addition to all the non-standard power management measures described below, they introduced a task killer app built right into EMUI 9 on Android Pie.
+Huawei est extrêmement inventif pour interrompre les applications sur ses appareils. En plus de toutes les mesures de gestion de l'énergie non standards décrites ci-dessous, ils ont introduit une application de gestion des tâches intégrée directement dans EMUI 9 sous Android Pie.
 
-It is called **PowerGenie** and it kills all apps that are not on its whitelist. You cannot add custom apps on their pre-defined whitelist. This means there is no other way to achieve proper app functionality on Huawei than uninstalling PowerGenie.
+L'app s'appelle **PowerGenie** et tue toutes les applications qui ne figurent pas sur sa liste blanche. Vous ne pouvez pas ajouter d'applications personnalisées à leur liste blanche prédéfinie. Cela signifie qu'il n'y a pas d'autre moyen d'atteindre la fonctionnalité prévue de l'application sur Huawei que de désinstaller PowerGenie.
 
-Unfortunately, this is a system app that can only be fully uninstalled using ADB (Android Debug Bridge).
+Malheureusement, c'est une application système qui ne peut être complètement désinstallée qu'à l'aide d'ADB (Android Debug Bridge).
 
 :::note Source
 
-[XDA forum](https://forum.xda-developers.com/mate-20-pro/themes/remove-powergenie-to-allow-background-t3890409).
+[Forum XDA](https://forum.xda-developers.com/mate-20-pro/themes/remove-powergenie-to-allow-background-t3890409).
 
 :::
 
-**You need to**:
+**Ce qu'il faut faire** :
 
-It is not confirmed, but it might be possible to just disable PowerGenie in **Phone settings** → **Apps**. If this setting is present in your device's settings, you may skip the following steps. However, it would need to be re-applied every time you reboot your device. If there is no such setting, follow this instruction:
+Ce n'est pas confirmé, mais il pourrait être possible de simplement désactiver PowerGenie dans les **Paramètres du téléphone** → **Applications**. Si ce paramètre est présent dans les réglages de votre appareil, vous pouvez sauter les étapes suivantes. Cependant, il devra être réappliqué à chaque redémarrage de votre appareil. Si ce réglage est absent, suivez ces instructions :
 
-1. [Install ADB](https://www.xda-developers.com/install-adb-windows-macos-linux/) on your computer.
+1. [Installez ADB](https://www.xda-developers.com/install-adb-windows-macos-linux/) sur votre ordinateur.
 
-1. Connect your phone with a data cable.
+1. Connectez votre téléphone avec un câble de données.
 
 1. Activez les [options pour développeurs](https://developer.android.com/studio/debug/dev-options.html) ;
 
-1. Enable **USB debugging** within Developer options on your phone.
+1. Activez le **débogage USB ** dans les options du développeur sur votre téléphone.
 
 1. Exécutez les commandes suivantes sur votre ordinateur :
 
@@ -329,69 +329,69 @@ It is not confirmed, but it might be possible to just disable PowerGenie in **Ph
 
 `adb shell pm uninstall -k --user 0 com.huawei.android.hwaps`
 
-If AdGuard keeps getting killed, also try running:
+Si AdGuard continue à être arrêté, essayez également d'exécuter :
 
 `adb shell pm stopservice hwPfwService`
 
 ### Appareils sous EMUI 6+ (et certains appareils sous EMUI 5)
 
-- **Phone settings** → **Advanced Settings** → **Battery manager** → **Power plan** set to **Performance**;
-- **Phone Settings** → **Advanced Settings** → **Battery Manager** → **Protected apps** — set AdGuard as **Protected**;
-- **Phone Settings** → **Apps** → **Your app** → **Battery** → **Power-intensive prompt** `[uncheck]` and **Keep running after screen off** `[check]`;
-- **Phone settings** → **Apps** → **Advanced (At the bottom)** → **Ignore optimizations** → Press Allowed → **All apps** → Find AdGuard on the list and set to **Allow**.
+- **Paramètres du téléphone** → **Paramètres avancés** → **Gestionnaire de batterie** → **Plan d'alimentation** défini sur **Performance**;
+- **Paramètres du téléphone** → **Paramètres avancés** → **Gestionnaire de batterie** → **Applications protégées** — définir AdGuard comme **Protégé**;
+- **Paramètres du téléphone** → **Applications** → **Votre application** → **Batterie** → **Prompt à forte consommation d'énergie** `[décocher]` et **Continuer à fonctionner après l'extinction de l'écran** `[cocher]`;
+- **Paramètres du téléphone** → **Applications** → **Paramètres avancés (En bas)** → **Ignorer les optimisations** → Appuyez sur Autoriser → **Toutes les applications** → Trouvez AdGuard dans la liste et définissez sur **Autoriser**.
 
 #### Huawei P9 Plus
 
-Open device settings → **Apps** → **Settings** → **Special access** → choose **Ignore battery optimization** → select **Allow** for AdGuard.
+Ouvrez les paramètres de l'appareil → **Applications** → **Paramètres** → **Accès spécial** → choisissez **Ignorer l'optimisation de la batterie** → sélectionner **Autoriser** pour AdGuard.
 
 ### Huawei P20, Huawei Honor 9 Lite et Huawei Mate 9 Pro
 
-Open device settings → **Battery** → **App launch** → set AdGuard to **Manage manually** and make sure everything is turned on.
+Ouvrez les paramètres de l'appareil → **Batterie** → **Lancement de l'application** → définissez AdGuard sur **Gérer manuellement** et assurez-vous que tout est activé.
 
 ### Huawei P20, Huawei P20 Lite, Huawei Mate 10
 
-**Phone settings** → **Battery** → **App launch** → set AdGuard to **Manage manually** and make sure everything is turned on. Also for reliable background processes you may need to uninstall PowerGenie as described above.
+**Paramètres du téléphone** → **Batterie** → **Lancement de l'application** → réglez AdGuard sur **Gérer manuellement** et assurez-vous que tout est activé. Pour des processus d'arrière-plan fiables, vous devrez peut-être désinstaller PowerGenie comme décrit ci-dessus.
 
 ### Anciens appareils Huawei
 
-Old Huawei devices are the easiest to set up, it is enough to perform two simple steps to lock AdGuard in the background so it won't be terminated by battery saving or background killer process.
+Les anciens appareils Huawei sont les plus faciles à configurer, il suffit d'effectuer deux étapes simples pour verrouiller AdGuard en arrière-plan pour qu'il ne soit pas terminé par le mode d'économie de batterie ou le processus de fermeture des applications en arrière-plan.
 
-- Tap the **Recent tasks** button:
+- Appuyez sur le bouton **Tâches récentes** :
 
-    ![Huawei recent apps *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/huaweirecentapps.jpeg)
+    ![Applications récentes Huawei *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/huaweirecentapps.jpeg)
 
-- Tap the lock icon:
+- Appuyez sur l'icône de verrouillage :
 
     ![Huawei lock *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/huaweilock.jpeg)
 
-Besides, to set up the background work of AdGuard more effectively, you should open device settings and do the following:
+De plus, pour configurer plus efficacement le travail de fond d'AdGuard, vous devez ouvrir les paramètres de l'appareil et faire ce qui suit :
 
-- Go to **Settings** → open **Battery Manager** → set **Power plan** to **Performance**;
-- Then choose **Protected apps** in the **Battery Manager** and check if AdGuard is Protected;
-- Go to **Apps** in the main settings and tap AdGuard there → choose **Battery** → enable **Power-intensive prompt** and **Keep running after screen is off**;
-- Then in the **Apps** section open **Settings** (at the bottom) → **Special access** → choose **Ignore battery optimization** → press **Allowed** → **All apps** → find AdGuard on the list and set it to **Deny**.
+- Accédez aux **Paramètres** → ouvrez le **Gestionnaire de batterie** → définissez le **Plan d’alimentation** sur **Performances**;
+- Ensuite, choisissez les **Applications protégées** dans le **Gestionnaire de batterie** et vérifiez si AdGuard est protégé ;
+- Allez dans **Applications** dans les paramètres principaux et appuyez sur AdGuard → choisissez **Batterie** → activez **Prompt à forte consommation d'énergie** et **Continuer à fonctionner lorsque l'écran est éteint**;
+- Ensuite, dans la section **Applications**, ouvrez les **Paramètres** (en bas) → **Accès spécial** → choisissez **Ignorer l'optimisation de la batterie** → appuyez sur **Autoriser** → **Toutes les applications** → trouvez AdGuard dans la liste et définissez-le sur **Refuser**.
 
 ## Meizu
 
-Meizu has almost the same approach to the background process limitations as Huawei and Xiaomi. So you can avoid disabling the background work of AdGuard and any other app by adjusting the following settings:
+Meizu a presque la même approche aux limitations des processus en arrière-plan que Huawei et Xiaomi. Vous pouvez donc éviter de désactiver le travail en arrière-plan d'AdGuard et de toute autre application en ajustant les paramètres suivants :
 
-- Go to **Advanced Settings** → open **Battery Manager** → set **Power plan** to **Performance**;
-- Then choose **Protected apps** in the **Battery Manager** and check if AdGuard is Protected;
-- Go to **Apps** section and tap AdGuard there → choose **Battery** → enable **Power-intensive prompt** and **Keep running after screen is off**.
+- Allez dans les **Paramètres avancés** → ouvrez **Gestionnaire de batterie** → définissez le **Plan d'alimentation** sur **Performances**;
+- Ensuite, choisissez les **Applications protégées** dans le **Gestionnaire de batterie** et vérifiez si AdGuard est protégé ;
+- Allez dans la section **Applications** et appuyez sur AdGuard là → choisissez **Batterie** → activez **Prompt à forte consommation d'énergie** et **Continuer à fonctionner lorsque l'écran est éteint**.
 
 ## Nokia
 
-Nokia devices running Android 9+ have **The Evenwell Power saver** disabled, which was the main culprit for killing background processes. If AdGuard still gets killed on your Nokia phone, check out the [legacy instruction](https://dontkillmyapp.com/hmd-global).
+Dans les appareils Nokia fonctionnant sous Android 9+ le **Mode économie d'énergie Evenwell** est désactivé, cette fonctionnalité était coupable de l'arrêt des processus en arrière-plan. Si AdGuard est toujours bloqué sur votre téléphone Nokia, consultez les [anciennes instructions](https://dontkillmyapp.com/hmd-global).
 
 ### Nokia 1 (Android Go)
 
-1. [Install ADB](https://www.xda-developers.com/install-adb-windows-macos-linux/) on your computer;
+1. [Installez ADB](https://www.xda-developers.com/install-adb-windows-macos-linux/) sur votre ordinateur ;
 
-1. Connect your phone with a data cable;
+1. Connectez votre téléphone avec un câble de données ;
 
 1. Activez les [options pour développeurs](https://developer.android.com/studio/debug/dev-options.html) ;
 
-1. Enable **USB debugging** within Developer options on your phone;
+1. Activez le **débogage USB ** dans les options du développeur sur votre téléphone ;
 
 1. Désinstallez le paquet **com.evenwell.emm** via les commandes ADB suivantes :
 
@@ -399,15 +399,15 @@ Nokia devices running Android 9+ have **The Evenwell Power saver** disabled, whi
 
 ### Nokia 3.1 et 5.1
 
-On these devices there is a task killer called **DuraSpeed** that terminates all background apps. It can't be uninstalled or disabled by regular means. These actions require ADB, and even then, when disabled, DuraSpeed will re-enable itself on reboot. You need a tasker app like [MacroDroid](https://play.google.com/store/apps/details?id=com.arlosoft.macrodroid) for automatic DuraSpeed's disabling.
+Sur ces appareils, il y a un gestionnaire de tâches appelé **DuraSpeed** qui termine toutes les applications en arrière-plan. Il ne peut pas être désinstallé ou désactivé par des moyens habituels. Ces actions nécessitent ADB, et même alors, s'il est désactivé, DuraSpeed se réactivera au redémarrage. Vous avez besoin d'une application de gestion des tâches comme [MacroDroid](https://play.google.com/store/apps/details?id=com.arlosoft.macrodroid) pour la désactivation automatique de DuraSpeed.
 
-1. [Install ADB](https://www.xda-developers.com/install-adb-windows-macos-linux/) on your computer;
+1. [Installez ADB](https://www.xda-developers.com/install-adb-windows-macos-linux/) sur votre ordinateur ;
 
-1. Connect your phone with a data cable;
+1. Connectez votre téléphone avec un câble de données ;
 
 1. Activez les [options pour développeurs](https://developer.android.com/studio/debug/dev-options.html) ;
 
-1. Enable **USB debugging** within Developer options on your phone;
+1. Activez le **débogage USB ** dans les options du développeur sur votre téléphone ;
 
 1. Autorisez à MacroDroid (ou toute autre application d'automatisation choisie) la possibilité d'écrire dans le stockage de paramètres globaux en saisissant cette commande :
 
@@ -415,10 +415,10 @@ On these devices there is a task killer called **DuraSpeed** that terminates all
 
 1. Créez une tâche déclenchée au **Démarrage de l'appareil** qui exécute les opérations suivantes :
 
-    - System Setting: type **Global**, name `setting.duraspeed.enabled`, value **-1**
-    - System Setting: type **System**, name `setting.duraspeed.enabled`, value **-1**
-    - System Setting: type **Global**, name `setting.duraspeed.enabled`, value **0**
-    - System Setting: type **System**, name `setting.duraspeed.enabled`, value **0**
+    - Paramètre système : type **Global**, nom `setting.duraspeed.enabled`, valeur **-1**
+    - Paramètre système : type **System**, nom `setting.duraspeed.enabled`, valeur **-1**
+    - Paramètres du système : type **Global**, nom `setting.duraspeed.enabled`, valeur **0**
+    - Paramètre système : type **System**, nom `setting.duraspeed.enabled`, valeur **0**
 
     ![Nokia tasker *mobile](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/nokia_tasker.png)
 
@@ -441,13 +441,13 @@ From now on, AdGuard should work normally and use the standard Android battery o
 
 An alternative, more permanent solution for more tech-savvy users:
 
-1. [Install ADB](https://www.xda-developers.com/install-adb-windows-macos-linux/) on your computer;
+1. [Installez ADB](https://www.xda-developers.com/install-adb-windows-macos-linux/) sur votre ordinateur ;
 
-1. Connect your phone with a data cable;
+1. Connectez votre téléphone avec un câble de données ;
 
 1. Activez les [options pour développeurs](https://developer.android.com/studio/debug/dev-options.html);
 
-1. Enable **USB debugging** within Developer options on your phone;
+1. Activez le **débogage USB ** dans les options du développeur sur votre téléphone ;
 
 1. Désinstallez le paquet **com.evenwell.powersaving.g3** via les commandes ADB suivantes :
 
@@ -469,51 +469,51 @@ Other solutions:
 
 ### OxygenOS
 
-Devices with OxygenOS on board are the most problematic, with its OS-specific cache cleaning and free RAM, including OS optimization. In addition, OxygenOS can interrupt the AdGuard's work if you do not use it for a while. To avoid these unwanted consequences, follow these steps.
+Les appareils équipés d'OxygenOS sont les plus problématiques, avec son nettoyage de cache spécifique au système d'exploitation et sa RAM libre, y compris l'optimisation du système d'exploitation. De plus, OxygenOS peut interrompre le fonctionnement d'AdGuard si vous ne l'utilisez pas pendant un certain temps. Pour éviter ces conséquences indésirables, procédez comme suit.
 
-#### Locking the app
+#### Le verrouillage de l’application
 
-- Go to **Settings**
+- Accédez aux **Paramètres**
 
-- **Battery** → **Battery optimization**
+- **Batterie** → **Optimisation de la batterie**
 
-- Find AdGuard
+- Trouvez AdGuard
 
-- Tap on it and select **Don't optimize** option
+- Appuyez dessus et sélectionnez l'option **Ne pas optimiser**
 
-- Tap **Done** to save
+- Appuyez sur **Terminé** pour enregistrer
 
-- Open recent apps menu (as showed on this screenshot):
+- Ouvrez le menu des applications récentes (comme indiqué sur cette capture d’écran) :
 
     ![Onepluslock *mobile_border](https://cdn.adtidy.org/public/Adguard/kb/PicturesEN/android/onepluslock.png)
 
-- Lock AdGuard app:
+- Verrouillez l'application AdGuard :
 
     ![Oneplusdots *mobile_border](https://cdn.adtidy.org/public/Adguard/kb/PicturesEN/android/oneplusdots.png)
 
 :::caution
 
-On some OnePlus phones there is also a thing called App Auto-Launch and Deep Optimization which essentially prevents apps from working in the background. Please disable it for AdGuard.
+Sur certains téléphones OnePlus, il existe également une fonction appelée Lancement automatique d'application et Optimisation approfondie qui empêche essentiellement les applications de fonctionner en arrière-plan. Veuillez désactiver cela pour AdGuard.
 
 :::
 
-#### Battery optimization
+#### Optimisation de la batterie
 
-- Open device settings → **Battery** → **Battery optimization** → switch to the **All apps** list (top menu) → choose AdGuard → activate **Don’t optimize**
+- Ouvrez les paramètres de l'appareil → **Batterie** → **Optimisation de la batterie** → passez à la liste de **Toutes les applications** (menu supérieur) → choisissez AdGuard → activez **Ne pas optimiser**
 
-- Open device settings → **Battery** → **Battery Optimization** → (⁝) three-dot menu → **Advanced Optimization** → Disable Deep Optimization
+- Ouvrez les paramètres de l'appareil → **Batterie** → **Optimisation de la batterie** → (⁝) menu à trois points → **Optimisation avancée** → Désactivez l'optimisation approfondie
 
-#### App Auto-Launch
+#### Lancement automatique des apps
 
-App Auto-Launch (on some OnePlus phones) essentially prevents apps from working in the background. Please enable it for AdGuard.
+L'app Auto-Launch, chargée du lancement automatique des applications (sur certains téléphones OnePlus) empêche essentiellement les applications de fonctionner en arrière-plan. Veuillez désactiver cela pour AdGuard.
 
-#### Enhanced / Advanced optimization
+#### Optimisation améliorée/avancée
 
-For OnePlus 6 and above:
+Pour OnePlus 6 et supérieur :
 
-- Open **System settings** → **Battery** → **Battery optimization** → (⁝) three-dot menu → **Advanced optimization**
-- Disable **Deep optimization** / **Adaptive Battery**
-- Disble **Sleep standby optimization**. OnePlus tries to learn when you are usually asleep, and in those times it will then disable the phone’s network connections. This setting will prevent push notifications from being delivered.
+- Ouvrez les **Paramètres système** → **Batterie** → **Optimisation de la batterie** → (⁝) menu à trois points → **Optimisation avancée**
+- Désactivez **l'Optimisation approfondie** / la ** Batterie adaptative**
+- Désactivez l'**Optimisation du mode veille**. OnePlus tries to learn when you are usually asleep, and in those times it will then disable the phone’s network connections. This setting will prevent push notifications from being delivered.
 
 For OnePlus below 6:
 
@@ -527,50 +527,50 @@ Go to **Settings** → **Advanced** → **Recent app management** → Switch to 
 
 ### ColorOS
 
-On devices running ColorOS, the system may aggressively restrict background processes as well. To ensure AdGuard works properly in the background, configure the following settings:
+Sur les appareils exécutant ColorOS, le système peut agressivement restreindre les processus en arrière-plan également. Pour s'assurer qu'AdGuard fonctionne correctement en arrière-plan, configurez les paramètres suivants :
 
-- Open **System settings** → **Battery → Battery mode** and select **High performance mode**
+- Ouvrez **Paramètres système** → **Batterie → Mode de batterie** et sélectionnez **Mode hautes performances**
 
-![High performance mode *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/high_performance_mode.jpg)
+![Mode hautes performances *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/high_performance_mode.jpg)
 
-- Go to **Apps → App management → AdGuard → Battery usage** and select **Allow background activity**
+- Accédez à **Applications → Gestion des applications → AdGuard → Utilisation de la batterie** et sélectionnez **Autoriser l’activité en arrière-plan**
 
-![Allow background activity *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/allow_background_activity.jpg)
+![Autoriser l'activité en arrière-plan *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/allow_background_activity.jpg)
 
-- Go to **Apps → Auto launch** and enable the switch for AdGuard
+- Accédez à **Applications → Lancement automatique** et activez l'interrupteur pour AdGuard
 
-![Auto launch *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/auto_launch.jpg)
+![Lancement automatique *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/auto_launch.jpg)
 
-- To lock AdGuard in the **Recent apps** menu:
+- Pour verrouiller AdGuard dans le menu **Applications récentes** :
 
-    - Open the **Recent apps** screen
-    - Swipe the AdGuard app card down to lock it in memory
+    - Ouvrez l'écran **Applications récentes**
+    - Faites glisser l'application AdGuard vers le bas pour la verrouiller en mémoire
 
 ## Sony
 
-Sony was the first mobile OS developer to introduce non-standard background process optimization. It is called **Stamina mode** and it instantly breaks all background processes if enabled. To solve this:
+Sony était le premier développeur de système d'exploitation mobile à introduire une optimisation des processus d'arrière-plan non standard. C'est le **Mode Stamina** qui interrompt instantanément tous les processus d'arrière-plan si activé. Pour résoudre ce problème :
 
-Go to **Settings** → **Battery** → Disable **STAMINA mode**
+Allez dans **Paramètres** → **Batterie** → Désactivez le **Mode STAMINA**
 
-![Sony Stamina mode *mobile](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/sony_stamina.png)
+![Mode Stamina de Sony *mobile](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/sony_stamina.png)
 
-On Android 11+, on the same screen with STAMINA mode, there is a setting called **Adaptive battery**, you should disable it too.
+Sur Android 11+, sur le même écran que le mode STAMINA, il y a un paramètre appelé **Batterie adaptative**, vous devez également le désactiver.
 
-You also need to be set AdGuard as Excepted from Power-saving feature:
+Vous devez également définir AdGuard comme exclu de la fonctionnalité d'économie d'énergie :
 
-**System settings** → **Apps & Notifications** → **Advanced** → **Special app access** → **Power saving feature** → Switch AdGuard to **Excepted**
+**Paramètres système** → **Applications & Notifications** → **Paramétres avancés** → **Accès spécial aux applications** → **Fonction d'économie d'énergie** → Définir AdGuard comme une des **Exclusions**
 
 ## Wiko
 
-Wiko devices are problematic in terms of non-standard background process optimizations. To let AdGuard work in background, do the following:
+Les appareils Wiko posent des problèmes en ce qui concerne les optimisations des processus d'arrière-plan non standards. Pour permettre à AdGuard de fonctionner en arrière-plan, procédez comme suit :
 
-- Go to **Phone Assistant** → **Battery** → turn off **Eco Mode**
-- Go back and go to **Manual mode**
-- Tap on the **Gear** icon on top right → **Background apps whitelist** → Select **AdGuard**
+- Accédez à l'**Assistant téléphonique** → **Batterie** → éteindre **Mode éco**
+- Revenez en arrière et allez à **Mode manuel**
+- Appuyez sur l'icône **Engrenage** en haut à droite → **Liste blanche des applications en arrière-plan** → Sélectionnez **AdGuard**
 
 ## Appareils Android Pixel/Nexus/Nubia/Essential
 
-Android stock OS normally does not conflict with apps working in the background, but if you are facing any issues you will need to switch on the **Always-on VPN** mode.
+Le système d'exploitation Android n'entre normalement pas en conflit avec les applications fonctionnant en arrière-plan, mais si vous rencontrez des problèmes, vous devrez activer le mode **VPN toujours actif** .
 
 - Go to **Settings** → **Network and Internet**
 
@@ -580,103 +580,103 @@ Android stock OS normally does not conflict with apps working in the background,
 
     ![Stockvpn *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/stockvpn.png)
 
-- Set up **Always-on VPN** mode
+- Activez le mode **VPN toujours actif**
 
     ![Stockadguard *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/stockadguard.png)
 
 ## Realme
 
-On devices running Realme UI 4.0, there are three key configurations to ensure that AdGuard works properly in the background.
+Sur les appareils sous Realme UI 4,0, il existe trois configurations clés pour garantir qu'AdGuard fonctionne correctement en arrière-plan.
 
 1. Configurez l'application AdGuard:
 
-    - Long press the AdGuard icon
-    - From the menu that appears, select **App info**
-    - Go to **Battery usage** and enable all options:
-        - Allow background activity
-        - Allow foreground activity
-        - Allow auto launch
-    - In the **App info** section, scroll down and turn off the option **Pause app activity if unused**
+    - Appuyez longuement sur l'icône AdGuard
+    - Dans le menu qui apparaît, sélectionnez **Infos de l'application**
+    - Accédez à l'**Utilisation de la batterie** et activez toutes les options :
+        - Autoriser les opérations en arrière-plan
+        - Autoriser l'activité au premier plan
+        - Autoriser le lancement automatique
+    - Dans la section **Infos de l'application**, faites défiler vers le bas et désactivez l'option **Mettre en pause l'activité de l'application si non utilisée**
 
-    ![Always-on VPN *border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/realme12.png)
+    ![VPN toujours actif *border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/realme12.png)
 
 1. Configurez la batterie :
 
-    - Go to **Settings → Battery → More settings → Optimize battery use**
-    - Find AdGuard in the list and enable **Don't optimize**
-    - In **Other settings**, check the **App Quick Freeze** section and disable it for AdGuard
+    - Accédez à **Paramètres → Batterie → Plus de paramètres → Optimiser l'utilisation de la batterie**
+    - Recherchez AdGuard dans la liste et activez **Ne pas optimiser**
+    - Dans les **Autres paramètres**, trouvez la section **App Quick Freeze** et désactivez-la pour AdGuard
 
-    ![Always-on VPN *border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/realme345.png)
+    ![VPN toujours actif *border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/realme345.png)
 
 1. Activez *VPN toujours actif* pour AdGuard :
 
-    - Go to **Settings → Connection & sharing → VPN**
-    - Find **AdGuard** and enable the **Always-on VPN** option
+    - Allez dans les **Paramètres → Connexion & Partage → VPN**
+    - Recherchez **AdGuard** et activez l'option **VPN toujours actif.**
 
-    ![Always-on VPN *border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/realme678.png)
+    ![VPN toujours actif *border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/realme678.png)
 
 ## Motorola
 
-On Motorola devices, there are four key configurations to ensure that AdGuard works properly in the background.
+Sur les appareils Motorola, il existe quatre configurations clés pour garantir qu'AdGuard fonctionne correctement en arrière-plan.
 
-1. Allow background usage:
+1. Autoriser l'utilisation en arrière-plan :
 
-   - Stop AdGuard protection and close the AdGuard app
-   - Go to **Settings → Apps → App battery usage** and find AdGuard
-   - Enable **Allow background usage** or select **Unrestricted**, depending on your Android version
+   - Désactivez la protection AdGuard et fermez l'application AdGuard
+   - Accédez à **Paramètres → Applications → Utilisation de la batterie par les applications** et recherchez AdGuard
+   - Activez **Autoriser l’utilisation en arrière-plan** ou sélectionnez **Sans restriction**, selon votre version d’Android
 
-1. Remove background activity restrictions:
+1. Supprimez les restrictions d'activités en arrière-plan :
 
-   - Go to **Settings**
-   - Scroll down and tap **Apps & notifications**
-   - Find **AdGuard** and open **Advanced → Battery**
-   - Tap **Background restriction** or **Background limits**
-   - If it says **Background activity restricted**, tap it and then tap **Remove**
+   - Accédez aux **Paramètres**
+   - Défilez vers le bas et appuyez sur **Applications & notifications**
+   - Trouvez **AdGuard** et ouvrez **Avancé → Batterie**
+   - Appuyez sur **Restrictions en arrière-plan** ou **Limites en arrière-plan**
+   - Si le message **Activité en arrière-plan restreinte** s’affiche, appuyez dessus, puis sur **Supprimer**
 
-1. Manage background apps:
+1. Gérer les applications en arrière-plan :
 
-   - Go to **Settings → Battery → Background app use**
-   - Enable the **Manage background apps** option
-   - In the resulting menu, select the **Apps** tab
-   - Find **AdGuard** in the list and tap it
-   - In the **Optimize battery use** dialog, select **Always allow**
+   - Accédez à **Paramètres → Batterie → Utilisation des apps en arrière-plan**
+   - Activez l’option **Gérer les applications en arrière-plan**
+   - Dans le menu qui s'affiche, sélectionnez l'onglet **Applications**
+   - Trouvez **AdGuard** dans la liste et appuyez dessus
+   - Dans la boîte de dialogue **Optimiser l'utilisation de la batterie**, sélectionnez **Toujours autoriser**
 
-    ![Always allow *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/motorolla-background-app-use.png)
+    ![Toujours autoriser *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/motorolla-background-app-use.png)
 
-1. Disable Adaptive Battery:
+1. Désactivez la batterie adaptative :
 
-   - Go to **Settings → Battery**
-   - Turn off the **Adaptive Battery** option
+   - Accédez à **Paramètres → Batterie**
+   - Désactivez l'option **Batterie adaptative**
 
 ## ZTE
 
-ZTE devices functioning under the MyOS operating system have an aggressive approach to background processes. Follow these steps to prevent AdGuard from being closed automatically by AI control:
+Les appareils ZTE fonctionnant sous le système d'exploitation MyOS adoptent une approche stricte vis-à-vis des processus en arrière-plan. Suivez ces étapes pour empêcher AdGuard d'être fermé automatiquement par le contrôle IA :
 
-- Go to **Settings → Battery → App Management**
-- Turn off **AI Control**
-- Select **Manual Management**
-- Find **AdGuard** in the list and set **Background Work** to **Allow**
+- Accédez à **Paramètres → Batterie → Gestion des applications**
+- Désactivez le **Contrôle IA**
+- Sélectionnez **Gestion Manuelle**
+- Trouvez **AdGuard** dans la liste et définissez **Travail en arrière-plan** sur **Autoriser**
 
 ## Infinix
 
-Infinix devices apply strict battery and power-saving rules that may interrupt AdGuard’s work in the background. Follow these steps to prevent AdGuard from being closed automatically by the system and ensure stable protection:
+Les appareils Infinix appliquent des règles strictes en matière de batterie et d'économie d'énergie qui peuvent interrompre le fonctionnement d'AdGuard en arrière-plan. Suivez ces étapes pour empêcher AdGuard d'être fermé automatiquement par le système et garantir une protection stable :
 
-1. Disable protection and close the AdGuard app.
+1. Désactivez la protection AdGuard et fermez l'application AdGuard.
 
-1. Go to system settings → *App management* → *App list* → *AdGuard* → *Battery* and enable *Allow background usage*. Then go to *Allow background usage* setting and switch the mode to *Unrestricted*.
+1. Accédez aux paramètres système → *Gestion des applications* → *Liste des applications* → *AdGuard* → *Batterie*, puis activez *Autoriser l’utilisation en arrière-plan*. Accédez ensuite au paramètre *Autoriser l’utilisation en arrière-plan*, puis sélectionnez le mode *Sans restriction*.
 
-    ![Allow background usage *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/infinix_allow.png)
+    ![Autoriser l'utilisation en arrière-plan *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/infinix_allow.png)
 
-1. Open system settings → *App management* → *Auto-start management* and enable *AdGuard*.
+1. Ouvrez les paramètres système → *Gestion des applications* → *Gestion du démarrage automatique*, puis activez *AdGuard*.
 
-    ![Auto-start management *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/infinix_app_launch.png)
+    ![Gestion du démarrage automatique *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/infinix_app_launch.png)
 
-1. Navigate to system settings → *Battery & Power Saving* → *Power Saver* and disable *Battery Saver*.
+1. Accédez aux paramètres système → *Batterie et économie d’énergie* → *Économiseur d’énergie*, puis désactivez *Économiseur de batterie*.
 
-1. From the *Battery & Power Saving* tab, find *AdGuard*, and select *No Restrictions*.
+1. Dans l’onglet *Batterie et économie d’énergie*, recherchez *AdGuard*, puis sélectionnez *Aucune restriction*.
 
-    ![Power saving management for apps *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/infinix_power_saving.png)
+    ![Gestion de l’économie d’énergie pour les applications *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/infinix_power_saving.png)
 
-1. Go to *App management* → *Special App Access* → *Battery Optimisation*. At the top of the screen, select *All apps* from the dropdown menu, tap *AdGuard*, and set it to *Not Optimised*.
+1. Accédez à *Gestion des applications* → *Accès spécial aux applications* → *Optimisation de la batterie*. En haut de l’écran, sélectionnez *Toutes les applications* dans le menu déroulant, appuyez sur *AdGuard*, puis définissez l’option sur *Non optimisée*.
 
-    ![Battery optimisation *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/infinix_not_optimized.png)
+    ![Optimisation de la batterie *mobile_border](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/background-work/infinix_not_optimized.png)

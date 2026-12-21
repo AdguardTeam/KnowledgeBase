@@ -13,37 +13,37 @@ sidebar_position: 2
 
 Требуется macOS 10.15 (Catalina). Минимальная поддерживаемая версия Safari — 13 или более поздняя.
 
-## How to install AdGuard for Safari {#install}
+## Как установить AdGuard для Safari {#install}
 
 AdGuard для Safari — это бесплатная программа. Она доступна в App Store. Чтобы установить AdGuard для Safari, выполните следующие действия.
 
 1. Откройте App Store и найдите там нужное расширение.
 
-   ![AdGuard for Safari on the App Store](https://cdn.adtidy.org/content/Kb/ad_blocker/safari/adguard-for-safari-app-store.png)
+   ![AdGuard для Safari в App Store](https://cdn.adtidy.org/content/Kb/ad_blocker/safari/adguard-for-safari-app-store.png)
 
 2. Нажмите _Скачать_ → _Установить_ → _Открыть_.
 
 3. Чтобы настроить AdGuard для Safari, включите расширения AdGuard в настройках Safari.
 
-   ![Notification: Some extensions are disabled](https://cdn.adtidy.org/content/Kb/ad_blocker/safari/adguard-for-safari-notification.png)
+   ![Уведомление: некоторые расширения отключены](https://cdn.adtidy.org/content/Kb/ad_blocker/safari/adguard-for-safari-notification.png)
 
    :::note
 
-   Не все расширения необходимы для корректной работы AdGuard для Safari. For instance, checking the _Icon_ extension enables the icon next to the search bar. Тем не менее, мы рекомендуем включить их все.
+   Не все расширения необходимы для корректной работы AdGuard для Safari. Например, если установить флажок для расширения _Icon_, рядом со строкой поиска появится значок. Тем не менее, мы рекомендуем включить их все.
 
    :::
 
-   ![Extensions checked](https://cdn.adtidy.org/content/Kb/ad_blocker/safari/adguard-for-safari-extensions-checked.png)
+   ![Расширения отмечены](https://cdn.adtidy.org/content/Kb/ad_blocker/safari/adguard-for-safari-extensions-checked.png)
 
-4. For AdGuard to work on websites, the _Extensions_ setting in Safari must be enabled. Open Safari → _Settings_ → _Websites_ → _Extensions_. If you want to enable AdGuard on every website, set _For other websites_ to _Allow_.
+4. Чтобы AdGuard работал на веб-сайтах, в Safari должна быть включена настройка _Расширения_. Откройте Safari → _Настройки_ → _Веб-сайты_ → _Расширения_. Если вы хотите включить AdGuard на всех сайтах, установите для параметра _Для других веб-сайтов_ значение _Разрешить_.
 
-![Mac Safari Content Blocker Setting](https://cdn.adtidy.org/content/Kb/ad_blocker/safari/macos_extensions.png)
+![Настройка блокировщика контента в Safari на Mac](https://cdn.adtidy.org/content/Kb/ad_blocker/safari/macos_extensions.png)
 
 <!-- adguard-for-safari-content-blocker-setting-macos.png -->
 
 Готово, AdGuard для Safari заработал. Теперь вы можете настроить его параметры.
 
-## How to uninstall AdGuard for Safari {#uninstall}
+## Как удалить AdGuard для Safari {#uninstall}
 
 Чтобы удалить AdGuard для Safari, сделайте следующее:
 
@@ -55,12 +55,12 @@ AdGuard для Safari — это бесплатная программа. Она
 
 4. Снимите все флажки и нажмите _Удалить_ под любым из них.
 
-   ![Extensions checked](https://cdn.adtidy.org/public/Adguard/kb/installation/Safari/extensionschecked.png)
+   ![Расширения проверены](https://cdn.adtidy.org/public/Adguard/kb/installation/Safari/extensionschecked.png)
 
    Вы увидите уведомление:
 
-   ![Notification: uninstall AdGuard for Safari](https://cdn.adtidy.org/public/Adguard/kb/installation/Safari/showinfinder.png)
+   ![Уведомление: удалите AdGuard для Safari](https://cdn.adtidy.org/public/Adguard/kb/installation/Safari/showinfinder.png)
 
-5. Press _Show in Finder_ and move the application to the bin.
+5. Нажмите _Показать в Finder_ и переместите приложение в Корзину.
 
    AdGuard для Safari будет удалён.

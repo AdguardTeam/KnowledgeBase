@@ -50,7 +50,7 @@ Les filtres de blocage publicitaire d'AdGuard sont les suivants :
 
 - Filtre de base AdGuard
 - Filtre de publicités mobiles AdGuard
-- Filtres régionaux divisés par principe linguistique : chinois, néerlandais, français, allemand, japonais, russe, espagnol/portugais, turc et ukrainien
+- Regional filters divided by language principle — Chinese, Dutch, French, German, Italian, Japanese, Polish, Russian, Spanish/Portuguese, Turkish, and Ukrainian
 
 ### L'objectif de ces filtres
 
@@ -163,7 +163,6 @@ Pour une meilleure personnalisation, les filtres anti-nuisances sont divisés se
 - Filtre AdGuard Mobile App Banners
 - Filtre AdGuard Widgets
 - Filtre Autres nuisances
-- Filtre Anti nuisances AdGuard — un filtre combiné qui inclut les 5 filtres de nuisances spécialisés
 
 ### L'objectif de ces filtres
 

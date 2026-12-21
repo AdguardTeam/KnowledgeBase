@@ -3,7 +3,7 @@ title: Отладка правил в AdGuard для Chrome MV3
 sidebar_position: 2
 ---
 
-В Журнале фильтрации [MV3-расширениия AdGuard](/adguard-browser-extension/mv3-version) отображаются только приблизительные применённые правила, которые мы называем «предполагаемыми правилами». Это связано с тем, что браузер не предоставляет подробную информацию о том, какие именно декларативные правила были использованы, если расширение не «распаковано». Для получения точной информации можно самостоятельно установить «распакованное» расширение в браузере.
+In the [AdGuard Browser Extension MV3](/adguard-browser-extension/mv3-version), the Filtering log only shows the approximate rules that were applied, which we call “assumed rules”. Это связано с тем, что браузер не предоставляет подробную информацию о том, какие именно декларативные правила были использованы, если расширение не «распаковано». Для получения точной информации можно самостоятельно установить «распакованное» расширение в браузере.
 
 Эта инструкция также пригодится для проблемных случаев, когда вы хотите изменить правила, которые статически включены в расширение. В большинстве случаев достаточно использовать _Пользовательские правила_ в расширении.
 
@@ -55,7 +55,10 @@ sidebar_position: 2
    yarn dev chrome-mv3
    ```
 
-3. Собранное расширение будет находиться в каталоге:
+3. For Opera, run `yarn dev opera-mv3` instead — the built extension will
+   be located in the `./build/dev/opera-mv3` directory.
+
+4. Собранное расширение будет находиться в каталоге:
 
    ```bash
    ./build/dev/chrome-mv3
@@ -65,15 +68,15 @@ sidebar_position: 2
 
 1. Включите режим разработчика:
 
-   ![Developer mode \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/developer_mode.png)
+   ![Режим разработчика](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/developer_mode.png)
 
 2. Нажмите _Загрузить распакованное_:
 
-   ![Load unpacked \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/load_unpacked.png)
+   ![Загрузить нераспакованное](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/load_unpacked.png)
 
 3. Выберите каталог расширения и нажмите _Выбрать_:
 
-   ![Select \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/select.png)
+   ![Выбрать](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/select.png)
 
 Готово!
 
@@ -95,4 +98,4 @@ sidebar_position: 2
 
 4. Перезагрузите расширение в браузере:
 
-   ![Reload extension \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/reload_extension.png)
+   ![Перезагрузка расширения](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/reload_extension.png)

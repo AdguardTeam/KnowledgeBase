@@ -1,5 +1,5 @@
 ---
-title: How to create your own ad filters
+title: Sådan oprettes egne adblockingfiltre
 sidebar_position: 5
 toc_min_heading_level: 2
 toc_max_heading_level: 4
@@ -7,168 +7,169 @@ toc_max_heading_level: 4
 
 :::info
 
-In this article, we explain how to write custom filtering rules for use in AdGuard products. To test your rules, you can [download the AdGuard app](https://agrd.io/download-kb-adblock)
+I denne artikel forklarer vi, hvordan der skrives tilpassede filtreringsregler til brug i AdGuard-produkter. For at teste reglerne, [download AdGuard-appen](https://agrd.io/download-kb-adblock)
 
 :::
 
-A filter is a set of filtering rules applied to specific content, such as banners or popups. AdGuard has a list of standard filters created by our team. We constantly improve and update them, striving to meet the needs of most of our users.
+Et filter er et sæt filtreringsregler anvendt på specifikt indhold, såsom bannere eller pop op-vinduer. AdGuard har en liste over standardfiltre oprettet af teamet. Vi forbedrer og opdaterer dem konstant og stræber efter at opfylde behovene hos de fleste af vores brugere.
 
-At the same time, AdGuard allows you to create your own custom filters using the same types of rules that we have in our filters.
+AdGuard muliggør at oprette egne tilpassede filtre ved brug samme type regler som i vores egne filtre.
 
-To describe the syntax of our filtering rules, we use [Augmented BNF for Syntax Specifications](https://tools.ietf.org/html/rfc5234), but we do not always strictly follow this specification.
+Til at beskrive syntaksen for vores filtreringsregler bruges [Augmented BNF for Syntax Specifications](https://tools.ietf.org/html/rfc5234), men vi følger ikke altid denne specifikation slavisk.
 
 :::info
 
-Originally, the AdGuard's syntax was based on the syntax of Adblock Plus rules. Later, we extended it with new types of rules for better ad filtering. Some parts of this article about the rules common both to AdGuard and ABP were taken from [the Adblock Plus guide on how to write filters](https://adblockplus.org/en/filters).
+Oprindeligt var AdGuards syntaks baseret på Adblock Plus-regelsyntaksen. Senere blev den udvidet med nye regeltyper for bedre annoncefiltrering. Visse dele af denne artikel om reglerne, som er fælles for både AdGuard og ABP, stammer fra [Adblock Plus-vejledningen til, hvordan der skrives filtre](https://adblockplus.org/en/filters).
 
 :::
 
-## Comments
+## Kommentarer
 
-Any line that starts with an exclamation mark is a comment. In the list of rules it is displayed in gray color. AdGuard will ignore this line, so you can write anything you want. Comments are usually placed above the rules and used to describe what a rule does.
+Enhver linje startende med et udråbstegn udgør en kommentar. På listen over regler vises den med grå. AdGuard ignorerer denne linje, så der kan skrives, hvad der ønskes. En kommentarer beskriver, hvad en regel gør, og den placeres normalt over reglen.
 
 F.eks.:
 
 ```adblock
-! This is the comment. Below this line, there is an actual filtering rule.
+! Dette er en kommentar. Under denne linje er der en egentlig filtreringsregel.
 ||example.org^
 ```
 
 ## Eksempler
 
-### Blocking by domain name
+### Blokering efter domænenavn
 
-![Blocking by domain name](https://cdn.adtidy.org/content/kb/ad_blocker/general/0_blocking_domain.svg)
+![Blokering efter domænenavn](https://cdn.adtidy.org/content/kb/ad_blocker/general/0_blocking_domain.svg)
 
-**This rule blocks:**
+**Denne regel blokerer:**
 
 - `https://example.org/ad1.gif`
 - `https://subdomain.example.org/ad1.gif`
 - `https://ads.example.org:8000/`
 
-**This rule does not block:**
+**Denne regel blokerer ikke:**
 
 - `https://ads.example.org.us/ad1.gif`
 - `https://example.com/redirect/https://ads.example.org/`
 
-By default, such rules do not work for document requests. This means that the `||example.org^` rule will block a request made to `example.org` when you try to navigate to this domain from another website, but if you type `example.org` into the address bar and try to navigate to it, the website will open. To block the document request, you will need to use a rule with the [`$document` modifier](#document-modifier): `||example.org^$document`.
+Som standard virker sådanne regler ikke for dokumentforespørgsler. Det betyder, at reglen `||example.org^` blokerer en forespørgsel til `example.org`, når domænet forsøges tilgået fra et andet websted, men skrives `example.org` på adresselbjælken, og det forsøges tilgået, åbnes webstedet. For at blokere dokumentforespørgslen skal der bruges en regel med modifikatoren [`$document`](#document-modifier): `||example.org^$document`.
 
-### Blocking exact address
+### Blokering af præcis adresse
 
-![Blocking exact address](https://cdn.adtidy.org/content/kb/ad_blocker/general/1_exact_address.svg)
+![Blokering af præcis adresse](https://cdn.adtidy.org/content/kb/ad_blocker/general/1_exact_address.svg)
 
-**This rule blocks:**
+**Denne regel blokerer:**
 
 - `https://example.org/`
 
-**This rule does not block:**
+**Denne regel blokerer ikke:**
 
 - `https://example.org/banner/img`
 
-### Basic rule modifiers {#basic-rule-modifiers-examples}
+### Basisregelmodifikatorer {#basic-rule-modifiers-examples}
 
-Filtering rules support numerous modifiers that allow you to fine-tune the rule behavior. Here is an example of a rule with some simple modifiers.
+Filtreringsregler understøtter adskillige modifikatorer, som muliggør at finjustere regeladfærden. Eksempel på en regel med nogle simple modifikatorer.
 
-![Basic rule modifiers](https://cdn.adtidy.org/content/kb/ad_blocker/general/2_basic_rule_options.svg)
+![Basisregelmodifikatorer](https://cdn.adtidy.org/content/kb/ad_blocker/general/2_basic_rule_options.svg)
 
-**This rule blocks:**
+**Denne regel blokerer:**
 
-- `https://example.org/script.js` if this script is loaded from `example.com`.
+- `https://example.org/script.js`, hvis dette script indlæses fra `example.com`.
 
-**This rule does not block:**
+**Denne regel blokerer ikke:**
 
-- `https://example.org/script.js` if this script is loaded from `example.org`.
-- `https://example.org/banner.png` because it is not a script.
+- `https://example.org/script.js`, hvis dette script indlæses fra `example.org`.
+- `https://eksempel.org/banner.png`, da det ikke er et script.
 
-### Unblocking an address
+### Afblokering af en adresse
 
-![Unblocking an address](https://cdn.adtidy.org/content/kb/ad_blocker/general/3_basic_exception.svg)
+![Afblokering af en adresse](https://cdn.adtidy.org/content/kb/ad_blocker/general/3_basic_exception.svg)
 
-**This rule unblocks:**
+**Denne regel afblokerer:**
 
-- `https://example.org/banner.png` even if there is a blocking rule for this address.
+- `http://eksempel.org/banner.png`, selv hvis der findes en blokeringsregel for adressen.
 
-Blocking rules with [`$important`](#important-modifier) modifier can override exceptions.
+Blokeringsregler med modifikatoren [`$important`](#important-modifier) kan tilsidesætte undtagelser.
 
-### Unblocking an entire website
+### Afblokering af et helt websted
 
-![Unblocking an entire website](https://cdn.adtidy.org/content/kb/ad_blocker/general/4_unblock_entire_website.svg)
+![Afblokering af et helt websted](https://cdn.adtidy.org/content/kb/ad_blocker/general/4_unblock_entire_website.svg)
 
-**This rule unblocks**
+**Denne regel afblokerer**
 
-- It disables all cosmetic rules on `example.com`.
-- It unblocks all requests sent from this website even if there is are blocking rules matching these requests.
+- Den deaktiverer alle kosmetiske regler på `example.com`.
+- Den afblokerer alle forespørgsler sendt fra webstedet, selv hvis der findes blokeringsregler matchende disse forespørgsler.
 
-### Cosmetic rule
+### Kosmetisk regel
 
-![Cosmetic rule](https://cdn.adtidy.org/content/kb/ad_blocker/general/5_cosmetic_rules.svg)
+![Kosmetisk regel](https://cdn.adtidy.org/content/kb/ad_blocker/general/5_cosmetic_rules.svg)
 
-Cosmetic rules are based on using a special language named CSS, which every browser understands. Basically, it adds a new CSS style to the website which purpose is to hide particular elements. You can [learn more about CSS](https://developer.mozilla.org/en-US/docs/Learn/CSS/Introduction_to_CSS/Selectors) in general.
+Kosmetiske regler er baseret på et særligt sprog kaldet CSS, hvilket enhver webbrowser forstår. Grundlæggende føjer den en ny CSS-typografi til webstedet beregnet på at skjule bestemte elementer. Der kan læses mere om CSS generelt [hér](https://developer.mozilla.org/en-US/docs/Learn/CSS/Introduction_to_CSS/Selectors).
 
-AdGuard [extends CSS](#extended-css-selectors) and lets filters developers handle much more complicated cases. However, to use these extended rules, you need to be fluent in regular CSS.
+AdGuard [udvider CSS](#extended-css-selectors), hvilket lader filterudviklere håndtere meget mere komplekse tilfælde. Brug af disse udvidede regler kræver dog, at almindelig CSS mestres.
 
-**Popular CSS selectors**
+**Populære CSS-vælgere**
 
-| Name                         | CSS selector                      | Description                                                                                                                                                                                                           |
-| ---------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID selector                  | `#banners`                        | Matches all elements with `id` attribute equal to `banners`.<br/>![ID selector](https://cdn.adtidy.org/public/Adguard/kb/en/rules_syntax/css_id_selector.png)                                                   |
-| Class selector               | `.banners`                        | Matches all elements with `class` attribute containing `banners`.<br/>![Class selector](https://cdn.adtidy.org/public/Adguard/kb/en/rules_syntax/css_class_selector.png)                                        |
-| Attribute selector           | `div[class="banners"]`            | Matches all `div` elements with `class` attribute **exactly equal** to `banners`.<br/>![Attribute selector](https://cdn.adtidy.org/public/Adguard/kb/en/rules_syntax/css_class_attr.png)                        |
-| Attribute substring selector | `div[class^="advert1"]`           | Matches all `div` elements which `class` attribute **starts with** the `advert1` string.<br/>![Attribute substring selector](https://cdn.adtidy.org/public/Adguard/kb/en/rules_syntax/css_class_attr_start.png) |
-| Attribute substring selector | `div[class$="banners_ads"]`       | Matches all `div` elements which `class` attribute **ends with** the `banners_ads` string.<br/>![Attribute substring selector](https://cdn.adtidy.org/public/Adguard/kb/en/rules_syntax/css_class_attr_end.png) |
-| Attribute substring selector | `a[href^="https://example.com/"]` | Matches all links that are loaded from `https://example.com/` domain.<br/>![Attribute substring selector](https://cdn.adtidy.org/public/Adguard/kb/en/rules_syntax/css_attr_start.png)                          |
-| Attribute selector           | `a[href="https://example.com/"]`  | Matches all links to **exactly** the `https://example.com/` address.<br/>![Attribute selector](https://cdn.adtidy.org/public/Adguard/kb/en/rules_syntax/css_attr_equal.png)                                     |
+| Navn                       | CSS-vælger                        | Beskrivelse                                                                                                                                                                                                            |
+| -------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ID-vælger                  | `#banners`                        | Matcher alle elementer med `id`-attributten svarende til `bannere`.<br/>![ID-vælger](https://cdn.adtidy.org/public/Adguard/kb/en/rules_syntax/css_id_selector.png)                                               |
+| Class-vælger               | `.banners`                        | Matcher alle elementer med `class`-attributten indeholdende `banners`.<br/>![Class-vælger](https://cdn.adtidy.org/public/Adguard/kb/en/rules_syntax/css_class_selector.png)                                      |
+| Attributvælger             | `div[class="banners"]`            | Matcher alle `div`-elementer med `class`-attributten **nøjagtigt lig med** `banners`.<br/>![Attributvælger](https://cdn.adtidy.org/public/Adguard/kb/en/rules_syntax/css_class_attr.png)                         |
+| Attributunderstrengsvælger | `div[class^="advert1"]`           | Matcher alle `div`-elementer med attributten `class` **startende med** strengen `advert1`.<br/>![Attributunderstrengsvælger](https://cdn.adtidy.org/public/Adguard/kb/en/rules_syntax/css_class_attr_start.png)  |
+| Attributunderstrengsvælger | `div[class$="banners_ads"]`       | Matcher alle `div`-elementer med attributten `class` **sluttende med** strengen `banner_ads`.<br/>![Attributunderstrengsvælger](https://cdn.adtidy.org/public/Adguard/kb/en/rules_syntax/css_class_attr_end.png) |
+| Attributunderstrengsvælger | `a[href^="https://example.com/"]` | Matcher alle links indlæst fra domænet `http://example.com/`.<br/>![Attributunderstrengsvælger](https://cdn.adtidy.org/public/Adguard/kb/en/rules_syntax/css_attr_start.png)                                     |
+| Attributvælger             | `a[href="https://example.com/"]`  | Matcher alle links til **den eksakte** `http://example.com/`-adresse.<br/>![Attributvælger](https://cdn.adtidy.org/public/Adguard/kb/en/rules_syntax/css_attr_equal.png)                                         |
 
-## Restrictions and limitations
+## Restriktioner og begrænsninger
 
-### Trusted filters {#trusted-filters}
+### Betroede filtre {#trusted-filters}
 
-Some rules can be used only in trusted filters. This category includes:
+Visse regler kan kun bruges i betroede filtre. Denne kategori omfatter:
 
-- filter lists [created by the AdGuard team](../adguard-filters),
-- custom filter lists installed as `trusted`,
-- user rules.
+- filterlister [oprettet af AdGuard-teamet](../adguard-filters),
+- tilpassede filterlister installeret som `betroede`,
+- brugerregler.
+- prægodkendte tredjepartsfilterlister tilgængelige via fanen *Filtre*.
 
-### AdGuard Content Blocker
+### AdGuard Mini til Android
 
-AdGuard Content Blocker is an extension for Samsung and Yandex browsers that can be installed from Google Play. It is not to be confused with the fully functional AdGuard for Android that can only be downloaded from [our website](https://adguard.com/adguard-android/overview.html). Unfortunately, AdGuard Content Blocker capabilities are limited by what the browsers allow and they only support an old Adblock Plus filters syntax:
+AdGuard Mini til Android (tidligere AdGuard Content Blocker) er en udvidelse til Samsung- og Yandex-webbrowsere, der kan installeres fra Google Play. Den skal ikke forveksles med den fuldt funktionelle AdGuard til Android, der kun kan downloades fra [vores websted](https://adguard.com/adguard-android/overview.html). Desværre er mulighederne i AdGuard Mini til Android begrænset af, hvad webbrowserne tillader, og de understøtter kun en gammel Adblock Plus-filtersyntaks:
 
-- Basic blocking rules with the following modifiers: `$domain`, `$third-party`, [content-type modifiers](#content-type-modifiers).
-- Basic exception rules with the following modifiers: `$document`, `$elemhide`.
-- Basic [element hiding rules](#cosmetic-elemhide-rules) with no extended CSS support.
+- Basisblokeringsregler med flg. modifikatorer: `$domain`, `$third-party`, [indholdstypemodifikatorer](#content-type-modifiers).
+- Basisundtagelsesregler med flg. modifikatorer: `$document`, `$elemhide`.
+- Basis [elementskjulningsregler](#cosmetic-elemhide-rules) uden udvidet CSS-understøttelse.
 
-Because of the limitations above AdGuard Content Blocker will not be mentioned in the compatibility notes.
+Grundet ovennævnte begrænsninger nævnes AdGuard Mini til Android ikke i kompatibilitetsnoterne.
 
 ### SafariConverterLib {#safari-converter-lib}
 
-Safari Converter aims to support AdGuard filtering rules syntax as much as possible, but still there are limitations and shortcomings that are hard to overcome.
+Målet med Safari Converter er at understøtte AdGuard-filtreringsregelsyntaks så meget som muligt, men der er stadig begrænsninger og mangler, som er svære at overvinde.
 
-#### Basic (network) rules
+#### Basisregler (netværk)
 
-Safari Converter supports a substantial subset of [basic rules](#basic-rules) and certainly supports the most important types of those rules.
+Safari Converter understøtter et betydeligt udvalg af [basisregler](#basic-rules) og understøtter bestemt de vigtigste typer af disse regler.
 
-##### Supported with limitations {#safari-converter--basic--supported-with-limitations}
+##### Understøttet med begrænsninger {#safari-converter--basic--supported-with-limitations}
 
-- [Regular expression rules](#regexp-support) are limited to the subset of regex that is [supported by Safari](https://developer.apple.com/documentation/safariservices/creating-a-content-blocker#Capture-URLs-by-pattern).
+- [Regulære udtryk-regler](#regexp-support) er begrænset til udvalget af regex [understøttet af Safari](https://developer.apple.com/documentation/safariservices/creating-a-content-blocker#Capture-URLs-by-pattern).
 
-- `$domain` - [domain modifier](#domain-modifier) is supported with several limitations:
+- `$domain` - [domæne-modifikator](#domain-modifier) understøttes med flere begrænsninger.
 
-    - It's impossible to mix allowed and disallowed domains (like `$domain=example.org|~sub.example.org`). Please upvote the [feature request](https://bugs.webkit.org/show_bug.cgi?id=226076) to WebKit to lift this limitation.
-    - "Any TLD" (i.e. `domain.*`) is not fully supported. In the current implementation the converter just replaces `.*` with top 100 popular TLDs. This implementation will be improved [in the future](https://github.com/AdguardTeam/SafariConverterLib/issues/20#issuecomment-2532818732).
-    - Using regular expressions in `$domain` is not supported, but it also will be improved [in the future](https://github.com/AdguardTeam/SafariConverterLib/issues/20#issuecomment-2532818732).
+    - Det er umuligt at blande tilladte og ikke-tilladte domæner (såsom `$domain=example.org|~sub.example.org`). Stem venligst for [funktionsanmodningen](https://bugs.webkit.org/show_bug.cgi?id=226076) til WebKit for at ophæve denne begrænsning.
+    - "Ethvert TLD" (dvs. `domæne.*`) understøttes ikke fuldt ud. I den nuværende implementering erstatter konverteren blot `.*` med de 100 mest populære TLD'er. Denne implementering forbedres [i fremtiden](https://github.com/AdguardTeam/SafariConverterLib/issues/20#issuecomment-2532818732).
+    - Brug af regulære udtryk i `$domain` understøttes ikke, men det forbedres også [i fremtiden](https://github.com/AdguardTeam/SafariConverterLib/issues/20#issuecomment-2532818732).
 
-- `$denyallow` - this modifier is supported via converting `$denyallow` rule to a set of rules (one blocking rule + several unblocking rules).
+- `$denyallow` - denne modifikator understøttes via konvertering af `$denyallow`-reglen til et sæt af regler (én blokeringsregel + flere afblokeringsregler).
 
-  Due to that limitation `$denyallow` is only allowed when the rule also has `$domain` modifier.
+  Grundet denne begrænsning er `$denyallow` kun tilladt, når reglen også har `$domain`-modifikatoren.
 
-    - Generic rule `*$denyallow=x.com,image,domain=a.com` will be converted to:
+    - Den generiske regel `*$denyallow=x.com,image,domain=a.com` konverteres til:
 
     ```adblock
     *$image,domain=a.com
     @@||x.com$image,domain=a.com
     ```
 
-    - Rule `/banner.png$image,denyallow=test1.com|test2.com,domain=example.org` will be converted to:
+    - Reglen `/banner.png$image,denyallow=test1.com|test2.com,domain=example.org` konverteres til:
 
     ```adblock
     /banner.png$image,domain=example.org
@@ -178,44 +179,44 @@ Safari Converter supports a substantial subset of [basic rules](#basic-rules) an
     @@||test2.com/*/banner.png$image,domain=example.org
     ```
 
-    - Rule without `$domain` is **not supported**: `$denyallow=a.com|b.com`.
+    - Regler uden `$domain` er **uunderstøttet**: `$denyallow=a.com|b.com`.
 
-- `$popup` - popup rules are supported, but they're basically the same as `$document`-blocking rules and will not attempt to close the tab.
+- `$popup` - pop op-regler understøttes, men de er grundlæggende de samme som `$document`-blokeringsregler og vil ikke forsøge at lukke fanen.
 
-- Exception rules (`@@`) disable cosmetic filtering on matching domains.
+- Undtagelsesregler (`@@`) deaktiverer kosmetisk filtrering på matchende domæner.
 
-  Exception rules in Safari rely on the rule type `ignore-previous-rules` so to make it work we have to order the rules in a specific order. Exception rules without modifiers are placed at the end of the list and therefore they disable not just URL blocking, but cosmetic rules as well.
+  Undtagelsesregler i Safari er afhængige af regeltypen `ignore-previous-rules`, så for at få det til at fungere, skal reglerne arrangeres i en bestemt rækkefølge. Undtagelsesregler uden modifikatorer placeres i slutningen af listen, og derfor deaktiverer de ikke kun URL-blokering, men også kosmetiske regler.
 
-  This limitation may be lifted if [#70](https://github.com/AdguardTeam/SafariConverterLib/issues/70) is implemented.
+  Denne begrænsning kan ophæves, hvis [#70](https://github.com/AdguardTeam/SafariConverterLib/issues/70) implementeres.
 
-- `$urlblock`, `$genericblock` is basically the same as `$document`, i.e. it disables all kinds of filtering on websites.
+- `$urlblock`, `$genericblock` er grundlæggende det samme som `$document`, dvs. den deaktiverer alle former for filtrering på websteder.
 
-  These limitations may be lifted when [#69](https://github.com/AdguardTeam/SafariConverterLib/issues/69) and [#71](https://github.com/AdguardTeam/SafariConverterLib/issues/71) are implemented.
+  Disse begrænsninger kan ophæves, når [#69](https://github.com/AdguardTeam/SafariConverterLib/issues/69) og [#71](https://github.com/AdguardTeam/SafariConverterLib/issues/71) implementeres.
 
-- `$content` makes no sense in the case of Safari since HTML filtering rules are not supported so it's there for compatibility purposes only. Rules with `$content` modifier are limited to `document` resource type.
+- `$content` giver ingen mening ift. Safari, da HTML-filtreringsregler ikke understøttes, så den medtages kun af kompatibilitetshensyn. Regler med modifikatoren `$content` er begrænset til ressourcetypen `dokument`.
 
-- `$specifichide` is implemented by scanning existing element hiding rules and removing the target domain from their `if-domain` array.
+- `$specifichide` implementeres ved at skanne eksisterende elementskjulningsregler og fjerne måldomænet fra deres `if-domain`-struktur.
 
-    - `$specifichide` rules MUST target a domain, i.e. be like this: `||example.org^$specifichide`. Rules with more specific patterns will be discarded, i.e. `||example.org/path$specifichide` will not be supported.
-    - `$specifichide` rules only cover rules that target the same domain as the rule itself, subdomains are ignored. I.e. the rule `@@||example.org^$specifichide` will disable `example.org##.banner`, but will ignore `sub.example.org##.banner`. This limitation may be lifted if [#72](https://github.com/AdguardTeam/SafariConverterLib/issues/72) is implemented.
+    - `$specifichide`-regler SKAL være målrettet et domæne, dvs. ligne dette: `||example.org^$specifichide`. Regler med mere specifikke mønstre kasseres, dvs. `||example.org/path$specifichide` er uunderstøttet.
+    - `$specifichide`-regler dækker kun regler, som er målrettet det samme domæne som reglen selv, underdomæner ignoreres. Dvs. reglen `@@||example.org^$specifichide` deaktiverer `example.org##.banner`, men ignorerer `sub.example.org##.banner`. Denne begrænsning kan ophæves, hvis [#72](https://github.com/AdguardTeam/SafariConverterLib/issues/72) implementeres.
 
-- `urlblock`, `genericblock`, `generichide`, `elemhide`, `specifichide`, and `jsinject` modifiers can be used only as a single modifier in a rule. This limitation may be lifted in the future: [#73](https://github.com/AdguardTeam/SafariConverterLib/issues/73).
+- Modifikatorerne `urlblock`, `genericblock`, `generichide`, `elemhide`, `specifichide` og `jsinject` kan kun bruges som én enkelt modifikator i en regel. Denne begrænsning kan blive ophævet i fremtiden: [#73](https://github.com/AdguardTeam/SafariConverterLib/issues/73).
 
-- `$websocket` (fully supported starting with Safari 15).
+- `$websocket` (fuldt understøttet fra Safari 15).
 
-- `$ping` (fully supported starting with Safari 14).
+- `$ping` (fuldt understøttet fra Safari 14).
 
-##### Not supported
+##### Uunderstøttet
 
 - `$app`
 - `$header`
 - `$method`
-- `$strict-first-party` (to be supported in the future: [#64](https://github.com/AdguardTeam/SafariConverterLib/issues/64))
-- `$strict-third-party` (to be supported in the future: [#65](https://github.com/AdguardTeam/SafariConverterLib/issues/65))
-- `$to` (to be supported in the future: [#60](https://github.com/AdguardTeam/SafariConverterLib/issues/60))
+- `$strict-first-party` (vil blive understøttet i fremtiden: [#64](https://github.com/AdguardTeam/SafariConverterLib/issues/64))
+- `$strict-third-party` (vil blive understøttet i fremtiden: [#65](https://github.com/AdguardTeam/SafariConverterLib/issues/65))
+- `$to` (vil blive understøttet i fremtiden: [#60](https://github.com/AdguardTeam/SafariConverterLib/issues/60))
 - `$extension`
 - `$stealth`
-- `$cookie` (partial support in the future: [#54](https://github.com/AdguardTeam/SafariConverterLib/issues/54))
+- `$cookie` (delvis understøttelse i fremtiden: [#54](https://github.com/AdguardTeam/SafariConverterLib/issues/54))
 - `$csp`
 - `$hls`
 - `$inline-script`
@@ -232,265 +233,265 @@ Safari Converter supports a substantial subset of [basic rules](#basic-rules) an
 - `$replace`
 - `$urltransform`
 
-#### Cosmetic rules {#cosmetic-rules-safari-limitations}
+#### Kosmetiske regler {#cosmetic-rules-safari-limitations}
 
-Safari Converter supports most of the [cosmetic rules](#cosmetic-rules) although only element hiding rules with basic CSS selectors are supported natively via Safari Content Blocking, everything else needs to be interpreted by an additional extension.
+Safari Converter understøtter de fleste af de [kosmetiske regler](#cosmetic-rules), selvom kun regler til elementskjulning med basis CSS-vælgere understøttes indbygget via Safari Content Blocking; alt andet kræver fortolkning af en ekstra udvidelse.
 
-##### Limitations of cosmetic rules
+##### Begrænsninger af kosmetiske regler
 
-- Specifying domains is subject to the same limitations as the `$domain` modifier of basic rules.
+- Specifikation af domæner er underlagt de samme begrænsninger som for modifikatoren `$domain` for basisregler.
 
-- [Non-basic rules modifiers](#non-basic-rules-modifiers) are supported with some limitations:
+- [Ikke-basisregelmodifikatorer](#non-basic-rules-modifiers) understøttes med visse begrænsninger:
 
-    - `$domain` - the same limitations as everywhere else.
-    - `$path` - supported, but if you use regular expressions, they will be limited to the subset of regex that is [supported by Safari](https://developer.apple.com/documentation/safariservices/creating-a-content-blocker#Capture-URLs-by-pattern).
-    - `$url` - to be supported in the future: [#68](https://github.com/AdguardTeam/SafariConverterLib/issues/68)
+    - `$domain` - de samme begrænsninger som alle andre steder.
+    - `$path` - understøttet, men bruges regulære udtryk, vil disse være begrænset til udvalget af regulære udtryk, som [understøttes af Safari](https://developer.apple.com/documentation/safariservices/creating-a-content-blocker#Capture-URLs-by-pattern).
+    - `$url` - bliver understøttet i fremtiden: [#68](https://github.com/AdguardTeam/SafariConverterLib/issues/68)
 
-#### Script/scriptlet rules
+#### Script-/scriptlet-regler
 
-Safari Converter fully supports both [script rules](#javascript-rules) and [scriptlet rules](#scriptlets). However, these rules can only be interpreted by a separate extension.
+Safari Converter understøtter fuldt ud både [script-regler](#javascript-rules) og [scriptlet-regler](#scriptlets). Imidlertid kan disse regler kun fortolkes af en separat udvidelse.
 
 :::warning
 
-For scriptlet rules, it is **very important** that they are run as early as possible when the page loads. The reason for that is that it's important to run them before the page scripts. Unfortunately, with Safari there will always be a slight delay that can decrease the quality of blocking.
+For scriptlet-regler er det **meget vigtigt**, at de afvikles så tidligt som muligt, når siden indlæses. Årsagen er, at det er vigtigt, at de afvikles tidligere end selve side-scriptene. Med Safari vil der desværre altid være en lille forsinkelse, der kan reducere blokeringskvaliteten.
 
 :::
 
-#### HTML filtering rules {#html-filtering-rules-safari-limitations}
+#### HTML-filtreringsregler {#html-filtering-rules-safari-limitations}
 
-[HTML filtering rules](#html-filtering-rules) are **not supported** and will not be supported in the future. Unfortunately, Safari does not provide necessary technical capabilities to implement them.
+[HTML-filtreringsregler](#html-filtering-rules) er **uunderstøttet**, hvilket ikke ændres fremadrettet. Desværre tilbyder Safari ikke de nødvendige tekniske funktioner til implementering heraf.
 
-## Basic rules
+## Basisregler
 
-The most simple rules are so-called *Basic rules*. They are used to block requests to specific URLs. Or to unblock it, if there is a special marker "@@" at the beginning of the rule. The basic principle for this type of rules is quite simple: you have to specify the address and additional parameters that limit or expand the rule scope.
+De mest simple regler er såkaldte *Basisregler*. De bruges til at blokere forespørgsler til bestemte URL'er. Eller til afblokering, hvis reglen starter med den særlige markør "@@". Basisprincippet for denne regeltype er ret simpelt: Angiv adressen samt yderligere parametre, som begrænser eller udvider reglens omfang.
 
-:::note Sub-requests
+:::note Underforespørgsel
 
-Basic rules for blocking requests are applied only to **sub-requests**. That means they will not block the loading of the page unless it is explicitly specified with a `$document` modifier.
-
-:::
-
-:::note Response status
-
-Browser detects a blocked request as completed with an error.
+Basisregler til forespørgselsblokering anvendes kun på **underforespørgsler**. Det betyder, at de ikke vil blokere indlæsningen af siden, medmindre det udtrykkeligt er angivet med en `$document`-modifikator.
 
 :::
 
-:::note Rule length
+:::note Svarstatus
 
-Rules shorter than 4 characters are considered incorrect and will be ignored.
+Webbrowseren registrerer en blokeret forespørgsel som udført med en fejl.
 
 :::
 
-### Basic rule syntax {#basic-rules-syntax}
+:::note Regellængde
+
+Regler kortere end 4 tegn betragtes som ukorrekte og ignoreres.
+
+:::
+
+### Basisregelsyntaks {#basic-rules-syntax}
 
 ```text
-      rule = ["@@"] pattern [ "$" modifiers ]
-modifiers = [modifier0, modifier1[, ...[, modifierN]]]
+      regel = ["@@"] mønster [ "$" modifikatorer ]
+modifikatorer = [modifikator0, modifikator1[, ...[, modifikatorN]]]
 ```
 
-- **`pattern`** — an address mask. Every request URL is collated to this mask. In the template, you can also use the special characters described [below](#basic-rules-special-characters). Note that AdGuard truncates URLs to a length of 4096 characters in order to speed up matching and avoid issues with ridiculously long URLs.
-- **`@@`** — a marker that is used in rules of exception. To turn off filtering for a request, start your rule with this marker.
-- **`modifiers`** — parameters that "clarify" the basic rule. Some of them limit the rule scope and some can completely change they way it works.
+- **`mønster`** — en adressemaske. Hver forespørgsels-URL kombineres til denne maske. I skabelonen kan der også bruges specialtegnene beskrevet [nedenfor](#basic-rules-special-characters). Bemærk, at AdGuard afkorter URL'er til en længde på 4.096 tegn for at accelerere matchning og undgå problemer med ekstremt lange URL'er.
+- **`@@`** — en markør brugt i undtagelsesregler. For at deaktivere filtrering af en forespørgsel, skal reglen starte med denne markør.
+- **`modifikatorer`** — parametre, som tydeliggør basisreglen. Nogle af dem begrænser regelomfanget, andre kan fuldstændig ændre dens måde at fungere på.
 
-### Special characters {#basic-rules-special-characters}
+### Specialtegn {#basic-rules-special-characters}
 
-- **`*`** — a wildcard character. It is used to represent any set of characters. This can also be an empty string or a string of any length.
-- **`||`** — an indication to apply the rule to the specified domain and its subdomains. With this character, you do not have to specify a particular protocol and subdomain in address mask. It means that `||` stands for `https://*.`, `https://*.`, `ws://*.`, `wss://*.` at once.
-- **`^`** — a separator character mark. Separator character is any character, but a letter, a digit, or one of the following: `_` `-` `.` `%`. In this example separator characters are shown in bold: `http:`**`//`**`example.com`**`/?`**`t=1`**`&`**`t2=t3`. The end of the address is also accepted as separator.
-- **`|`** — a pointer to the beginning or the end of address. The value depends on the character placement in the mask. For example, a rule `swf|` corresponds to `https://example.com/annoyingflash.swf` , but not to `https://example.com/swf/index.html`. `|https://example.org` corresponds to `https://example.org`, but not to `https://domain.com?url=https://example.org`.
+- **`*`** — et jokertegn. Det bruges til at repræsentere et hvilket som helst tegn. Dette kan også være en tom streng eller en streng af enhver længde.
+- **`||`** — en indikation om at anvende reglen på det angivne domæne, inkl. underdomæner. Med dette tegn kræves ingen bestemt protokol og underdomæne angivet i adressemasken. Det betyder, at `||` står for både `http://*.`, `https://*.`, `ws://*.` og `wss://*.`.
+- **`^`** — et skilletegn. Skilletegn er et hvilket som helst tegn, undtagen et bogstav, et ciffer eller flg.: `_`, `-`, `.` og `%`. I dette eksempel vises skilletegn med fed: `http:`**`//`**`example.com`**`/?`**`t=1`**`&`**`t2=t3`. Slutningen på adressen accepteres også som et skilletegn.
+- **`|`** — en reference til begyndelsen eller slutningen på adressen. Værdien afhænger af tegnplaceringen i masken. F.eks. svarer reglen `swf|` til `http://example.com/annoyingflash.swf`, men ikke til `http://example.com/swf/index.html`. `|http://example.org` svarer til `http://example.org`, men ikke til `http://domain.com?url=http://example.org`.
 
 :::note
 
-`|`, `||`, `^` can only be used with rules that have a URL pattern. For example, `||example.com##.advert` is incorrect and will be ignored by the blocker.
+`|`, `||`, `^` kan kun bruges med regler, som har et URL-mønster. F.eks. er `||example.com##.advert` forkert og ignoreres derfor af blockeren.
 
 :::
 
-:::note Visual representation
+:::note Visuel repræsentation
 
-We also recommend to get acquainted with [the Adblock Plus filter cheatsheet](https://adblockplus.org/filter-cheatsheet#blocking), for better understanding of how such rules should be made.
-
-:::
-
-### Regular expressions support {#regexp-support}
-
-If you want even more flexibility in making rules, you can use [Regular expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) instead of a default simplified mask with special characters.
-
-:::caution Performance
-
-Rules with regular expressions work more slowly, therefore it is recommended to avoid them or to limit their scope to specific domains.
+Vi anbefaler også, at man sætter sig ind i [Adblock Plus filter-cheatsheet](https://adblockplus.org/filter-cheatsheet#blocking) for bedre at forstå, hvordan sådanne regler bør udarbejdes.
 
 :::
 
-If you want a blocker to determine a regular expression, the `pattern` has to look like this:
+### Understøttelse af regulære udtryk {#regexp-support}
+
+Ønskes endnu mere fleksibilitet ved regeludarbejdelse, kan der bruges [regulære udtryk](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) i stedet for en standard, forenklet maske med specialtegn.
+
+:::caution Ydeevne
+
+Regler med regulære udtryk fungerer langsommere, derfor anbefales det at undgå dem eller begrænse deres omfang til bestemte domæner.
+
+:::
+
+Skal en blocker bruge et regulært udtryk, skal `mønsteret` se således ud:
 
 ```text
-pattern = "/" regexp "/"
+mønster = "/" regexp "/"
 ```
 
-For example, `/banner\d+/$third-party` this rule will apply the regular expression `banner\d+` to all third-party requests. Exclusion rule with regular expression looks like this: `@@/banner\d+/`.
+F.eks. vil denne`/banner\d+/$third-party`-regel anvende det regulære udtryk `banner\d+` på alle tredjepartsforespørgsler. Undtagelsesregler med regulære udtryk ser således ud: `@@/banner\d+/`.
 
 :::info Kompatibilitet
 
-AdGuard Safari and AdGuard for iOS do not fully support regular expressions because of [Content Blocking API restrictions](https://webkit.org/blog/3476/content-blockers-first-look/) (look for "The Regular expression format" section).
+AdGuard Safari og AdGuard til iOS understøtter ikke fuldt ud regulære udtryk grundet [Begrænsninger for Indholdsblokings-API](https://webkit.org/blog/3476/content-blockers-first-look/) (se efter afsnittet "Format for regulære udtryk").
 
 :::
 
-### Wildcard support for TLD (top-level domains) {#wildcard-for-tld}
+### Understøttelse af jokertegn til TLD (topniveau-domæner) {#wildcard-for-tld}
 
-Wildcard characters are supported for TLDs of the domains in patterns of [cosmetic](#cosmetic-rules), [HTML filtering](#html-filtering-rules) and [JavaScript](#javascript-rules) rules.
+Jokertegn understøttes for domænernes TLD'er i mønstre med regeltyperne [kosmetisk](#cosmetic-rules), [HTML-filtrering](#html-filtering-rules) og [JavaScript](#javascript-rules).
 
-For cosmetic rules, e.g. `example.*##.banner`, multiple domains are matched due to the part `.*`, i.e. `example.com`, `sub.example.net`, `example.co.uk`, etc.
+For kosmetiske regler, f.eks. `example.*##.banner`, matches flere domæner grundet delen `.*`, dvs. `example.com`, `sub.example.net`, `example.dk` mv.
 
-For basic rules the described logic is applicable only for the domains specified in [`$domain` modifier](#domain-modifier), e.g. `||*/banners/*$image,domain=example.*`.
+For basisregler gælder den beskrevne logik kun for domænerne angivet i [`$domain`-modifikatoren](#domain-modifier), f.eks. `||*/banners/*$image,domain=example.*`.
 
 :::info Kompatibilitet
 
-In AdGuard for Windows, Mac, Android, and AdGuard Browser Extension rules with wildcard `.*` match any [public suffix (or eTLD)](https://publicsuffix.org/list/). But for AdGuard for Safari and iOS [the supported list of top-level domains](https://github.com/AdguardTeam/SafariConverterLib/blob/v2.0.31/Sources/ContentBlockerConverter/Compiler/BlockerEntryFactory.swift#L44) is limited due to Safari limitations.
+I AdGuard til Windows-, Mac-, Android- samt AdGuard Browser Extension-regler med jokertegn `.*` matches ethvert [offentlige suffiks (eller eTLD)](https://publicsuffix.org/list/). Dog er [listen over understøttede topniveau-domæner](https://github.com/AdguardTeam/SafariConverterLib/blob/v2.0.31/Sources/ContentBlockerConverter/Compiler/BlockerEntryFactory.swift#L44) begrænset for AdGuard Mini til Mac (tidligere AdGuard til Safari) og AdGuard til iOS grundet Safari-begrænsniner.
 
 :::
 
-Rules with wildcard for TLD are not supported by AdGuard Content Blocker.
+Regler med jokertegn for TLD understøttes ikke af AdGuard Mini til Android.
 
-### Basic rule examples
+### Eksempler på basisregler
 
-- `||example.com/ads/*` — a simple rule, which corresponds to addresses like `https://example.com/ads/banner.jpg` and even `https://subdomain.example.com/ads/otherbanner.jpg`.
+- `||example.com/ads/*` — en simpel regel svarende til adresser såsom `https://example.com/ads/banner.jpg` og selv `https://subdomain.example.com/ads/otherbanner.jpg`.
 
-- `||example.org^$third-party` — this rule blocks third-party requests to `example.org` and its subdomains.
+- `||example.org^$third-party` — denne regel blokerer tredjepartsforespørgsler til `example.org` inkl. underdomæner.
 
-- `@@||example.com$document` — general exception rule. It completely disables filtering for `example.com` and all subdomains. There is a number of modifiers which can be used in exception rules. For more details, please follow the link [below](#exception-modifiers).
+- `@@||example.com$document` — generel undtagelsesregel. Den deaktiverer fuldstændig filtrering for `example.com` samt alle underdomæner. Der er en række modifikatorer, som kan bruges i undtagelsesregler. For flere detaljer, tjek linket [nedenfor](#exception-modifiers).
 
-### Basic rule modifiers
+### Basisregelmodifikatorer
 
-- [Basic modifiers](#basic-rules-basic-modifiers)
-- [Content-type modifiers](#content-type-modifiers)
-- [Exception modifiers](#exception-modifiers)
+- [Basismodifikatorer](#basic-rules-basic-modifiers)
+- [Indholdstypemodifikatorer](#content-type-modifiers)
+- [Undtagelsesmodifikatorer](#exception-modifiers)
 
 :::note
 
-The features described in this section are intended for experienced users. They extend capabilities of "Basic rules", but in order to use them you need to have a basic understanding of the way your browser works.
+Funktionerne beskrevet i dette afsnit er beregnet til erfarne brugere. De udvider mulighederne for "Basisregler", men brug af dem kræver en grundlæggende forståelse af, hvordan webbrowseren fungerer.
 
 :::
 
-You can change the behavior of a "basic rule" by using additional modifiers. Modifiers should be located in the end of the rule after a `$` sign and be separated by commas.
+Adfærden for en "basisregel" kan ændres ved at tilføje ekstra modifikatorer. Modifikatorer skal placeres i slutningen af reglen efter `$`-tegnet og adskilles med kommaer.
 
-Example:
+Eksempel:
 
 ```adblock
 ||domain.com^$popup,third-party
 ```
 
-### Basic modifiers {#basic-rules-basic-modifiers}
+### Basismodifikatorer {#basic-rules-basic-modifiers}
 
-The following modifiers are the most simple and frequently used. Basically, they just limit the scope of rule application.
+Flg. modifikatorer er de mest enkle og hyppigst anvendte. Grundlæggende begrænser de blot reglernes anvendelsesområde.
 
 <!-- Please keep them sorted -->
 
-| Modifier \ Products                                |       [CoreLibs apps][cl-apps]        |    [AdGuard for Chromium][ext-chr]     |   [AdGuard for Chrome MV3][ext-mv3]    |     [AdGuard for Firefox][ext-ff]      |       [AdGuard til iOS][ios-app]       |    [AdGuard Mini til Mac][ext-saf]     | [AdGuard Content Blocker][and-cb] |
-| --------------------------------------------------- |:-------------------------------------:|:--------------------------------------:|:--------------------------------------:|:--------------------------------------:|:--------------------------------------:|:--------------------------------------:|:---------------------------------:|
-| [$app](#app-modifier)                               |                   ✅                   |                   ❌                    |                   ❌                    |                   ❌                    |                   ❌                    |                   ❌                    |                 ❌                 |
-| [$denyallow](#denyallow-modifier)                   |                   ✅                   |                   ✅                    |                   ✅                    |                   ✅                    |                   ❌                    |                   ✅                    |                 ❌                 |
-| [$domain](#domain-modifier)                         |                   ✅                   |                   ✅                    | ✅ [*[1]](#domain-modifier-limitations) |                   ✅                    | ✅ [*[1]](#domain-modifier-limitations) | ✅ [*[1]](#domain-modifier-limitations) |                 ✅                 |
-| [$header](#header-modifier)                         |                   ✅                   | ✅ [*[2]](#header-modifier-limitations) | ✅ [*[2]](#header-modifier-limitations) | ✅ [*[2]](#header-modifier-limitations) |                   ❌                    |                   ❌                    |                 ❌                 |
-| [$important](#important-modifier)                   |                   ✅                   |                   ✅                    |                   ✅                    |                   ✅                    |                   ✅                    |                   ✅                    |                 ❌                 |
-| [$match-case](#match-case-modifier)                 |                   ✅                   |                   ✅                    |                   ✅                    |                   ✅                    |                   ✅                    |                   ✅                    |                 ✅                 |
-| [$method](#method-modifier)                         |                   ✅                   |                   ✅                    |                   ✅                    |                   ✅                    | ✅ [*[2]](#method-modifier-limitations) | ✅ [*[2]](#method-modifier-limitations) |                 ❌                 |
-| [$popup](#popup-modifier)                           | ✅ [*[3]](#popup-modifier-limitations) |                   ✅                    | ✅ [*[3]](#popup-modifier-limitations)  |                   ✅                    | ✅ [*[3]](#popup-modifier-limitations)  | ✅ [*[3]](#popup-modifier-limitations)  |                 ❌                 |
-| [$strict-first-party](#strict-first-party-modifier) |                   ✅                   |                   ❌                    |                   ❌                    |                   ❌                    |                   ❌                    |                   ❌                    |                 ❌                 |
-| [$strict-third-party](#strict-third-party-modifier) |                   ✅                   |                   ❌                    |                   ❌                    |                   ❌                    |                   ❌                    |                   ❌                    |                 ❌                 |
-| [$third-party](#third-party-modifier)               |                   ✅                   |                   ✅                    |                   ✅                    |                   ✅                    |                   ✅                    |                   ✅                    |                 ✅                 |
-| [$to](#to-modifier)                                 |                   ✅                   |                   ✅                    |                   ✅                    |                   ✅                    |                   ❌                    |                   ❌                    |                 ❌                 |
+| Modifikator\Produkter                              |       [CoreLibs-apps][cl-apps]        |    [AdGuard til Chromium][ext-chr]     |   [AdGuard til Chrome MV3][ext-mv3]    |     [AdGuard til Firefox][ext-ff]      |       [AdGuard til iOS][ios-app]       |    [AdGuard Mini til Mac][mini-mac]    | [AdGuard Mini til Android][mini-android] |
+| --------------------------------------------------- |:-------------------------------------:|:--------------------------------------:|:--------------------------------------:|:--------------------------------------:|:--------------------------------------:|:--------------------------------------:|:----------------------------------------:|
+| [$app](#app-modifier)                               |                   ✅                   |                   ❌                    |                   ❌                    |                   ❌                    |                   ❌                    |                   ❌                    |                    ❌                     |
+| [$denyallow](#denyallow-modifier)                   |                   ✅                   |                   ✅                    |                   ✅                    |                   ✅                    |                   ❌                    |                   ✅                    |                    ❌                     |
+| [$domain](#domain-modifier)                         |                   ✅                   |                   ✅                    | ✅ [*[1]](#domain-modifier-limitations) |                   ✅                    | ✅ [*[1]](#domain-modifier-limitations) | ✅ [*[1]](#domain-modifier-limitations) |                    ✅                     |
+| [$header](#header-modifier)                         |                   ✅                   | ✅ [*[2]](#header-modifier-limitations) | ✅ [*[2]](#header-modifier-limitations) | ✅ [*[2]](#header-modifier-limitations) |                   ❌                    |                   ❌                    |                    ❌                     |
+| [$important](#important-modifier)                   |                   ✅                   |                   ✅                    |                   ✅                    |                   ✅                    |                   ✅                    |                   ✅                    |                    ❌                     |
+| [$match-case](#match-case-modifier)                 |                   ✅                   |                   ✅                    |                   ✅                    |                   ✅                    |                   ✅                    |                   ✅                    |                    ✅                     |
+| [$method](#method-modifier)                         |                   ✅                   |                   ✅                    |                   ✅                    |                   ✅                    | ✅ [*[2]](#method-modifier-limitations) | ✅ [*[2]](#method-modifier-limitations) |                    ❌                     |
+| [$popup](#popup-modifier)                           | ✅ [*[3]](#popup-modifier-limitations) |                   ✅                    | ✅ [*[3]](#popup-modifier-limitations)  |                   ✅                    | ✅ [*[3]](#popup-modifier-limitations)  | ✅ [*[3]](#popup-modifier-limitations)  |                    ❌                     |
+| [$strict-first-party](#strict-first-party-modifier) |                   ✅                   |                   ❌                    |                   ❌                    |                   ❌                    |                   ❌                    |                   ❌                    |                    ❌                     |
+| [$strict-third-party](#strict-third-party-modifier) |                   ✅                   |                   ❌                    |                   ❌                    |                   ❌                    |                   ❌                    |                   ❌                    |                    ❌                     |
+| [$third-party](#third-party-modifier)               |                   ✅                   |                   ✅                    |                   ✅                    |                   ✅                    |                   ✅                    |                   ✅                    |                    ✅                     |
+| [$to](#to-modifier)                                 |                   ✅                   |                   ✅                    |                   ✅                    |                   ✅                    |                   ❌                    |                   ❌                    |                    ❌                     |
 
 :::note
 
-- ✅ — fully supported
-- ✅ * — supported, but reliability may vary or limitations may occur; check the modifier description for more details
-- ❌ — not supported
+- ✅ — fuldt understøttet
+- ✅ * — understøttet, men pålideligheden kan variere, eller begrænsninger kan forekomme; tjek modifikatorbeskrivelsen for flere detaljer
+- ❌ — uunderstøttet
 
 :::
 
 #### **`$app`** {#app-modifier}
 
-This modifier lets you narrow the rule coverage down to a specific application (or a list of applications). This might be not too important on Windows and Mac, but this is very important on mobile devices where some of the filtering rules must be app-specific.
+Med denne modifikator kan regeldækningen indsnævres til en bestemt applikation (eller en liste over applikationer). Dette er måske ikke så vigtigt på Windows og Mac, men det er meget vigtigt på mobilenheder, hvor visse filtreringsregler skal være app-specifikke.
 
-- Android — use the app package name, e.g. `org.example.app`.
-- Windows — use the process name, e.g. `chrome.exe`.
-- Mac — use the bundle ID or the process name, e.g. `com.google.Chrome`.
+- Android — brug app-pakkenavnet, f.eks. `org.example.app`.
+- Windows — brug procesnavnet, f.eks. `chrome.exe`.
+- Mac — brug pakke-ID'et eller procesnavnet, f.eks `com.google.Chrome`.
 
-For Mac, you can find out the bundle ID or the process name of the app by viewing the respective request details in the Filtering log.
+På Mac kan pakke-ID'et eller procesnavnet på appen findes ved at tjekke de respektive forespørgselsdetaljer i filtreringsloggen.
 
 **Syntaks**
 
-The modifier is a list of one or more expressions, each of which is matched against an application in a particular way depending on its type. These expressions are separated by the `|` symbol.
+Modifikatoren er en liste over et eller flere udtryk, som hver især matches mod en applikation på en bestemt måde afhængigt af dens type. Disse udtryk adskilles af `|`-symbolet.
 
 ```text
 applications = ["~"] entry_0 ["|" ["~"] entry_1 ["|" ["~"]entry_2 ["|" ... ["|" ["~"]entry_N]]]]
 entry_i = ( regular_app / wildcard_app / regexp )
 ```
 
-- **`regular_app`** — a regular application name (`example.app`). It corresponds to the specified application and is matched lexicographically.
-- **`wildcard_app`** — an application name ending with a wildcard character `*`, such as `org.example.*` or `com.ad*`. It matches all applications whose names start with the specified prefix. Matching is done lexicographically.
-- **`regexp`** — a regular expression that starts and ends with `/`. It works the same way as the basic URL rules, but the characters `/`, `$`, `,`, and `|` must be escaped with `\`.
+- **`regular_app`** — et alm. applikationsnavn (`example.app`). Det svarer til den angivne applikation og matches leksikografisk.
+- **`wildcard_app`** — et applikationsnavn, der ender med et jokertegn `*`, såsom `org.example.*` eller `com.ad*`. Det matcher alle applikationer, hvis navne starter med det angivne præfiks. Matchning udføres leksikografisk.
+- **`regexp`** — et regulært udtryk, der starter og slutter med `/`. Det fungerer på samme måde som basis URL-reglerne, men tegnene `/`, `$`, `,` og `|` skal escapes med `\`.
 
 **Eksempler**
 
-- `||baddomain.com^$app=org.example.app` — a rule to block requests that match the specified mask and are sent from the `org.example.app` Android app.
-- `||baddomain.com^$app=org.example.app1|org.example.app2` — the same rule but it works for both `org.example.app1` and `org.example.app2` apps.
+- `||baddomain.com^$app=org.example.app` — en regel til blokering af forespørgsler matchende den angivne maske og afsendt fra `org.exmple.app` Android-appen.
+- `||baddomain.com^$app=org.example.app1|org.example.app2` — den samme regel, men omfattende både `org.example.app1` og `org.example.app2` apps.
 
-If you want the rule not to be applied to certain apps, start the app name with the `~` sign.
+Ønskes reglen ikke anvendt på visse apps, så start app-navnet med tegnet `~`.
 
-- `||baddomain.com^$app=~org.example.app` — a rule to block requests that match the specified mask and are sent from any app except for the `org.example.app`.
-- `||baddomain.com^$app=~org.example.app1|~org.example.app2` — same as above, but now two apps are excluded: `org.example.app1` and `org.example.app2`.
+- `||baddomain.com^$app=~org.example.app` — en regel til blokering af forespørgsler matchende den angivne maske og afsendt fra enhver app, undtagen `org.example.app`.
+- `||baddomain.com^$app=~org.example.app1|~org.example.app2` — den samme regel, men undtaget to apps: `org.example.app1` og `org.example.app2`.
 
-You can use wildcards in the `$app` modifier:
+Der kan bruges jokertegn i modifikatoren `$app`:
 
-- `||baddomain.com^$app=org.example.*` — applies to all apps whose package names start with `org.example.`
+- `||baddomain.com^$app=org.example.*` — anvendes på alle apps, hvis pakkenavne starter med `org.example.`
 
-You can use regular expressions in the `$app` modifier by enclosing them in forward slashes `/.../`. This allows for more flexible matching — for example, targeting a group of apps from the same publisher or matching complex patterns.
+Der kan bruges regulære udtryk i modifikatoren `$app` ved at omslutte dem med skråstreger `/.../`. Dette tillader mere fleksibel matchning — f.eks. at målrette en gruppe apps fra samme udgiver eller match af komplekse mønstre.
 
-- `||baddomain.com^$app=/org\.example\.[a-z0-9_]+/` — applies to all apps whose package name starts with `org.example` (e.g. `org.example.app1`, `org.example.utility`, etc.).
-- `||baddomain.com^$app=/^org\.example\.app\$\|^org\.example\.[ab].*/` — applies to `org.example.app` and to any app whose package starts with `org.example.a` or `org.example.b`.
+- `||baddomain.com^$app=/org\.example\.[a-z0-9_]+/` — anvendes for alle apps, hvis pakkenavn starter med `org.example` (f.eks. `org.example.app1`, `org.example.utility` mv.).
+- `||baddomain.com^$app=/^org\.example\.app\$\|^org\.example\.[ab].*/` — anvendes på `org.example.app` og på enhver app, hvis pakkenavn starter med `org.example.a` eller `org.example.b`.
 
-The `$app` modifier supports combining all three types of entries — plain names, wildcards, and regular expressions — within the same rule, but it does not allow combining negated and non-negated expressions together.
+Modifikatoren `$app` understøtter kombination af alle tre typer angivelser — alm. navne, jokertegn og regulære udtryk — inden for den samme regel, men den tillader ikke at kombinere negerede og ikke-negerede udtryk sammen.
 
-- `||example.com^$app=org.example.app|org.example.*|/org\.example\.[a-z]+/` — applies to `org.example.app`, all matching `org.example.*` and `org.example.[a-z]+` apps.
+- `||example.com^$app=org.example.app|org.example.*|/org\.example\.[a-z]+/` — anvendes på `org.example.app`, alle matchende `org.example.*` og `org.example.[a-z]+` apps.
 
 :::caution Restriktioner
 
-- Apps in the modifier value cannot include a wildcard inside the string , e.g. `$app=com.*.music`. Use a regular expression instead: `$app=/com\..*\.music/`.
-- You cannot combine negated (`~`) and non-negated expressions in the same `$app` modifier — this would be ambiguous.
+- Apps i modifikatorværdien kan ikke indeholde et jokertegn inde i strengen, f.eks. `$app=com.*.music`. Brug i stedet et regulært udtryk: `$app=/com\..*\.music/`.
+- Negerede (`~`) og ikke-negerede udtryk kan ikke kombineres i den samme `$app`-modifikator, da dette ville være tvetydigt.
 
 :::
 
 :::info Kompatibilitet
 
-- Only AdGuard for Windows, Mac, Android are technically capable of using rules with `$app` modifier.
-- On Windows the process name is case-insensitive starting with AdGuard for Windows with [CoreLibs][] v1.12 or later.
-- Support for regular expressions and for combining different types of entries (plain names, wildcards, and regular expressions) in the `$app` modifier is available starting from CoreLibs v1.19 or later.
+- Kun AdGuard til Windows, Mac og Android er teknisk i stand til at bruge regler med modifikatoren `$app`.
+- I Windows er procesnavnet ufølsomt overfor minuskler/majuskler, startende med AdGuard til Windows med [CoreLibs][] fra v1.12.
+- Understøttelse af regulære udtryk og kombination af forskellige typer af angivelser (alm. navne, jokertegn og regulære udtryk) i `$app`-modifikatoren er tilgængelig fra og med CoreLibs v1.19.
 
 :::
 
 #### **`$denyallow`** {#denyallow-modifier}
 
-`$denyallow` modifier allows to avoid creating additional rules when it is needed to disable a certain rule for specific domains. `$denyallow` matches only target domains and not referrer domains.
+`$denyallow`-modifikatoren muliggør at undgå at oprette yderligere regler, når deaktivering af en bestemt regel for bestemte domæner er nødvendig. `$denyallow` matcher kun måldomæner og ikke henvisende domæner.
 
-Adding this modifier to a rule is equivalent to excluding the domains by the rule's matching pattern or to adding the corresponding exclusion rules. To add multiple domains to one rule, use the `|` character as a separator.
+Tilføjelse af denne modifikator til en regel svarer til at undtage domænerne efter reglens matchende mønster eller tilføjelse af de tilsvarende undtagelsesregler. Benyt tegnet `|` som separator, for at føje flere domæner til én regel.
 
 **Eksempler**
 
-This rule:
+Denne regel:
 
 ```adblock
 *$script,domain=a.com|b.com,denyallow=x.com|y.com
 ```
 
-is equivalent to this one:
+svarer til denne:
 
 ```adblock
 /^(?!.*(x.com|y.com)).*$/$script,domain=a.com|b.com
 ```
 
-or to the combination of these three:
+eller til kombinationen af disse tre:
 
 ```adblock
 *$script,domain=a.com|b.com
@@ -500,104 +501,104 @@ or to the combination of these three:
 
 :::caution Restriktioner
 
-- The rule's matching pattern cannot target any specific domains, e.g. it cannot start with `||`.
-- Domains in the modifier value cannot be negated, e.g. `$denyallow=~x.com`, or have a wildcard TLD, e.g. `$denyallow=x.*`, or be a regular expression, e.g. `$denyallow=/\.(com\|org)/`.
-- `$denyallow` cannot be used together with [`$to`](#to-modifier). It can be expressed with inverted `$to`: `$denyallow=a.com|b.com` is equivalent to `$to=~a.com|~b.com`.
+- Reglens matchende mønster kan ikke målrettes mod bestemte domæner, f.eks. kan det ikke starte med `||`.
+- Domæner i modifikatorværdien kan ikke negeres, f.eks. `$denyallow=~x.com`, eller have et jokertegn-TLD, f.eks. `$denyallow=x.*`, eller være et regulært udtryk, f.eks. `$denyallow=/\.(com\|org)/`.
+- `$denyallow` kan ikke bruges sammen med [`$to`](#to-modifier). Den kan udtrykkes med inverteret `$to`: `$denyallow=a.com|b.com` svarer til `$to=~a.com|~b.com`.
 
-The rules which violate these restrictions are considered invalid.
+Regler, som overtræder disse restriktioner, anses for ugyldige.
 
 :::
 
 :::info Kompatibilitet
 
-Rules with `$denyallow` modifier are not supported by AdGuard for iOS, Safari, and AdGuard Content Blocker.
+Regler med modifikatoren `$denyallow` understøttes ikke af AdGuard til iOS og Safari samt AdGuard Mini til Android.
 
 :::
 
 #### **`$domain`** {#domain-modifier}
 
-`$domain` limits the rule scope to requests made **from** the specified domains and their subdomains (as indicated by the [Referer](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referer) HTTP header).
+`$domain` begrænser regelomfanget til forespørgsler **fra** de angivne domæner inkl. underdomæner (som indikeret af [Referer](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referer) HTTP-headeren).
 
 **Syntaks**
 
-The modifier is a list of one or more expressions separated by the `|` symbol, each of which is matched against a domain in a particular way depending on its type (see below).
+Modifikatoren er en liste over et eller flere udtryk adskilt af symbolet `|`, som hver især matches mod et domæne på en bestemt måde afhængigt af dets type (se nedenfor).
 
 ```text
 domains = ["~"] entry_0 ["|" ["~"] entry_1 ["|" ["~"]entry_2 ["|" ... ["|" ["~"]entry_N]]]]
 entry_i = ( regular_domain / any_tld_domain / regexp )
 ```
 
-- **`regular_domain`** — a regular domain name (`domain.com`). Corresponds the specified domain and its subdomains. It is matched lexicographically.
-- **`any_tld_domain`** — a domain name ending with a wildcard character as a [public suffix](https://publicsuffix.org/learn/), e.g. for `example.*` it is `co.uk` in `example.co.uk`. Corresponds to the specified domain and its subdomains with any public suffix. It is matched lexicographically.
-- **`regexp`** — a regular expression, starts and ends with `/`. The pattern works the same way as in the basic URL rules, but the characters `/`, `$`, `,`, and `|` must be escaped with `\`.
+- **`regular_domain`** — et alm. domænenavn (`domain.com`). Svarer til det angivne domæne inkl. underdomæner. Det matches leksikografisk.
+- **`any_tld_domain`** — et domænenavn sluttende på et jokertegn som et [offentligt suffiks](https://publicsuffix.org/learn/), for f.eks. `example.*` er det `co.uk` i `example.co.uk`. Svarer til det angivne domæne inkl. underdomæner med ethvert offentligt suffiks. Det matches leksikografisk.
+- **`regexp`** — et regulært udtryk, starter og slutter med `/`. Mønsteret fungerer på samme måde som i basis-URL-reglerne, men tegnene `/`, `$`, `,` og `|` skal escapes med `\`.
 
 :::info
 
-Rules with `$domain` modifier as `regular_domain` are supported by all AdGuard products.
+Regler med modifikatoren `$domain` som `regular_domain` understøttes af alle AdGuard-produkter.
 
 :::
 
 **Eksempler**
 
-**Just `$domain`:**
+**Blot `$domain`:**
 
-- `||baddomain.com^$domain=example.org` blocks requests that match the specified mask, and are sent from domain `example.org` or its subdomains.
-- `||baddomain.com^$domain=example.org|example.com` — the same rule, but it works for both `example.org` and `example.com`.
+- `||baddomain.com^$domain=example.org` blokerer forespørgsler matchende den angivne maske sendt fra domænet `example.org` eller dets underdomæner.
+- `||baddomain.com^$domain=example.org|example.com` — den samme regel, men omfattende både `example.org` og `example.com`.
 
-If you want the rule not to be applied to certain domains, start a domain name with `~` sign.
+Ønskes reglen ikke anvendt på visse domæner, start domænenavnet med tegnet `~`.
 
-**`$domain` and negation `~`:**
+**`$domain` og negation `~`:**
 
-- `||baddomain.com^$domain=example.org` blocks requests that match the specified mask and are sent from the `example.org` domain or its subdomains.
-- `||baddomain.com^$domain=example.org|example.com` — the same rule, but it works for both `example.org` and `example.com`.
-- `||baddomain.com^$domain=~example.org` blocks requests matching the pattern sent from any domain except `example.org` and its subdomains.
-- `||baddomain.com^$domain=example.org|~foo.example.org` blocks requests sent from `example.org` and its subdomains, except the subdomain `foo.example.org`.
-- `||baddomain.com^$domain=/(^\|.+\.)example\.(com\|org)\$/` blocks requests sent from `example.org` and `example.com` domains and all their subdomains.
-- `||baddomain.com^$domain=~a.com|~b.*|~/(^\|.+\.)c\.(com\|org)\$/` blocks requests sent from any domains, except `a.com`, `b` with any public suffix (`b.com`, `b.co.uk`, etc.), `c.com`, `c.org`, and their subdomains.
+- `||baddomain.com^$domain=example.org` blokerer forespørgsler matchende den angivne maske sendt fra domænet `example.org` eller dets underdomæner.
+- `||baddomain.com^$domain=example.org|example.com` — den samme regel, men omfattende både `example.org` og `example.com`.
+- `||baddomain.com^$domain=~example.org` blokerer forespørgsler matchende det angivne mønster sendt fra ethvert domæne undtagen `example.org` og dets underdomæner.
+- `||baddomain.com^$domain=example.org|~foo.example.org` blokerer forespørgsler sendt fra `example.org` og dets underdomæner, undtagen underdomænet `foo.example.org`.
+- `||baddomain.com^$domain=/(^\|.+\.) example\.(com\|org)\$/` blokerede forespørgsler sendt fra `example.org` og `example.com` domæner inkl. underdomæner.
+- `||baddomain.com^$domain=~a.com|~b.*|~/(^\|.+\.)c\.(com\|org)\$/` blokerer forespørgsler sendt fra alle domæner, undtagen `a.com`, `b` med ethvert offentligt suffiks (`b.com`, `b.co.uk` mv.), `c.com`, `c.org` inkl. underdomæner.
 
-**`$domain` modifier matching target domain:**
+**`$domain`-modifikator matchende måldomæne:**
 
-In some cases the `$domain` modifier can match not only the referrer domain, but also the target domain.
+I nogle tilfælde kan `$domain`-modifikatoren matche ikke kun referrer-domænet, men også måldomænet.
 
-This happens when the rule has one of the following modifiers: [`$cookie`](#cookie-modifier), [`$csp`](#csp-modifier), [`$permissions`](#permissions-modifier), [`$removeparam`](#removeparam-modifier).
+Dette sker, når reglen har en af flg. modifikatorer: [`$cookie`](#cookie-modifier), [`$csp`](#csp-modifier), [`$permissions`](#permissions-modifier), [`$removeparam`](#removeparam-modifier).
 
-These modifiers will not be applied if the referrer matches a rule with `$domain` that explicitly excludes the referrer domain, even if the target domain also matches the rule.
+Disse modifikatorer anvendes ikke, hvis henviseren matcher en regel med `$domain`, der eksplicit undtager henviserdomænet, selv hvis måldomænet også matcher reglen.
 
 **Eksempler**
 
-- `*$cookie,domain=example.org|example.com` will block cookies for all requests to and from `example.org` and `example.com`.
-- `*$document,domain=example.org|example.com` will block requests only from `example.org` and `example.com`, but not to them.
+- `*$cookie,domain=example.org|example.com` blokerer cookies for alle forespørgsler til og fra `example.org` og `example.com`.
+- `*$document,domain=example.org|example.com` blokerer alle forespørgsler til og fra `example.org` og `example.com`.
 
-In the following examples it is implied that requests are sent from `https://example.org/page` (the referrer) and the target URL is `https://targetdomain.com/page`.
+I de følgende eksempler er det underforstået, at forespørgsler sendes fra `http://example.org/page` (referrer), og mål-URL'en er `http://targetdomain.com/page`.
 
-- `page$domain=example.org` will be matched, as it matches the referrer domain.
-- `page$domain=targetdomain.com` will not be matched because it does not match the referrer domain.
-- `||*page$domain=targetdomain.com,cookie` will be matched because the rule contains `$cookie` modifier despite the pattern `||*page` may match specific domains.
-- `page$domain=targetdomain.com|~example.org,cookie` will not be matched because the referrer domain is explicitly excluded.
+- `page$domain=example.org` matches, da den matcher henviserdomænet.
+- `page$domain=targetdomain.com` matches, da det matcher måldomænet og opfylder alle ovennævnte krav.
+- `||*page$domain=targetdomain.com,cookie` matches, da reglen indeholder `$cookie`-modifikatoren, selvom mønsteret `||*page` kan matche bestemte domæner.
+- `side$domain=targetdomain.com|~example.org,cookie` matches ikke, da henviserdomænet eksplicit er undtaget.
 
-##### `$domain` modifier limitations {#domain-modifier-limitations}
+##### `$domain`-modifikatorbegrænsninger {#domain-modifier-limitations}
 
 :::caution Begrænsninger
 
-In [AdGuard for Chrome MV3][ext-mv3], `regexp` and `any_tld_domain` entries and the `$removeparam` modifier are not supported.
+I [AdGuard til Chromium MV3][ext-mv3] understøttes `regexp` og `any_tld_domain` angivelser samt modifikatoren `$removeparam` ikke.
 
-AdGuard for iOS and AdGuard for Safari support the `$domain` modifier but have some limitations. For more details, see the [SafariConverterLib section](#safari-converter--basic--supported-with-limitations).
+AdGuard til iOS og AdGuard Mini til Mac understøtter modifikatoren `$domain`, men med visse begrænsninger. For flere detaljer, se afsnittet [SafariConverterLib](#safari-converter--basic--supported-with-limitations).
 
-Rules with `regexp` in the `$domain` modifier are not supported by AdGuard for Safari and AdGuard for iOS.
+Regler med `regexp` i modifikatoren `$domain` understøttes ikke af AdGuard Mini til Mac og AdGuard til iOS.
 
 :::
 
 :::info Kompatibilitet
 
-Rules with regular expressions in the `$domain` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.11 or later, and AdGuard Browser Extension with [TSUrlFilter][] v3.0.0 or later.
+Regler med regulære udtryk i modifikatoren `$domain` understøttes af AdGuard til Windows, Mac, Android og Linux [CoreLins][] fra v1.11 samt AdGuard Browser Extension med [TSUrlFilter][] fra v3.0.0.
 
-In AdGuard for Windows, Mac and Android with [CoreLibs][] v1.12 or later the `$domain` modifier can be alternatively spelled as `$from`.
+I AdGuard til Windows, Mac og Android med [CoreLibs][] fra v1.12, kan modifikatoren `$domain` alternativt staves som `$from`.
 
 :::
 
 #### **`$header`** {#header-modifier}
 
-The `$header` modifier allows matching the HTTP response having a specific header with (optionally) a specific value.
+Modifikatoren `$header` muliggør at matche HTTP-svaret, der har en bestemt header, med en bestemt (valgfrit) værdi.
 
 **Syntaks**
 
@@ -606,182 +607,182 @@ $header "=" h_name [":" h_value]
 h_value = string / regexp
 ```
 
-where:
+hvor:
 
-- **`h_name`** — required, an HTTP header name. It is matched case-insensitively.
-- **`h_value`** — optional, an HTTP header value matching expression, it may be one of the following:
-    - **`string`** — a sequence of characters. It is matched against the header value lexicographically;
-    - **`regexp`** — a regular expression, starts and ends with `/`. The pattern works the same way as in the basic URL rules, but the characters `/`, `$` and `,` must be escaped with `\`.
+- **`h_name`** — obligatorisk, et HTTP-headernavn. Det matches efter minuskler/majuskler.
+- **`h_value`** — valgfrit, en HTTP-header-værdimatchende udtryk, hvilket kan være ét af flg.:
+    - **`streng`** — en tegnsekvens. Den matches mod header-værdien leksikografisk;
+    - **`regexp`** — et regulært udtryk, starter og slutter med `/`. Mønsteret fungerer på samme måde som i basis-URL-reglerne, men tegnene `/`, `$` og `,` skal escapes med `\`.
 
-The modifier part, `":" h_value`, may be omitted. In that case, the modifier matches the header name only.
+Modifikatordelen `":" h_value` kan udelades. I så tilfælde matcher modifikatoren kun header-navnet.
 
 **Eksempler**
 
-- `||example.com^$header=set-cookie:foo` blocks requests whose responses have the `Set-Cookie` header with the value matching `foo` literally.
-- `||example.com^$header=set-cookie` blocks requests whose responses have the `Set-Cookie` header with any value.
-- `@@||example.com^$header=set-cookie:/foo\, bar\$/` unblocks requests whose responses have the `Set-Cookie` header with value matching the `foo, bar$` regular expression.
-- `@@||example.com^$header=set-cookie` unblocks requests whose responses have a `Set-Cookie` header with any value.
+- `||example.com^$header=set-cookie:foo` blokerer forespørgsler, hvis svar har `Set-Cookie`-headeren med værdien matchende `foo` bogstaveligt.
+- `||example.com^$header=set-cookie` blokerer forespørgsler, hvis svar har `Set-Cookie`-headeren med en vilkår værdi.
+- `||example.com^$header=set-cookie:foo\, bar\$/` blokerer forespørgsler, hvis svar har `Set-Cookie`-headeren med værdien matchende det regulære udtryk `foo, bar$`.
+- `||example.com^$header=set-cookie` afblokerer forespørgsler, hvis svar har en `Set-Cookie`-header med en vilkårlig værdi.
 
-##### `$header` modifier limitations {#header-modifier-limitations}
+##### `$header`-modifikatorbegrænsninger {#header-modifier-limitations}
 
 :::caution Restriktioner
 
-1. The `$header` modifier can be matched only when headers are received. So if the request is blocked or redirected at an earlier stage, the modifier cannot be applied.
+1. Modifikatoren `$header` kan kun matches, når headere modtages. Blokeres eller omdirigeres forespørgslen derfor på et tidligere trin, kan modifikationen ikke anvendes.
 
-1. In AdGuard Browser Extension, the `$header` modifier is only compatible with [`$csp`](#csp-modifier), [`$removeheader`](#removeheader-modifier) (response headers only), [`$important`](#important-modifier), [`$badfilter`](#badfilter-modifier), [`$domain`](#domain-modifier), [`$third-party`](#third-party-modifier), [`$match-case`](#match-case-modifier), and [content-type modifiers](#content-type-modifiers) such as [`$script`](#script-modifier) and [`$stylesheet`](#stylesheet-modifier). The rules with other modifiers are considered invalid and will be discarded.
+1. I AdGuard Browser Extension er modifikatoren `$header` kun kompatibel med [`$csp`](#csp-modifier), [`$removeheader`](#removeheader-modifier) (kun svar-headere), [`$important`](#important-modifier), [`$badfilter`](#badfilter-modifier), [`$domain`](#domain-modifier), [`$third-party`](#third-party-modifier), [`$match-case`](#match-case-modifier) og [indholdstype-modifikatorer](#content-type-modifiers), såsom [`$script`](#script-modifier) og [`$stylesheet`](#stylesheet-modifier). Regler med andre modifikatorer anses for ugyldige og kasseres.
 
-1. In AdGuard Browser Extension MV3, regular expressions in the `$header` modifier values are not supported.
+1. I AdGuard Browser Extension MV3 understøttes regulære udtryk i `$header`-modifikatorværdierne ikke.
 
 :::
 
 :::info Kompatibilitet
 
-Rules with the `$header` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.11 or later, AdGuard Browser Extension with [TSUrlFilter][] v3.0.0 or later, and AdGuard Browser Extension MV3 v5.3 or later.
+Regler med modifikatoren `$header` understøttes af AdGuard til Windows, Mac, Android og Linux med [CoreLins][] fra v1.11 samt AdGuard Browser Extension med [TSUrlFilter][] fra v3.0.0 og AdGuard Browser Extension MV3 fra v5.3.
 
 :::
 
 #### **`$important`** {#important-modifier}
 
-The `$important` modifier applied to a rule increases its priority over rules without the identical modifier. Even over basic exception rules.
+Modifikatoren `$important` anvendt på en regel øger dens prioritet over alle øvrige regler uden samme modifikator. Selv over basisundtagelsesregler.
 
-Go to [rules priorities](#rule-priorities) for more details.
+Gå til [regelprioriteter](#rule-priorities) for flere detaljer.
 
 **Eksempler**
 
 ```adblock
-! blocking rule will block all requests despite of the exception rule
+! blokeringsreglen blokerer alle forespørgsler trods undtagelsesreglen
 ||example.org^$important
 @@||example.org^
 ```
 
 ```adblock
-! if the exception rule also has `$important` modifier, it will prevail and requests won't be blocked
+! har undtagelsesreglen også modifikatoren `$important`, vil den overtrumfe, og forespørgsler blokeres ikke
 ||example.org^$important
 @@||example.org^$important
 ```
 
 #### **`$match-case`** {#match-case-modifier}
 
-This modifier defines a rule which applies only to addresses that match the case. Default rules are case-insensitive.
+Denne modifikator definerer en regel gældende kun for adresser med matchende minuskler/majuskler. Standardregler skelner ikke mellem minuskler/majuskler.
 
 **Eksempler**
 
-- `*/BannerAd.gif$match-case` — this rule will block `https://example.com/BannerAd.gif`, but not `https://example.com/bannerad.gif`.
+- `*/BannerAd.gif$match-case` — denne regel blokerer `http://example.com/BannerAd.gif`, men ikke `http://example.com/bannerad.gif`.
 
 :::info Kompatibilitet
 
-Rules with the `$match-case` are supported by AdGuard for iOS and AdGuard for Safari with SafariConverterLib v2.0.43 or later.
+Regler med `$match-case` understøttes af AdGuard til iOS og AdGuard Mini til Mac med minimum SafariConverterLib v2.0.43.
 
-All other products already support this modifier.
+Alle andre produkter understøtter allerede denne modifikator.
 
 :::
 
 #### **`$method`** {#method-modifier}
 
-This modifier limits the rule scope to requests that use the specified set of HTTP methods. Negated methods are allowed. The methods must be specified in all lowercase characters, but are matched case-insensitively. To add multiple methods to one rule, use the vertical bar `|` as a separator.
+Denne modifikator begrænser regelomfanget til forespørgsler, som bruger det angivne sæt HTTP-metoder. Negerede metoder er tilladt. Metoderne skal angives med minuskler, men de matches uafhængigt af minuskler/majuskler. For at tilføje flere metoder til én regel, brug den lodrette streg `|` som separator.
 
 **Eksempler**
 
-- `||evil.com^$method=get|head` blocks only GET and HEAD requests to `evil.com`.
-- `||evil.com^$method=~post|~put` blocks any requests to `evil.com` except POST or PUT.
-- `@@||evil.com$method=get` unblocks only GET requests to `evil.com`.
-- `@@||evil.com$method=~post` unblocks any requests to `evil.com` except POST.
+- `||evil.com^$method=get|head` blokerer kun GET- og HEAD-forespørgsler til `evil.com`.
+- På nær POST eller PUT, blokerer `||evil.com^$method=~post|~put` alle forespørgsler til `evil.com`.
+- `@@||evil.com^$method=get` afblokerer kun GET-forespørgsler til `evil.com`.
+- På nær POST, afblokerer `@@||evil.com$method=~post` alle forespørgsler til `evil.com`.
 
 :::caution Restriktioner
 
-1. In AdGuard for iOS and AdGuard Mini for Mac, the `$method` modifier does not support negation. Therefore, rules such as `$method=~get` are not supported.
+1. I AdGuard til iOS og AdGuard Mini til Mac understøtter modifikatoren `$method` ikke negation. Derfor er regler, såsom `$method=~get`, ikke understøttet.
 
-1. Rules with a combination of negated and non-negated values are considered invalid. So, for example, the rule `||evil.com^$method=get|~head` will be ignored.
+1. Regler med en kombination af negerede og ikke-negerede værdier betragtes som ugyldige. Så f.eks. reglen `||evil.com^$method=get|~head` vil blive ignoreret.
 
 :::
 
 :::info Kompatibilitet
 
-Rules with `$method` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.12 or later, and AdGuard Browser Extension for Chrome, Firefox, and Edge with [TSUrlFilter][] v2.1.1 or later.
+Regler med modifikatoren `$method` understøttes af AdGuard til Windows, Mac, Android og Linus med <a href="https://adguard.com/en/blog/introducing-corelibs.html" for="17">CoreLibs</a> fra v1.12 samt AdGuard Browser Extension til Chrome, Firefox og Edge med [TSUrlFilter][] fra v2.1.1.
 
-In AdGuard for iOS (v4.5.15 or later) and AdGuard Mini for Mac (v2.1 or later), the `$method` modifier is supported with limitations.
+I AdGuard til iOS (fra v4.5.15) og AdGuard Mini til Mac (fra v2.1) understøttes modifikatoren `$method` med begrænsninger.
 
 :::
 
 #### **`$popup`** {#popup-modifier}
 
-AdGuard will try to close the browser tab with any address that matches a blocking rule with this modifier. Please note that not all the tabs can be closed.
+AdGuard vil forsøge at lukke en webbrowserfane med enhver adresse matchende en blokeringsregel med denne modifikator. Bemærk, at ikke alle faner kan lukkes.
 
 **Eksempler**
 
-- `||domain.com^$popup` — if you try to go to `https://domain.com/` from any page in the browser, a new tab in which specified site has to be opened will be closed by this rule.
+- `||domain.com^$popup` — forsøges `http://domain.com/` tilgået fra en enhver side i webbrowseren, vil en ny fane, hvor den angivne side skal åbnes, blive lukket af denne regel.
 
-##### `$popup` modifier limitations {#popup-modifier-limitations}
+##### `$popup`-modifikatorbegrænsninger {#popup-modifier-limitations}
 
 :::caution Begrænsninger
 
-1. The `$popup` modifier works best in AdGuard Browser Extension for Chromium-based browsers and Firefox.
-1. In [AdGuard for Chrome MV3][ext-mv3] rules with the [`$popup`][popup-in-mv3] modifier would not work, so we disable converting them to declarative rules. We will try to use them only in our [TSUrlFilter][] engine and close new tabs programmatically.
-1. In AdGuard for iOS and AdGuard for Safari, `$popup` rules simply block the page right away.
-1. In AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux, the `$popup` modifier may not detect a popup in some cases and it will not be blocked. The `$popup` modifier applies the `document` content type with a special flag which is passed to a blocking page. Blocking page itself can do some checks and close the window if it is really a popup. Otherwise, page should be loaded. It can be combined with other request type modifiers, such as `$third-party`, `$strict-third-party`, `$strict-first-party`, and `$important`.
+1. Modifikatoren `$popup` fungerer bedst i AdGuard Browser Extension til Chromium-baserede webbrowsere samt Firefox.
+1. I [AdGuard til Chromium MV3][ext-mv3] ville regler med modifikatoren [`$popup`][popup-in-mv3] ikke fungere, så vi deaktiverer konvertering af dem til deklarative regler. Vi vil forsøge kun at bruge dem i vores [TSUrlFilter][]-motor og lukke nye faner programmatisk.
+1. I AdGuard til iOS og AdGuard Mini til Mac blokerer `$popup`-regler simpelthen siden omgående.
+1. I AdGuard til Windows, Mac, Android og Linux detekterer modifikatoren `$popup` muligvis ikke altid en pop op, der derfor ikke blokeres. Modifkatoren `$popup` anvender indholdstypen `document` med et særligt flag, der sendes til en blokeringsside. Blokeringssiden selv kan foretage nogle tjek og lukke vinduet, hvis det reelt er en pop op. Ellers bør siden indlæses. Det kan kombineres med andre forespørgselstypemodifikatorer, såsom `$third-part`, `$strict-third-party`, `$strict-first-party`og `$important`.
 
 :::
 
 :::info Kompatibilitet
 
-Rules with the `$popup` modifier are not supported by AdGuard Content Blocker.
+Regler med modifikatoren `$popup` understøttes ikke af AdGuard Mini til Android.
 
 :::
 
 #### **`$strict-first-party`** {#strict-first-party-modifier}
 
-Works the same as the [`$~third-party`](#third-party-modifier) modifier, but only treats the request as first-party if the referrer and origin have exactly the same hostname.
+Fungerer på samme måde som modifikatoren [`$~third-party`](#third-party-modifier), men behandler kun forespørgslen som førstepart, hvis referrer og oprindelsen har nøjagtig det samme værtsnavn.
 
-Requests without a referrer are also treated as first-party requests, and the rules with the `$strict-first-party` modifier are applied to such requests.
+Forespørgsler uden en referrer behandles også som førstepartsforespørgsler, og reglerne med modifikatoren `$strict-first-party` anvendes på sådanne forespørgsler.
 
 **Eksempler**
 
-- domain.com$strict-first-party' — this rule applies only to `domain.com`. For example, a request from `domain.com` to `https://domain.com/icon.ico` is a first-party request. A request from `sub.domain.com` to `https://domain.com/icon.ico` is treated as a third-party one (as opposed to the `$~third-party` modifier).
+- domain.com$strict-first-party' — denne regel gælder kun for `domain.com`. En forespørgsel fra f.eks. `domain.com` til `http://domain.com/icon.ico` er en førstepartsforespørgsel. En forespørgsel fra `sub.domain.com` til `http://domain.com/icon.ico` behandles som en tredjepart (i modsætning til `$~third-party`-modifikatoren).
 
 :::note
 
-You can use a shorter name (alias) instead of using the full modifier name: `$strict1p`.
+Et kortere navn (alias) kan bruges i stedet for det fulde modifikatornavn: `$strict1p`.
 
 :::
 
 :::info Kompatibilitet
 
-Rules with the `$strict-first-party` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.16 or later.
+Regler med modifikatoren `$strict-first-party` understøttes af AdGuard til Windows, Mac, Android og Linux med [CoreLibs][] fra v1.16.
 
-Requests without a referrer are matched by rules with `$strict-first-party` in AdGuard for Windows, AdGuard for Mac, and AdGuard for Android with [CoreLibs][] v1.18 or later.
+Forespørgsler uden en referrer matches af regler med `$strict-first-party` i AdGuard til Windows, Mac, Android med [CoreLibs][] fra v1.18.
 
 :::
 
 #### **`$strict-third-party`** {#strict-third-party-modifier}
 
-Works the same as the [`$third-party`](#third-party-modifier) modifier but also treats requests from the domain to its subdomains and vice versa as third-party requests.
+Fungerer på samme måde som modifikatoren [`$third-party`](#third-party-modifier), men behandler også forespørgsler fra domænet til dets underdomæner og omvendt som tredjepartsforespørgsler.
 
 **Eksempler**
 
-- `||domain.com^$strict-third-party` — this rule applies to all domains except `domain.com`. An example of a third-party request: `https://sub.domain.com/banner.jpg` (as opposed to the `$third-party` modifier).
+- `||domain.com^$strict-third-party` — denne regel gælder for alle domæner, undtagen `domain.com`. Et eksempel på en tredjepartsforespørgsel: `http://sub.domain.com/banner.jpg` (i modsætning til modifikatoren `$third-party`).
 
 :::note
 
-You can use a shorter name (alias) instead of using the full modifier name: `$strict3p`.
+Et kortere navn (alias) kan bruges i stedet for det fulde modifikatornavn: `$strict3p`.
 
 :::
 
 :::info Kompatibilitet
 
-Rules with the `$strict-third-party` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.16 or later.
+Regler med modifikatoren `$strict-third-party` understøttes af AdGuard til Windows, Mac, Android og Linux med [CoreLibs][] fra v1.16.
 
 :::
 
 #### **`$third-party`** {#third-party-modifier}
 
-A restriction on third-party and custom requests. A third-party request is a request from an external domain. For example, a request to `example.org` from `domain.com` is a third-party request.
+Restriktion af tilpassede og tredjepartsforespørgsler. Tredjepartsforespørgsel er en forespørgsel fra et eksternt domæne. F.eks. er en forespørgsel til `example.org` fra `domain.eu` en tredjepartsforespørgsel.
 
 :::note
 
-To be considered as such, a third-party request should meet one of the following conditions:
+For at blive betragtet som sådan skal en tredjepartsforespørgsel opfylde én af flg. betingelser:
 
-1. Its referrer is not a subdomain of the target domain or vice versa. For example, a request to `subdomain.example.org` from `example.org` is not a third-party request
-1. Its `Sec-Fetch-Site` header is set to `cross-site`
+1. Dens referrer er ikke et underdomæne af måldomænet eller omvendt. F.eks. er en forespørgsel til `subdomain.example.org` fra `example.org` ikke en tredjepartsforespørgsel
+1. Dens `Sec-Fetch-Site`-header er sat til `cross-site`
 
 :::
 
@@ -789,333 +790,333 @@ To be considered as such, a third-party request should meet one of the following
 
 **`$third-party`:**
 
-- `||domain.com^$third-party` — this rule applies to all domains except `domain.com` and its subdomains. The rule is never applied if there is no referrer. An example of a third-party request: `https://example.org/banner.jpg`.
+- `||domain.com^$third-part` — denne regel gælder for alle domæner, undtagen `domain.com` inkl. underdomæner. Reglen anvendes aldrig, hvis der ikke er nogen referrer. Et eksempel på en tredjepartsforespørgsel: `http://example.org/banner.jpg`.
 
-If there is a `$~third-party` modifier, the rule is only applied to requests that are not from third parties. Which means they have to be sent from the same domain or shouldn't have a referrer at all.
+Findes en `$~third-party`-modifikator, anvendes reglen kun på forespørgsler, som ikke er fra tredjeparter. Dette betyder, at de skal være sendt fra det samme domæne eller slet ingen referrer have.
 
 **`$~third-party`:**
 
-- `||domain.com$~third-party` — this rule applies only to `domain.com` and its subdomains. Example of a non third-party request: `https://sub.domain.com/icon.ico`.
+- `||domain.com$~thirdparty` — denne regel gælder udelukkende for `domain.com` inkl. underdomæner. Eksempel på en ikke-tredjepartsforespørgsel: `http://sub.domain.com/icon.ico`.
 
-Requests without a referrer are also treated as non third-party requests and the rules with the `$~third-party` modifier are applied to such requests.
+Forespørgsler uden en referrer behandles også som ikke-tredjepartsforespørgsler, og reglerne med modifikatoren `$~third-party` anvendes på sådanne forespørgsler.
 
 :::note
 
-You may use a shorter name (alias) instead of using the full modifier name: `$3p`.
+Et kortere navn (alias) kan bruges i stedet for det fulde modifikatornavn: `$3p`.
 
 :::
 
 :::info Kompatibilitet
 
-Requests without a referrer are matched by rules with `$~third-party` in AdGuard for Windows, AdGuard for Mac, and AdGuard for Android with [CoreLibs][] v1.18 or later.
+Forespørgsler uden en referrer matches af regler med `$~third-party` i AdGuard til Windows, Mac, Android med [CoreLibs][] fra v1.18.
 
 :::
 
 #### **`$to`** {#to-modifier}
 
-`$to` limits the rule scope to requests made **to** the specified domains and their subdomains. To add multiple domains to one rule, use the `|` character as a separator.
+`$to` begrænser regelomfanget til forespørgsler **til** de angivne domæner og deres underdomæner. Benyt tegnet `|` som separator, for at føje flere domæner til én regel.
 
 **Eksempler**
 
-- `/ads$to=evil.com|evil.org` blocks any request to `evil.com` or `evil.org` and their subdomains with a path matching `/ads`.
-- `/ads$to=~not.evil.com|evil.com` blocks any request to `evil.com` and its subdomains, with a path matching `/ads`, except requests to `not.evil.com` and its subdomains.
-- `/ads$to=~good.com|~good.org` blocks any request with a path matching `/ads`, except requests to `good.com` or `good.org` and their subdomains.
+- `/ads$to=evil.com|evil.org` blokerer alle forespørgseler til `evil.com` eller `evil.org` og deres underdomæner med en sti matchende `/ads`.
+- `/ads$to=~not.evil.com|evil.com` blokerer alle forespørgseler til `evil.com` og dets underdomæner, med en sti matchende `/ads`, undtagen forespørgseler til `not.evil.com` og dets underdomæner.
+- `/ads$to=~good.com|~good.org` blokerer alle forespørgseler med en sti matchende `/ads`, undtagen forespørgseler til `good.com` eller `good.org` og deres underdomæner.
 
 :::caution Restriktioner
 
-[`$denyallow`](#denyallow-modifier) cannot be used together with `$to`. It can be expressed with inverted `$to`: `$denyallow=a.com|b.com` is equivalent to `$to=~a.com|~b.com`.
+[`$denyallow`](#denyallow-modifier) kan ikke bruges sammen med `$to`. Den kan udtrykkes med inverteret `$to`: `$denyallow=a.com|b.com` svarer til `$to=~a.com|~b.com`.
 
 :::
 
 :::info Kompatibilitet
 
-Rules with the `$to` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.12 or later, and AdGuard Browser Extension with [TSUrlFilter][] v2.1.3 or later.
+Regler med modifikatoren `$to` understøttes af AdGuard til Windows, Mac, Android og Linux med [CoreLins][] fra v1.12 samt AdGuard Browser Extension med [TSUrlFilter][] fra v2.1.3.
 
 :::
 
-### Content-type modifiers {#content-type-modifiers}
+### Indholdstypemodifikatorer {#content-type-modifiers}
 
-There is a set of modifiers, which can be used to limit the rule's application area to certain type of content. These modifiers can also be combined to cover, for example, both images and scripts.
+Der er et sæt modifikatorer, som kan bruges til at begrænse reglens anvendelsesområde til en bestemt type indhold. Disse modifikatorer kan også kombineres til f.eks. at dække for både billeder og scripts.
 
 :::info Kompatibilitet
 
-There is a big difference in how AdGuard determines the content type on different platforms. For AdGuard Browser Extension, content type for every request is provided by the browser. AdGuard for Windows, Mac, and Android use the following method: first, the apps try to determine the type of the request by the `Sec-Fetch-Dest` request header or by the filename extension. If the request is not blocked at this stage, the type will be determined using the `Content-Type` header at the beginning of the server response.
+Der er stor forskel på, hvordan AdGuard bestemmer indholdstype på forskellige platforme. I AdGuard Browser Extension leveres indholdstypen for hver forespørgsel af webbrowseren. AdGuard til Windows, Mac og Android bruger flg. metode: Først forøges typen af forespørgslen bestemt via `Sec-Fetch-Dest`-forespørgsels-headeren eller via filtypen. Blokeres forespørgslen ikke på dette stadium, bestemmes typen via `Content-Type`-headeren i begyndelsen af serversvaret.
 
 :::
 
-**Examples of content-type modifiers**
+**Eksempler på indholdstypemodifikatorer**
 
-- `||example.org^$image` — corresponds to all images from `example.org`.
-- `||example.org^$script,stylesheet` — corresponds to all the scripts and styles from `example.org`.
-- `||example.org^$~image,~script,~stylesheet` — corresponds to all requests to `example.org` except for the images, scripts and styles.
+- `||example.org^$image` — modsvarer alle billeder fra `example.org`.
+- `||example.org^$script,stylesheet` — modsvarer alle scripts og typografier fra `example.org`.
+- `||example.org^$~image,~script,~stylesheet` — modsvarer alle forespørgsler til `example.org`, undtagen billeder, scripts og typografier.
 
 <!-- Please keep them sorted -->
 
-| Modifier \ Products                                          |          [CoreLibs apps][cl-apps]           | [AdGuard for Chromium][ext-chr] | [AdGuard for Chrome MV3][ext-mv3] | [AdGuard for Firefox][ext-ff] |        [AdGuard til iOS][ios-app]         |       [AdGuard til Safari][ext-saf]       | [AdGuard Content Blocker][and-cb] |
-| ------------------------------------------------------------- |:-------------------------------------------:|:-------------------------------:|:---------------------------------:|:-----------------------------:|:-----------------------------------------:|:-----------------------------------------:|:---------------------------------:|
-| [$document](#document-modifier)                               |                      ✅                      |                ✅                |                 ✅                 |               ✅               |                     ✅                     |                     ✅                     |                 ❌                 |
-| [$font](#font-modifier)                                       |                      ✅                      |                ✅                |                 ✅                 |               ✅               |                     ✅                     |                     ✅                     |                 ✅                 |
-| [$image](#image-modifier)                                     |                      ✅                      |                ✅                |                 ✅                 |               ✅               |                     ✅                     |                     ✅                     |                 ✅                 |
-| [$media](#media-modifier)                                     |                      ✅                      |                ✅                |                 ✅                 |               ✅               |                     ✅                     |                     ✅                     |                 ✅                 |
-| [$object](#object-modifier)                                   |                      ✅                      |                ✅                |                 ✅                 |               ✅               |                     ❌                     |                     ❌                     |                 ✅                 |
-| [$other](#other-modifier)                                     |                      ✅                      |                ✅                |                 ✅                 |               ✅               |                     ✅                     |                     ✅                     |                 ❌                 |
-| [$ping](#ping-modifier)                                       |    ✅ [*[1]](#ping-modifier-limitations)     |                ✅                |                 ✅                 |               ✅               |                     ❌                     |                     ❌                     |                 ✅                 |
-| [$script](#script-modifier)                                   |                      ✅                      |                ✅                |                 ✅                 |               ✅               |                     ✅                     |                     ✅                     |                 ✅                 |
-| [$stylesheet](#stylesheet-modifier)                           |                      ✅                      |                ✅                |                 ✅                 |               ✅               |                     ✅                     |                     ✅                     |                 ✅                 |
-| [$subdocument](#subdocument-modifier)                         | ✅ [*[2]](#subdocument-modifier-limitations) |                ✅                |                 ✅                 |               ✅               |                     ✅                     |                     ✅                     |                 ❌                 |
-| [$websocket](#websocket-modifier)                             |                      ✅                      |                ✅                |                 ✅                 |               ✅               | ✅ [*[3]](#websocket-modifier-limitations) | ✅ [*[3]](#websocket-modifier-limitations) |                 ❌                 |
-| [$xmlhttprequest](#xmlhttprequest-modifier)                   |                      ✅                      |                ✅                |                 ✅                 |               ✅               |                     ✅                     |                     ✅                     |                 ✅                 |
-| [$webrtc 🚫](#webrtc-modifier "removed")                       |                      ❌                      |                ❌                |                 ❌                 |               ❌               |                     ❌                     |                     ❌                     |                 ❌                 |
-| [$object-subrequest 🚫](#object-subrequest-modifier "removed") |                      ❌                      |                ❌                |                 ❌                 |               ❌               |                     ❌                     |                     ❌                     |                 ❌                 |
+| Modifikator\Produkter                                        |          [CoreLibs-apps][cl-apps]           | [AdGuard til Chromium][ext-chr] | [AdGuard til Chrome MV3][ext-mv3] | [AdGuard til Firefox][ext-ff] |        [AdGuard til iOS][ios-app]         |     [AdGuard Mini til Mac][mini-mac]      | [AdGuard Mini til Android][mini-android] |
+| ------------------------------------------------------------- |:-------------------------------------------:|:-------------------------------:|:---------------------------------:|:-----------------------------:|:-----------------------------------------:|:-----------------------------------------:|:----------------------------------------:|
+| [$document](#document-modifier)                               |                      ✅                      |                ✅                |                 ✅                 |               ✅               |                     ✅                     |                     ✅                     |                    ❌                     |
+| [$font](#font-modifier)                                       |                      ✅                      |                ✅                |                 ✅                 |               ✅               |                     ✅                     |                     ✅                     |                    ✅                     |
+| [$image](#image-modifier)                                     |                      ✅                      |                ✅                |                 ✅                 |               ✅               |                     ✅                     |                     ✅                     |                    ✅                     |
+| [$media](#media-modifier)                                     |                      ✅                      |                ✅                |                 ✅                 |               ✅               |                     ✅                     |                     ✅                     |                    ✅                     |
+| [$object](#object-modifier)                                   |                      ✅                      |                ✅                |                 ✅                 |               ✅               |                     ❌                     |                     ❌                     |                    ✅                     |
+| [$other](#other-modifier)                                     |                      ✅                      |                ✅                |                 ✅                 |               ✅               |                     ✅                     |                     ✅                     |                    ❌                     |
+| [$ping](#ping-modifier)                                       |    ✅ [*[1]](#ping-modifier-limitations)     |                ✅                |                 ✅                 |               ✅               |   ✅ [*[1]](#ping-modifier-limitations)    |   ✅ [*[1]](#ping-modifier-limitations)    |                    ✅                     |
+| [$script](#script-modifier)                                   |                      ✅                      |                ✅                |                 ✅                 |               ✅               |                     ✅                     |                     ✅                     |                    ✅                     |
+| [$stylesheet](#stylesheet-modifier)                           |                      ✅                      |                ✅                |                 ✅                 |               ✅               |                     ✅                     |                     ✅                     |                    ✅                     |
+| [$subdocument](#subdocument-modifier)                         | ✅ [*[2]](#subdocument-modifier-limitations) |                ✅                |                 ✅                 |               ✅               |                     ✅                     |                     ✅                     |                    ❌                     |
+| [$websocket](#websocket-modifier)                             |                      ✅                      |                ✅                |                 ✅                 |               ✅               | ✅ [*[3]](#websocket-modifier-limitations) | ✅ [*[3]](#websocket-modifier-limitations) |                    ❌                     |
+| [$xmlhttprequest](#xmlhttprequest-modifier)                   |                      ✅                      |                ✅                |                 ✅                 |               ✅               |                     ✅                     |                     ✅                     |                    ✅                     |
+| [$webrtc 🚫](#webrtc-modifier "fjernet")                       |                      ❌                      |                ❌                |                 ❌                 |               ❌               |                     ❌                     |                     ❌                     |                    ❌                     |
+| [$object-subrequest 🚫](#object-subrequest-modifier "fjernet") |                      ❌                      |                ❌                |                 ❌                 |               ❌               |                     ❌                     |                     ❌                     |                    ❌                     |
 
 :::note
 
-- ✅ — fully supported
-- ✅ * — supported, but reliability may vary or limitations may occur; check the modifier description for more details
-- ❌ — not supported
-- 🚫 — removed and no longer supported
+- ✅ — fuldt understøttet
+- ✅ * — understøttet, men pålideligheden kan variere, eller begrænsninger kan forekomme; tjek modifikatorbeskrivelsen for flere detaljer
+- ❌ — uunderstøttet
+- 🚫 — fjernet og ikke længere understøttet
 
 :::
 
 #### **`$document`** {#document-modifier}
 
-The rule corresponds to the main frame document requests, i.e. HTML documents that are loaded in the browser tab. It does not match iframes, there is a [`$subdocument` modifier](#subdocument-modifier) for these.
+Reglen svarer til hovedrammedokumentforespørgslerne, dvs. HTML-dokumenter indlæst på webbrowserfanen. Den matcher ikke iframes, der er en [`$subdocument`-modifikator](#subdocument-modifier) til disse.
 
-By default, AdGuard does not block the requests that are loaded in the browser tab (e.g. "main frame bypass"). The idea is not to prevent pages from loading as the user clearly indicated that they want this page to be loaded. However, if the `$document` modifier is specified explicitly, AdGuard does not use that logic and prevents the page load. Instead, it responds with a "blocking page".
+Som standard blokerer AdGuard ikke de forespørgsler, som indlæses på webbrowserfanen (f.eks. "main frame bypass"). Tanken er ikke at forhindre sideindlæsninger, når brugeren tydeligt har angivet, at en side skal indlæses. Er `$document`-modifikatoren angivet eksplicit, bruger AdGuard dog ikke denne logik og forhindrer sideindlæsningen. I stedet svarer den med en "blokeringsside".
 
-If this modifier is used with an exclusion rule (`@@`), it completely disables blocking on corresponding pages. It is equivalent to using `$elemhide`, `$content`, `$urlblock`, `$jsinject`, `$extension` modifiers simultaneously.
+Bruges modifikatoren med en undtagelsesregel (`@@`), deaktiverer den fuldstændig blokering på modsvarende sider. Det svarer til brug af modifikatorerne `$elemhide`, `$content`, `$urlblock`, `$jsinject` og `$extension` samtidigt.
 
 **Eksempler**
 
-- `@@||example.com^$document` completely disables filtering on all pages at `example.com` and all subdomains.
+- `@@||example.com^$document` deaktiverer helt filtrering på alle sider på `example.com` inkl. underdomæner.
 
-- `||example.com^$document` blocks HTML document request to `example.com` with a blocking page.
-- `||example.com^$document,redirect=noopframe` redirects HTML document request to `example.com` to an empty html document.
-- `||example.com^$document,removeparam=test` removes `test` query parameter from HTML document request to `example.com`.
-- `||example.com^$document,replace=/test1/test2/` replaces `test1` with `test2` in HTML document request to `example.com`.
+- `||example.com^$document` blokerer HTML-dokumentforespørgsler til `example.com` med en blokeringsside.
+- `||example.com^$document,redirect=noopframe` omdirigerer HTML-dokumentforespørgsler til `example.com` til et tomt HTML-dokument.
+- `||example.com^$document,removeparam=test` fjerner forespørgselsparameteren `test` fra HTML-dokumentforespørgsler til `example.com`.
+- `||example.com^$document,replace=/test1/test2/` erstatter `test1` med `test2` i HTML-dokumentforespørgsler til `example.com`.
 
 :::note
 
-You may use a shorter name (alias) instead of using the full modifier name: `$doc`.
+Et kortere navn (alias) kan bruges i stedet for det fulde modifikatornavn: `$doc`.
 
 :::
 
 #### **`$font`** {#font-modifier}
 
-The rule corresponds to requests for fonts, e.g. `.woff` filename extension.
+Reglen modsvarer forespørgsler om skrifttyper, f.eks. `.woff`-filtypenavnet.
 
 #### **`$image`** {#image-modifier}
 
-The rule corresponds to images requests.
+Reglen modsvarer billedforespørgsler.
 
 #### **`$media`** {#media-modifier}
 
-The rule corresponds to requests for media files — music and video, e.g. `.mp4` files.
+Reglen modsvarer mediefilforespørgsler — musik og video, såsom `.mp4`-filer.
 
 #### **`$object`** {#object-modifier}
 
-The rule corresponds to browser plugins resources, e.g. Java or Flash.
+Reglen modsvarer webbrowser-plugins ressourcer, såsom. Java eller Flash.
 
 :::info Kompatibilitet
 
-Rules with `$object` modifier are not supported by AdGuard for Safari and AdGuard for iOS.
+Regler med modifikatoren `$object` understøttes ikke af AdGuard Mini til Mac og AdGuard til iOS.
 
 :::
 
 #### **`$other`** {#other-modifier}
 
-The rule applies to requests for which the type has not been determined or does not match the types listed above.
+Reglen gælder for forespørgsler, som ikke er typebestemte eller ikke matcher ovenfor anførte typer.
 
 #### **`$ping`** {#ping-modifier}
 
-The rule corresponds to requests caused by either `navigator.sendBeacon()` or the `ping` attribute on links.
+Reglen modsvarer forespørgsler udløst af enten `navigator.sendBeacon()` eller `ping`-attributten på links.
 
-##### `$ping` modifier limitations {#ping-modifier-limitations}
+##### `$ping`-modifikatorbegrænsninger {#ping-modifier-limitations}
 
 :::caution Begrænsninger
 
-AdGuard for Windows, Mac, and Android often cannot accurately detect `navigator.sendBeacon()`. Using `$ping` is not recommended in the filter lists that are supposed to be used by CoreLibs-based AdGuard products.
+AdGuard til Windows, Mac og Android kan ofte ikke detektere `navigator.sendBeacon()` præcist. Det anbefales ikke at bruge `$ping` i de filterlister, som skal bruges af CoreLibs-baserede AdGuard-produkter.
 
 :::
 
-:::info Kompatibilitet
+:::caution Kompatibilitet
 
-Rules with `$ping` modifier are not supported by AdGuard for Safari and AdGuard for iOS.
+Regler med `$ping` (herunder `$~ping`) understøttes af AdGuard til iOS og AdGuard Mini til Mac. Fra iOS 14 og macOS Big Sur (version 11) knytter SafariConverterLib denne modifikator til Safaris indbyggede ping-ressourcetype. I ældre versioner af Safari betragtes sådanne regler som ugyldige og kasseres. For yderligere detaljer, se [afsnittet SafariConverterLib](#safari-converter-lib).
 
 :::
 
 #### **`$script`** {#script-modifier}
 
-The rule corresponds to script requests, e.g. JavaScript, VBScript.
+Reglen modsvarer script-forespørgsler, f.eks. javascript, vbscript.
 
 #### **`$stylesheet`** {#stylesheet-modifier}
 
-The rule corresponds to CSS files requests.
+Reglen modsvarer CSS-filforespørgsler.
 
 :::note
 
-You may use a shorter name (alias) instead of using the full modifier name: `$css`.
+Et kortere navn (alias) kan bruges i stedet for det fulde modifikatornavn: `$css`.
 
 :::
 
 #### **`$subdocument`** {#subdocument-modifier}
 
-The rule corresponds to requests for built-in pages — HTML tags `frame` and `iframe`.
+Reglen modsvarer forespørgsler om indlejrede sider — HTML-tags `frame` og `iframe`.
 
 **Eksempler**
 
-- `||example.com^$subdocument` blocks built-in page requests (`frame` and `iframe`) to `example.com` and all its subdomains anywhere.
-- `||example.com^$subdocument,domain=domain.com` blocks built-in page requests (`frame` и `iframe`) to `example.com` (and its subdomains) from `domain.com` and all its subdomains.
+- `||example.com^$subdocument` blokerer indlejrede sideforespørgsels-(`frame` og -`iframe`) til `example.com` inkl. underdomæner overalt.
+- `||example.com^$subdocument,domain=domain.com` blokerer indlejrede sideforespørgsels-(`frame` и -`iframe`) til `example.com` (inkl. underdomæner) fra `domain.com` inkl. underdomæner.
 
 :::note
 
-You may use a shorter name (alias) instead of using the full modifier name: `$frame`.
+Et kortere navn (alias) kan bruges i stedet for det fulde modifikatornavn: `$frame`.
 
 :::
 
-##### `$subdocument` modifier limitations {#subdocument-modifier-limitations}
+##### `$subdocument`-modifikatorbegrænsninger {#subdocument-modifier-limitations}
 
 :::caution Begrænsninger
 
-In AdGuard for Windows, Mac, and Android subdocuments are being detected by the [Sec-Fetch-Dest header][] if it is present. Otherwise, some main pages may be treated as subdocuments.
+I AdGuard til Windows, Mac og Android registreres underdokumenter af [Sec-Fetch-Dest-headeren][], hvis den er til stede. Ellers kan nogle hovedsider blive behandlet som underdokumenter.
 
 :::
 
 :::info Kompatibilitet
 
-Rules with `$subdocument` modifier are not supported by AdGuard Content Blocker.
+Regler med modifikatoren `$subdocument` understøttes ikke af AdGuard Mini til Android.
 
 :::
 
 #### **`$websocket`** {#websocket-modifier}
 
-The rule applies only to WebSocket connections.
+Reglen gælder kun for WebSocket-forbindelser.
 
-##### `$websocket` modifier limitations {#websocket-modifier-limitations}
+##### `$websocket`-modifikatorbegrænsninger {#websocket-modifier-limitations}
 
 :::caution Begrænsninger
 
-For AdGuard for Safari and AdGuard for iOS, it is supported on devices with macOS Monterey (version 12) and iOS 16 or higher respectively.
+For AdGuard til Safari og iOS understøttes den på enheder med hhv. macOS Monterey (version 12) og fra og med iOS 16.
 
 :::
 
 :::info Kompatibilitet
 
-`$websocket` modifier is supported in all AdGuard products except AdGuard Content Blocker.
+`$websocket`-modifikatoren understøttes i alle AdGuard-produkter undtagen AdGuard Mini til Android.
 
 :::
 
 #### **`$xmlhttprequest`** {#xmlhttprequest-modifier}
 
-The rule applies only to ajax requests (requests sent via the JavaScript object `XMLHttpRequest`).
+Reglen gælder kun ajax-forespørgsler (forespørgsler sendt via javascript-objektet `XMLHttpRequest`).
 
 :::note
 
-You may use a shorter name (alias) instead of using the full modifier name: `$xhr`.
+Et kortere navn (alias) kan bruges i stedet for det fulde modifikatornavn: `$xhr`.
 
 :::
 
 :::info Kompatibilitet
 
-AdGuard for Windows, Mac, Android when filtering older browsers cannot accurately detect this type and sometimes detects it as [`$other`](#other-modifier) or [`$script`](#script-modifier). They can only reliably detect this content type when filtering modern browsers that support [Fetch metadata request headers](https://developer.mozilla.org/en-US/docs/Glossary/Fetch_metadata_request_header).
+AdGuard til Windows, Mac og Android kan ved filtrering af ældre webbrowsere ikke detektere denne type præcist, men detekterer den nogle gange som [`$other`](#other-modifier) eller [`$script`](#script-modifier). De kan kun detektere denne indholdstype pålideligt, når de filtrerer moderne webbrowsere, som understøtter [Fetch metadata request-headere](https://developer.mozilla.org/en-US/docs/Glossary/Fetch_metadata_request_header).
 
 :::
 
-#### **`$object-subrequest` (removed)** {#object-subrequest-modifier}
+#### **`$object-subrequest` (fjernet)** {#object-subrequest-modifier}
 
-:::danger Removal notice
+:::danger – Meddelelse om fjernelse
 
-`$object-subrequest` modifier is removed and is no longer supported. Rules with it are considered as invalid. The rule corresponds to requests by browser plugins (it is usually Flash).
-
-:::
-
-#### **`$webrtc` (removed)** {#webrtc-modifier}
-
-:::danger Removal notice
-
-This modifier is removed and is no longer supported. Rules with it are considered as invalid. If you need to suppress WebRTC, consider using the `nowebrtc` [scriptlet](#scriptlets).
+Modifikatoren `$object-subrequest` er fjernet og dermed uunderstøttet. Regler, som bruger den, anses som ugyldige. Reglen modsvarer forespørgsler fra webbrowser-plugins (hvilket normalt er Flash).
 
 :::
 
-The rule applies only to WebRTC connections.
+#### **`$webrtc` (fjernet)** {#webrtc-modifier}
+
+:::danger – Meddelelse om fjernelse
+
+Denne modifikator er fjernet og dermed uunderstøttet. Regler, som bruger den, anses som ugyldige. Ved behov for at undertrykke WebRTC, kan brug af `nowebrtc` [scriptlet](#scriptlets) overvejes.
+
+:::
+
+Reglen gælder kun for WebSocket-forbindelser.
 
 **Eksempler**
 
-- `||example.com^$webrtc,domain=example.org` blocks webRTC connections to `example.com` from `example.org`.
-- `@@*$webrtc,domain=example.org` disables the RTC wrapper for `example.org`.
+- `||example.com^$webrtc,domain=example.org` blokerer webRTC-forbindelser til `example.com` fra `example.org`.
+- `@@*$webrtc,domain=example.org` deaktiverer RTC-indpakningen for `example.org`.
 
-### Exception rules modifiers {#exception-modifiers}
+### Undtagelsesregelmodifikatorer {#exception-modifiers}
 
-Exception rules disable the other basic rules for the addresses to which they correspond. They begin with a `@@` mark. All the basic modifiers listed above can be applied to them and they also have a few special modifiers.
+Undtagelsesregler deaktiverer de øvrige basisregler for deres modsvarende adresser. De begynder med et `@@`-dobbelttegn. Alle ovenfor nævnte basismodifikatorer kan anvendes på dem, og de har også et par særlige modifikatorer.
 
-:::note Visual representation
+:::note Visuel repræsentation
 
-We recommend to get acquainted with [the Adblock Plus filter cheatsheet](https://adblockplus.org/filter-cheatsheet#blocking), for better understanding of how exception rules should be made.
+Vi anbefaler også, at man sætter sig ind i [Adblock Plus filter-cheatsheet](https://adblockplus.org/filter-cheatsheet#blocking) for bedre at forstå, hvordan sådanne regler bør udarbejdes.
 
 :::
 
 <!-- Please keep them sorted -->
 
-| Modifier \ Products                    | [CoreLibs apps][cl-apps] | [AdGuard for Chromium][ext-chr] |    [AdGuard for Chrome MV3][ext-mv3]     | [AdGuard for Firefox][ext-ff] |          [AdGuard til iOS][ios-app]          |        [AdGuard til Safari][ext-saf]         | [AdGuard Content Blocker][and-cb] |
-| --------------------------------------- |:------------------------:|:-------------------------------:|:----------------------------------------:|:-----------------------------:|:--------------------------------------------:|:--------------------------------------------:|:---------------------------------:|
-| [$content](#content-modifier)           |            ✅             |                ❌                |                    ❌                     |               ✅               |                      ❌                       |                      ❌                       |                 ❌                 |
-| [$elemhide](#elemhide-modifier)         |            ✅             |                ✅                |                    ✅                     |               ✅               |                      ✅                       |                      ✅                       |                 ✅                 |
-| [$extension](#extension-modifier)       |            ✅             |                ❌                |                    ❌                     |               ❌               |                      ❌                       |                      ❌                       |                 ❌                 |
-| [$jsinject](#jsinject-modifier)         |            ✅             |                ✅                | ✅ [*[1]](#jsinject-modifier-limitations) |               ✅               |                      ✅                       |                      ✅                       |                 ❌                 |
-| [$stealth](#stealth-modifier)           |            ✅             |                ✅                |                    ❌                     |               ✅               |                      ❌                       |                      ❌                       |                 ❌                 |
-| [$urlblock](#urlblock-modifier)         |            ✅             |                ✅                |                    ❌                     |               ✅               |   ✅ [*[2]](#urlblock-modifier-limitations)   |   ✅ [*[2]](#urlblock-modifier-limitations)   |                 ❌                 |
-| [$genericblock](#genericblock-modifier) |            ✅             |                ✅                |                    ✅                     |               ✅               | ✅ [*[3]](#genericblock-modifier-limitations) | ✅ [*[3]](#genericblock-modifier-limitations) |                 ❌                 |
-| [$generichide](#generichide-modifier)   |            ✅             |                ✅                |                    ✅                     |               ✅               |                      ✅                       |                      ✅                       |                 ✅                 |
-| [$specifichide](#specifichide-modifier) |            ✅             |                ✅                |                    ✅                     |               ✅               |                      ❌                       |                      ❌                       |                 ❌                 |
+| Modifikator\Produkter                  | [CoreLibs-apps][cl-apps] | [AdGuard til Chromium][ext-chr] |    [AdGuard til Chrome MV3][ext-mv3]     | [AdGuard til Firefox][ext-ff] |          [AdGuard til iOS][ios-app]          |       [AdGuard Mini til Mac][mini-mac]       | [AdGuard Mini til Android][mini-android] |
+| --------------------------------------- |:------------------------:|:-------------------------------:|:----------------------------------------:|:-----------------------------:|:--------------------------------------------:|:--------------------------------------------:|:----------------------------------------:|
+| [$content](#content-modifier)           |            ✅             |                ❌                |                    ❌                     |               ✅               |                      ❌                       |                      ❌                       |                    ❌                     |
+| [$elemhide](#elemhide-modifier)         |            ✅             |                ✅                |                    ✅                     |               ✅               |                      ✅                       |                      ✅                       |                    ✅                     |
+| [$extension](#extension-modifier)       |            ✅             |                ❌                |                    ❌                     |               ❌               |                      ❌                       |                      ❌                       |                    ❌                     |
+| [$jsinject](#jsinject-modifier)         |            ✅             |                ✅                | ✅ [*[1]](#jsinject-modifier-limitations) |               ✅               |                      ✅                       |                      ✅                       |                    ❌                     |
+| [$stealth](#stealth-modifier)           |            ✅             |                ✅                | ✅ [*[2]](#stealth-modifier-limitations)  |               ✅               |                      ❌                       |                      ❌                       |                    ❌                     |
+| [$urlblock](#urlblock-modifier)         |            ✅             |                ✅                |                    ❌                     |               ✅               |   ✅ [*[3]](#urlblock-modifier-limitations)   |   ✅ [*[3]](#urlblock-modifier-limitations)   |                    ❌                     |
+| [$genericblock](#genericblock-modifier) |            ✅             |                ✅                |                    ✅                     |               ✅               | ✅ [*[4]](#genericblock-modifier-limitations) | ✅ [*[4]](#genericblock-modifier-limitations) |                    ❌                     |
+| [$generichide](#generichide-modifier)   |            ✅             |                ✅                |                    ✅                     |               ✅               |                      ✅                       |                      ✅                       |                    ✅                     |
+| [$specifichide](#specifichide-modifier) |            ✅             |                ✅                |                    ✅                     |               ✅               |                      ❌                       |                      ❌                       |                    ❌                     |
 
 :::note
 
-- ✅ — fully supported
-- ✅ * — supported, but reliability may vary or limitations may occur; check the modifier description for more details
-- ❌ — not supported
+- ✅ — fuldt understøttet
+- ✅ * — understøttet, men pålideligheden kan variere, eller begrænsninger kan forekomme; tjek modifikatorbeskrivelsen for flere detaljer
+- ❌ — uunderstøttet
 
 :::
 
 :::info
 
-By default, without specifying additional content type modifiers, exception rule modifiers override other basic rules only for main frame document requests (see [`$document`](#document-modifier) for more information about main frame document).
+Som standard, uden at angive yderligere indholdstypemodifikatorer, tilsidesætter undtagelsesregelmodifikatorer andre basisregler kun for hovedrammedokumentforespørgsler (se [`$document`](#document-modifier) for yderligere oplysninger om hovedrammedokument).
 
 F.eks.:
 
-- The website `example.com` contains an `iframe` pointing to `example1.com`.
-- The rule `#%#//console.log('test')` is applied.
+- Webstedet `example.com` indeholder en `iframe` pegende på `example1.com`.
+- Reglen `#%#//console.log('test')` anvendes.
 
-In this case, the log will appear twice in the console: once for the main frame document and once for `iframe`.
+I dette tilfælde vil loggen vises to gange i konsollen: Én gang for hovedrammedokumentet og én gang for `iframe`.
 
-If you add the `@@||example.com^$jsinject` rule, the log will appear only once for `iframe`.
+Tilføjes reglen `@@||example.com^$jsinject`, vises loggen kun én gang for `iframe`.
 
 :::
 
 #### **`$content`** {#content-modifier}
 
-Disables [HTML filtering](#html-filtering-rules), [`$hls`](#hls-modifier), [`$replace`](#replace-modifier), and [`$jsonprune`](#jsonprune-modifier) rules on the pages that match the rule.
+Deaktiverer [HTML-filtrering](#html-filtering-rules), [`$hls`](#hls-modifier), [`$replace`](#replace-modifier) og [`$jsonprune`](#jsonprune-modifier) regler på sider matchende reglen.
 
 **Eksempler**
 
-- `@@||example.com^$content` disables all content modifying rules on pages at `example.com` and all its subdomains.
+- `@@||example.com^$content` deaktiverer alle indholdsmodifikationsregler på sider på `example.com` inkl. underdomæner.
 
 #### **`$elemhide`** {#elemhide-modifier}
 
-Disables any [cosmetic rules](#cosmetic-rules) on the pages matching the rule.
+Deaktiverer alle [kosmetiske regler](#cosmetic-rules) på sider matchende reglen.
 
 **Eksempler**
 
-- `@@||example.com^$elemhide` disables all cosmetic rules on pages at `example.com` and all subdomains.
+- `@@||example.com^$elemhide` deaktiverer alle kosmetikregler på sider på `example.com` inkl. underdomæner.
 
 :::note
 
-You may use a shorter name (alias) instead of using the full modifier name: `$ehide`.
+Et kortere navn (alias) kan bruges i stedet for det fulde modifikatornavn: `$ehide`.
 
 :::
 
 #### **`$extension`** {#extension-modifier}
 
-Disables specific userscripts or all userscripts for a given domain.
+Deaktiverer bestemte eller alle userscripts for et givet domæne.
 
 **Syntaks**
 
@@ -1123,153 +1124,172 @@ Disables specific userscripts or all userscripts for a given domain.
 $extension[="userscript_name1"[|"userscript_name2"[|"userscript_name3"[...]]]]
 ```
 
-`userscript_name(i)` stands for a specific userscript name to be disabled by the modifier. The modifier can contain any number of userscript names or none. In the latter case the modifier disables all the userscripts.
+`userscript_name(i)` angiver et bestemt userscript-navn, der skal deaktiveres af modifikatoren. Modifikatoren kan indeholde et vilkårligt antal userscript-navne eller ingen overhovedet. I sidstnævnte tilfælde deaktiverer modifikationen alle userscripts.
 
-Userscript names usually contain spaces or other special characters, which is why you should enclose the name in quotes. Both single (`'`) and double (`"`) ASCII quotes are supported. Multiple userscript names should be separated with a pipe (`|`). However, if a userscript name is a single word without any special characters, it can be used without quotes.
+Userscript-navne indeholder normalt mellemrum eller andre specialtegn, hvorfor navnet bør omkranses af anførselstegn. Både enkelte (`'`) og dobbelte (`"`) ASCII-anførselstegn understøttes. Flere brugerscript-navne skal adskilles med pipe-tegnet (`|`). Er et userscript-navn et enkelt ord uden specialtegn, kan det dog benyttes uden anførselstegn.
 
-You can also exclude a userscript by adding a `~` character before it. In this case, the userscript will not be disabled by the modifier.
+Et userscript kan også undtages med et foranstillet `~`-tegn. I så tilfælde deaktiveres userscriptet ikke af modifikatoren.
 
 ```adblock
-$extension=~"userscript name"
+$extension=~"userscript-navn"
 ```
 
 :::note
 
-When excluding a userscript, you must place `~` outside the quotes.
+Undtages et userscript skal tegnet `~` placeres udenfor anførselstegnene.
 
 :::
 
-If a userscript's name includes quotes (`"`), commas (`,`), or pipes (`|`), they must be escaped with a backslash (`\`).
+Indeholder et usererscript-navn anførselstegn (`"`), kommaer (`,`) eller pipes (`|`), skal disse escapes med en omvendt skråstreg (`\`).
 
 ```adblock
-$extension="userscript name\, with \"quote\""
+$extension="userscript-navn \, med \"anførselstegn\""
 ```
 
 **Eksempler**
 
-- `@@||example.com^$extension="AdGuard Assistant"` disables the `AdGuard Assistant` userscript on `example.com` website.
-- `@@||example.com^$extension=MyUserscript` disables the `MyUserscript` userscript on `example.com` website.
-- `@@||example.com^$extension='AdGuard Assistant'|'AdGuard Popup Blocker'` disables both `AdGuard Assistant` and `AdGuard Popup Blocker` userscripts on `example.com` website.
-- `@@||example.com^$extension=~"AdGuard Assistant"` disables all user scripts on `example.com` website, except `AdGuard Assistant`.
-- `@@||example.com^$extension=~"AdGuard Assistant"|~"AdGuard Popup Blocker"` disables all user scripts on `example.com` website, except `AdGuard Assistant` and `AdGuard Popup Blocker`.
-- `@@||example.com^$extension` no userscript will work on webpages on `example.com`.
-- `@@||example.com^$extension="AdGuard \"Assistant\""` disables the `AdGuard "Assistant"` userscript on `example.com` website.
+- `@@||example.com^$extension="AdGuard Assistent"` deaktiverer `AdGuard Assistent`-userscriptet på webstedet `example.com`.
+- `@@||example.com^$extension=MitUserscript` deaktiverer userscriptet `MitUserscript` på webstedet `example.com`.
+- `@@||example.com^$extension='AdGuard Assistent'|'AdGuard Popup Blocker'` deaktiverer både `AdGuard Assistent` og `AdGuard Popup Blocker` userscripts på webstedet `example.com`.
+- `@@||example.com^$extension=~"AdGuard Assistent"` deaktiverer ikke `AdGuard Assistent`-userscriptet, men alle øvrige, på webstedet `example.com`.
+- `@@||example.com^$extension=~"AdGuard Assistent"|~"AdGuard Popup Blocker"` deaktiverer ikke `AdGuard Assistent` og `AdGuard Popup Blocker` userscripts, men alle øvrige, på webstedet `example.com`.
+- `@@||example.com^$extension` ingen userscripts vil fungere på `example.com`.
+- `@@||example.com^$extension="AdGuard \"Assistent\""` deaktiverer `AdGuard "Assistent"`-userscriptet på webstedet `example.com`.
 
 :::info Kompatibilitet
 
-- Only AdGuard for Windows, Mac, Android are technically capable of using rules with `$extension` modifier.
-- Rules with `$extension` modifier with specific userscript name are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.13 or later.
+- Kun AdGuard til Windows/Mac/Android er teknisk i stand til at anvende regler med modifikatoren `$extension`.
+- Regler med modifikatoren `$extension` med et bestemt userscript-navn understøttes af AdGuard til Windows, Mac, Android og Linux med [CoreLibs][] fra v1.13.
 
 :::
 
 #### **`$jsinject`** {#jsinject-modifier}
 
-Forbids adding of JavaScript code to the page. You can read about scriptlets and javascript rules further.
+Forbyder tilføjelse af javascript-kode på siden. Der kan læses mere om scriptlets og javascript-regler.
 
 **Eksempler**
 
-- `@@||example.com^$jsinject` disables javascript on pages at `example.com` and all subdomains.
+- `@@||example.com^$jsinject` deaktiverer javascript på sider på `example.com` inkl. underdomæner.
 
-##### `$jsinject` modifier limitations {#jsinject-modifier-limitations}
+##### `$jsinject`-modifikatorbegrænsninger {#jsinject-modifier-limitations}
 
-:::info Limitations
+:::caution Begrænsninger
 
-Rules with the [`$jsinject`][jsinject-in-mv3] modifier cannot be converted to DNR in [AdGuard for Chrome MV3][ext-mv3]. We only use them in the [TSUrlFilter][] engine to disable some cosmetic rules.
+Regler med modifikatoren [`$jsinject`][jsinject-in-mv3] kan ikke konverteres til DNR i [AdGuard til Chromium MV3][ext-mv3]. Vi bruger dem kun i [TSUrlFilter][]-motoren for at deaktivere visse kosmetiske regler.
 
 :::
 
 :::info Kompatibilitet
 
-The `$jsinject` modifier is not supported by AdGuard for Chrome MV3 ([yet][jsinject-in-mv3]) and AdGuard Content Blocker.
+Modifikatoren `$jsinject` understøttes ikke af AdGuard til Chromium MV3 ([endnu][jsinject-in-mv3]) samt AdGuard Mini til Android.
 
 :::
 
 #### **`$stealth`** {#stealth-modifier}
 
-Disables the Tracking protection (formerly Stealth Mode) module for all corresponding pages and requests.
+Deaktiverer Sporingsbeskyttelsesmodul (tidligere Stealth Mode) for alle korresponderende sider og forespørgsler.
 
 **Syntaks**
 
 ```text
-$stealth [= opt1 [| opt2 [| opt3 [...]]]]
+$stealth [= mulighed1 [| mulighed2 [| mulighed3 [...]]]]
 ```
 
-`opt(i)` stand for certain Tracking protection options disabled by the modifier. The modifier can contain any number of specific options (see below) or none. In the latter case the modifier disables all the Tracking protection features.
+`opt(i)` står for visse Sporingsbeskyttelsesindstillinger deaktiveret af modifikatoren. Modifikatoren kan indeholde et vilkårligt antal muligheder (se nedenfor) eller ingen. I sidstnævnte tilfælde deaktiverer modifikationen alle funktionerne i Sporingsbeskyttelse.
 
-The list of the available modifier options:
+Liste over tilgængelige modifikatormuligheder:
 
-- `searchqueries` disables [**Hide your search queries**](../../stealth-mode#searchqueries) option
-- `donottrack` disables [**Ask websites not to track you**](../../stealth-mode#donottrack) option
-- `3p-cookie` disables [**Self-destructing third-party cookies**](../../stealth-mode#3p-cookie) option
-- `1p-cookie` disables [**Self-destructing first-party cookies**](../../stealth-mode#1p-cookie) option
-- `3p-cache` disables [**Disable cache for third-party requests**](../../stealth-mode#3p-cache) option
-- `3p-auth` disables [**Block third-party Authorization header**](../../stealth-mode#3p-auth) option
-- `webrtc` disables [**Block WebRTC**](../../stealth-mode#webrtc) option
-- `push` disables [**Block Push API**](../../stealth-mode#push) option
-- `location` disables [**Block Location API**](../../stealth-mode#location) option
-- `flash` disables [**Block Flash**](../../stealth-mode#flash) option
-- `java` disables [**Block Java**](../../stealth-mode#java) option
-- `referrer` disables [**Hide Referer from third parties**](../../stealth-mode#miscellaneous) option
-- `useragent` disables [**Hide your User-Agent**](../../stealth-mode#useragent) option
-- `ip` disables [**Hide your IP address**](../../stealth-mode#ip) option
-- `xclientdata` disables [**Remove X-Client-Data header from HTTP requests**](../../stealth-mode#xclientdata) option
-- `dpi` disables [**Protect from DPI**](../../stealth-mode#dpi) option
+- `fingerprinting` slår indstillingen [**Blokér fingerprinting**](../../stealth-mode#fingerprinting) fra
+- `searchqueries` deaktiverer indstillingen [**Skjul søgeforespørgsler**](../../stealth-mode#searchqueries)
+- `donottrack` deaktiverer indstillingen [**Bed websteder om at undlade sporing**](../../stealth-mode#donottrack)
+- `3p-cookie` deaktiverer indstillingen [**Selvdestruerende tredjepartscookies**](../../stealth-mode#3p-cookie)
+- `1p-cookie` deaktiverer indstillingen [**Selvdestruerende førstepartscookies**](../../stealth-mode#1p-cookie)
+- `3p-cache` deaktiverer muligheden [**Deaktivér cache for tredjepartsforespørgsler**](../../stealth-mode#3p-cache)
+- `3p-auth` deaktiverer muligheden [**Blokér tredjeparts Godkendelses-header**](../../stealth-mode#3p-auth)
+- `webrtc` deaktiverer muligheden [**Blokér WebRTC**](../../stealth-mode#webrtc)
+- `push` deaktiverer muligheden [**Blokér Push API**](../../stealth-mode#push)
+- `location` deaktiverer muligheden [**Blokér Placerings-API**](../../stealth-mode#location)
+- `flash` deaktiverer muligheden [**Blokér Flash**](../../stealth-mode#flash)
+- `java` deaktiverer muligheden [**Blokér Java**](../../stealth-mode#java)
+- `referrer` deaktiverer muligheden [**Skjul referrer fra tredjeparter**](../../stealth-mode#miscellaneous)
+- `useragent` deaktiverer muligheden [**Skjul BrugerAgent**](../../stealth-mode#useragent)
+- `ip` deaktiverer muligheden [**Skjul egen IP-adresse**](../../stealth-mode#ip)
+- `xclientdata` deaktiverer muligheden [**Fjern X-Client-Data-header fra HTTP-forespørgsler**](../../stealth-mode#xclientdata)
+- `dpi` deaktiverer muligheden [**Beskyt mod DPI**](../../stealth-mode#dpi)
 
 **Eksempler**
 
-- `@@||example.com^$stealth` disables Tracking protection for `example.com` (and subdomains) requests, except for blocking cookies and hiding tracking parameters (see below).
-- `@@||domain.com^$script,stealth,domain=example.com` disables Tracking protection only for script requests to `domain.com` (and its subdomains) on `example.com` and all its subdomains.
-- `@@||example.com^$stealth=3p-cookie|dpi` disables blocking third-party cookies and DPI fooling measures for `example.com`.
+- `@@||example.com^$stealth` deaktiverer Sporingsbeskyttelse for `example.com`-forespørgsler (inkl. underdomæner), bortset fra at blokere cookies og skjule sporingsparametre (se nedenfor).
+- `@@||domain.com^$script,stealth,domain=example.com` deaktiverer på `example.com`, inkl. underdomæner, kun Sporingsbeskyttelse for script-forespørgsler til `domain.com` (inkl. underdomæner).
+- `@@||example.com^$stealth=3p-cookie|dpi` deaktiverer blokering af tredjepartscookies og DPI-snydeforanstaltninger for `example.com`.
+- `@@||example.com^$stealth=fingerprinting` slår fingerprinting-beskyttelse fra for `example.com` (inkl. underdomæner). Øvrige funktioner i Sporingsbeskyttelse fungerer fortsat.
 
 :::note
 
-Blocking cookies and removing tracking parameters is achieved by using rules with the [`$cookie`](#cookie-modifier), [`$urltransform`](#urltransform-modifier) and [`$removeparam`](#removeparam-modifier) modifiers. Exception rules that contain only the `$stealth` modifier will not do these things. If you want to completely disable all Tracking protection features for a given domain, you must include all three modifiers: `@@||example.org^$stealth,removeparam,cookie`.
+Cookieblokering og fjernelse af sporingsparametre opnås ved brug af regler med modifikatorerne [`$cookie`](#cookie-modifier), [`$urltransform`](#urltransform-modifier) og [`$removeparam`](#removeparam-modifier). Undtagelsesregler kun med modifikatoren `$stealth` vil ikke gøre disse ting. Ønskes alle Sporingsbeskyttelsesfunktioner helt deaktiveret for et givet domæne, tilføj alle tre separate undtagelsesregler:
+
+- `@@||example.org^$stealth`
+- `@@||example.org^$removeparam`
+- `@@||example.org^$cookie`
+
+Disse modifikatorer kan ikke kombineres i én regel: `@@||example.org^$stealth,removeparam,cookie` vil ikke fungere.
+
+:::
+
+##### `$stealth` modifikatorbegrænsninger {#stealth-modifier-limitations}
+
+:::caution Begrænsninger
+
+- I [AdGuard til Chromium MV3][ext-mv3], påvirker `$stealth`-regler kun *Blokér fingerprinting*: `@@||example.com^$stealth` og `@@||example.com^$stealth=fingerprinting` deaktiverer den, og øvrige indstillinger vil være uden effekt.
+- I AdGuard Browser Extension deaktiveres *Blokér fingerprinting* af hvidlisten og af regler på formen `@@||example.com^` med `$stealth`, `$stealth=fingerprinting` eller `$document`. Valgmuligheden `fingerprinting` kan kombineres med andre valgmuligheder, og reglen kan indeholde `$important`. Regler med stier, jokertegn, regulære udtryk eller andre modifikatorer, såsom `$domain` eller `$third-party`, deaktiverer det ikke.
+- For *Blokér fingerprinting* tjekkes en `$stealth`-regel mod adressen på hver side og ramme. `@@||example.com^$stealth=fingerprinting` deaktiverer *Blokér fingerprinting* på `example.com`, inkl. underdomæner, herunder `example.com`-rammer på andre websteder. Rammer fra andre websteder på `example.com` forbliver beskyttet. Reglen `@@||example.com^$document` og hvidlisten deaktiverer *Blokér fingerprinting* på `example.com`-sider, inkl. rammer fra andre websteder, men ikke i `example.com`-rammer på andre websteder. I Firefox kan nogle rammer fra andre websteder forblive beskyttede, se [Sporingsbeskyttelse i AdGuard Browser Extension](/adguard-browser-extension/features/stealth-mode#fingerprinting).
 
 :::
 
 :::caution Restriktioner
 
-- Modifier options must be lowercase, i.e. `$stealth=DPI` will be rejected.
-- Modifier options cannot be negated, i.e. `$stealth=~3p-cookie` will be rejected.
-- AdGuard Browser Extension supports only `searchqueries`, `donottrack`, `referrer`, `xclientdata`, `1p-cookie` and `3p-cookie` options.
+- Modifikatorindstillinger skal være minuskler, dvs. `$stealth=DPI` afvises.
+- Modifikatorindstillinger kan ikke negeres, dvs. `$stealth=~3p-cookie` afvises.
+- AdGuard Browser Extension understøtter kun mulighederne `searchqueries`, `donottrack`, `referrer`, `xclientdata`, `1p-cookie`, `3p-cookie` og `fingerprinting`. AdGuard til Chromium MV3 understøtter kun `fingerprinting`.
 
 :::
 
 :::info Kompatibilitet
 
-- Tracking protection (formerly Stealth Mode) is available in AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard Browser Extension for Firefox and Chromium-based browsers, except AdGuard for Chrome MV3. All other products will ignore the rules with `$stealth` modifier.
-- Rules with `$stealth` modifier with specific options are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.10 or later, and AdGuard Browser Extension with [TSUrlFilter][] v3.0.0 or later.
-- In AdGuard Browser Extension, *Block WebRTC* is applied globally and cannot be controlled on a per-site basis. Exception rules like `$stealth=webrtc` have no effect.
+- Sporingsbeskyttelse (tidligere Skjult Tilstand) er tilgængelig i AdGuard til Windows, AdGuard til Mac, AdGuard til Android og AdGuard Browser Extension til Firefox og Chromium-baserede webbrowsere. AdGuard til Chromium MV3 v5.6 eller nyere understøtter `$stealth`-regler med [begrænsninger](#stealth-modifier-limitations). Alle andre produkter ignorerer regler med modifikatoren `$stealth`.
+- Regler med modifikatoren `$stealth` med specifikke valgmuligheder understøttes af AdGuard til Windows/Mac/Android/Linux med [CoreLins][] fra v1.10 samt AdGuard Browser Extension med [TSUrlFilter][] fra v3.0.0.
+- Valgmuligheden `fingerprinting` understøttes af AdGuard Browser Extension fra v5.6. AdGuard til Windows, AdGuard til Mac, AdGuard til Android, AdGuard til Linux og tidligere versioner af AdGuard Browser Extension betragter regler med denne indstilling som ugyldige og ignorerer hele reglen, inkl. dens øvrige indstillinger. I filterlister til flere produkter skal `fingerprinting` placeres i en separat regel: Anvend `@@||example.com^$stealth=3p-cookie` og `@@||example.com^$stealth=fingerprinting` i stedet for `@@||example.com^$stealth=3p-cookie|fingerprinting`.
+- I AdGuard Browser Extension anvendes *Blokér WebRTC* globalt og kan ikke styres pr. websted. Undtagelsesregler, såsom `$stealth=webrtc`, har ingen effekt.
 
 :::
 
 #### **`$urlblock`** {#urlblock-modifier}
 
-Disables blocking of all requests sent from the pages matching the rule and disables all [`$cookie`](#cookie-modifier) rules.
+Deaktiverer blokering af alle forespørgsler sendt fra sider matchende reglen, og deaktiverer alle [`$cookie`](#cookie-modifier)-regler.
 
 **Eksempler**
 
-- `@@||example.com^$urlblock` — any requests sent from the pages at `example.com` and all subdomains are not going to be blocked.
+- `@@||example.com^$urlblock` — forespørgsler sendt fra siderne på `example.com` inkl. underdomæner blokeres ikke.
 
-##### `$urlblock` modifier limitations {#urlblock-modifier-limitations}
+##### `$urlblock`-modifikatorbegrænsninger {#urlblock-modifier-limitations}
 
 :::caution Begrænsninger
 
-In AdGuard for iOS and AdGuard for Safari, rules with `$urlblock` work as [$document exclusion](#document-modifier) — unblock everything.
+I AdGuard til iOS og AdGuard Mini til Mac fungerer regler med `$urlblock` som [$document-undtagelse](#document-modifier) — afblokér alt.
 
 :::
 
 :::info Kompatibilitet
 
-Rules with `$urlblock` modifier are not supported by AdGuard Content Blocker, and AdGuard for Chrome MV3.
+Regler med modifikatoren `$urlblock` understøttes ikke af AdGuard Mini til Android og AdGuard til Chromium MV3.
 
 :::
 
-#### Generic rules {#exception-modifiers-generic-rules}
+#### Generiske regler {#exception-modifiers-generic-rules}
 
-Before we can proceed to the next modifiers, we have to make a definition of *generic rules*. The rule is generic if it is not limited to specific domains. Wildcard character `*` is supported as well.
+Før vi kan gå videre til de næste modifikatorer, er en definition af *generiske regler* nødvendig. En regel er generisk, hvis den ikke er begrænset til bestemte domæner. Jokertegnet `*` understøttes også.
 
-For example, these rules are generic:
+F.eks. er disse regler generiske:
 
 ```adblock
 ###banner
@@ -1281,7 +1301,7 @@ For example, these rules are generic:
 ||domain.com^$domain=~example.com
 ```
 
-And these are not:
+Hvorimod disse ikke er:
 
 ```adblock
 domain.com###banner
@@ -1290,109 +1310,110 @@ domain.com###banner
 
 #### **`$genericblock`** {#genericblock-modifier}
 
-Disables generic basic rules on pages that correspond to exception rule.
+Deaktiverer generiske basisregler på sider modsvarende undtagelsesreglen.
 
 **Eksempler**
 
-- `@@||example.com^$genericblock` disables generic basic rules on any pages at `example.com` and all subdomains.
+- `@@||example.com^$genericblock` deaktiverer generiske basisregler på alle sider på `example.com` inkl. underdomæner.
 
-##### `$genericblock` modifier limitations {#genericblock-modifier-limitations}
+##### `$genericblock`-modifikatorbegrænsninger {#genericblock-modifier-limitations}
 
 :::caution Begrænsninger
 
-In AdGuard for iOS and AdGuard for Safari, rules with `$genericblock` work as [$document exclusion](#document-modifier) — unblock everything.
+I AdGuard til iOS og AdGuard Mini til Mac fungerer regler med `$genericblock` som [$document-undtagelse](#document-modifier) — afblokér alt.
 
 :::
 
 :::info Kompatibilitet
 
-Rules with `$genericblock` modifier are not supported by AdGuard Content Blocker, and AdGuard for Chrome MV3.
+Regler med modifikatoren `$genericblock` understøttes ikke af AdGuard Mini til Android og AdGuard til Chromium MV3.
 
 :::
 
 #### **`$generichide`** {#generichide-modifier}
 
-Disables all generic [cosmetic rules](#cosmetic-rules) on pages that correspond to the exception rule.
+Deaktiverer alle generiske [kosmetiske regler](#cosmetic-rules) på sider modsvarende undtagelsesreglen.
 
 **Eksempler**
 
-- `@@||example.com^$generichide` disables generic cosmetic rules on any pages at `example.com` and its subdomains.
+- `@@||example.com^$generichide` deaktiverer generiske kosmetikregler på alle sider på `example.com` inkl. underdomæner.
 
 :::note
 
-You may use a shorter name (alias) instead of using the full modifier name: `$ghide`.
+Et kortere navn (alias) kan bruges i stedet for det fulde modifikatornavn: `$ghide`.
 
 :::
 
 #### **`specifichide`** {#specifichide-modifier}
 
-Disables all specific element hiding and CSS rules, but not general ones. Has an opposite effect to [`$generichide`](#generichide-modifier).
+Deaktiverer al specifik elementskjulning og CSS-regler, undtagen generelle. Har den modsatte effekt af [`$generichide`](#generichide-modifier).
 
 **Eksempler**
 
-- `@@||example.org^$specifichide` disables `example.org##.banner` but not `##.banner`.
+- `@@||example.org^$specifichide` deaktiverer `example.org##.banner`, men ikke `##.banner`.
 
 :::note
 
-You may use a shorter name (alias) instead of using the full modifier name: `$shide`.
+Et kortere navn (alias) kan bruges i stedet for det fulde modifikatornavn: `$shide`.
 
 :::
 
 :::note
 
-All cosmetic rules — not just specific ones — can be disabled by [`$elemhide` modifier](#elemhide-modifier).
+Alle kosmetiske regler — ikke kun specifikke — kan deaktiveres med modifikatoren [`$elemhide`](#elemhide-modifier).
 
 :::
 
 :::info Kompatibilitet
 
-Rules with `$specifichide` modifier are not supported by AdGuard for iOS, AdGuard for Safari, and AdGuard Content Blocker.
+Regler med modifikatoren `$specifichide` understøttes ikke af AdGuard til iOS, AdGuard Mini til Mac og AdGuard Mini til Android.
 
 :::
 
-### Advanced capabilities {#advanced-modifiers}
+### Avancerede valgmuligheder {#advanced-modifiers}
 
-These modifiers are able to completely change the behavior of basic rules.
+Disse modifikatorer er i stand til fuldstændigt at ændre basisreglers adfærd.
 
 <!-- Please keep them sorted -->
 
-| Modifier \ Products                        |          [CoreLibs apps][cl-apps]           |       [AdGuard for Chromium][ext-chr]        |      [AdGuard for Chrome MV3][ext-mv3]       |        [AdGuard for Firefox][ext-ff]         | [AdGuard til iOS][ios-app] | [AdGuard til Safari][ext-saf] | [AdGuard Content Blocker][and-cb] |
-| ------------------------------------------- |:-------------------------------------------:|:--------------------------------------------:|:--------------------------------------------:|:--------------------------------------------:|:--------------------------:|:-----------------------------:|:---------------------------------:|
-| [$all](#all-modifier)                       |                      ✅                      |                      ✅                       |     ✅ [*[1]](#all-modifier-limitations)      |                      ✅                       |             ✅              |               ✅               |                 ❌                 |
-| [$badfilter](#badfilter-modifier)           |                      ✅                      |                      ✅                       |  ✅ [*[2]](#badfilter-modifier-limitations)   |                      ✅                       |             ✅              |               ✅               |                 ❌                 |
-| [$cookie](#cookie-modifier)                 |                      ✅                      |                      ✅                       |    ✅ [*[3]](#cookie-modifier-limitations)    |                      ✅                       |             ❌              |               ❌               |                 ❌                 |
-| [$csp](#csp-modifier)                       |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ❌              |               ❌               |                 ❌                 |
-| [$hls](#hls-modifier)                       |                      ✅                      |                      ❌                       |                      ❌                       |                      ❌                       |             ❌              |               ❌               |                 ❌                 |
-| [$inline-font](#inline-font-modifier)       |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ❌              |               ❌               |                 ❌                 |
-| [$inline-script](#inline-script-modifier)   |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ❌              |               ❌               |                 ❌                 |
-| [$jsonprune](#jsonprune-modifier)           |                      ✅                      |                      ❌                       |                      ❌                       |                      ❌                       |             ❌              |               ❌               |                 ❌                 |
-| [$xmlprune](#xmlprune-modifier)             |                      ✅                      |                      ❌                       |                      ❌                       |                      ❌                       |             ❌              |               ❌               |                 ❌                 |
-| [$network](#network-modifier)               |                      ✅                      |                      ❌                       |                      ❌                       |                      ❌                       |             ❌              |               ❌               |                 ❌                 |
-| [$permissions](#permissions-modifier)       | ✅ [*[4]](#permissions-modifier-limitations) |                      ✅                       |                      ✅                       | ✅ [*[4]](#permissions-modifier-limitations)  |             ❌              |               ❌               |                 ❌                 |
-| [$redirect](#redirect-modifier)             |                      ✅                      |                      ✅                       |   ✅ [*[5]](#redirect-modifier-limitations)   |                      ✅                       |             ❌              |               ❌               |                 ❌                 |
-| [$redirect-rule](#redirect-rule-modifier)   |                      ✅                      |                      ✅                       |                      ❌                       |                      ✅                       |             ❌              |               ❌               |                 ❌                 |
-| [$referrerpolicy](#referrerpolicy-modifier) |                      ✅                      |                      ❌                       |                      ❌                       |                      ❌                       |             ❌              |               ❌               |                 ❌                 |
-| [$removeheader](#removeheader-modifier)     |                      ✅                      | ✅ [*[7]](#removeheader-modifier-limitations) | ✅ [*[7]](#removeheader-modifier-limitations) | ✅ [*[7]](#removeheader-modifier-limitations) |             ❌              |               ❌               |                 ❌                 |
-| [$removeparam](#removeparam-modifier)       |                      ✅                      |                      ✅                       | ✅ [*[6]](#removeparam-modifier-limitations)  |                      ✅                       |             ❌              |               ❌               |                 ❌                 |
-| [$replace](#replace-modifier)               |                      ✅                      |                      ❌                       |                      ❌                       |                      ✅                       |             ❌              |               ❌               |                 ❌                 |
-| [$urltransform](#urltransform-modifier)     |                      ✅                      |                      ✅                       | ✅ [*[8]](#urltransform-modifier-limitations) |                      ✅                       |             ❌              |               ❌               |                 ❌                 |
-| [$reason](#reason-modifier)                 |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ✅              |               ✅               |                 ❌                 |
-| [noop](#noop-modifier)                      |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ✅              |               ✅               |                 ❌                 |
-| [$empty 👎](#empty-modifier "deprecated")    |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ❌              |               ❌               |                 ❌                 |
-| [$mp4 👎](#mp4-modifier "deprecated")        |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ❌              |               ❌               |                 ❌                 |
+| Modifikator\Produkter                      |          [CoreLibs-apps][cl-apps]           |       [AdGuard til Chromium][ext-chr]        |      [AdGuard til Chrome MV3][ext-mv3]       |        [AdGuard til Firefox][ext-ff]         | [AdGuard til iOS][ios-app] | [AdGuard Mini til Mac][mini-mac] | [AdGuard Mini til Android][mini-android] |
+| ------------------------------------------- |:-------------------------------------------:|:--------------------------------------------:|:--------------------------------------------:|:--------------------------------------------:|:--------------------------:|:--------------------------------:|:----------------------------------------:|
+| [$all](#all-modifier)                       |                      ✅                      |                      ✅                       |     ✅ [*[1]](#all-modifier-limitations)      |                      ✅                       |             ✅              |                ✅                 |                    ❌                     |
+| [$badfilter](#badfilter-modifier)           |                      ✅                      |                      ✅                       |  ✅ [*[2]](#badfilter-modifier-limitations)   |                      ✅                       |             ✅              |                ✅                 |                    ❌                     |
+| [$cookie](#cookie-modifier)                 |                      ✅                      |                      ✅                       |    ✅ [*[3]](#cookie-modifier-limitations)    |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
+| [$csp](#csp-modifier)                       |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
+| [$hls](#hls-modifier)                       |                      ✅                      |                      ❌                       |                      ❌                       |                      ❌                       |             ❌              |                ❌                 |                    ❌                     |
+| [$inline-font](#inline-font-modifier)       |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
+| [$inline-script](#inline-script-modifier)   |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
+| [$jsonprune](#jsonprune-modifier)           |                      ✅                      |                      ❌                       |                      ❌                       |                      ❌                       |             ❌              |                ❌                 |                    ❌                     |
+| [$xmlprune](#xmlprune-modifier)             |                      ✅                      |                      ❌                       |                      ❌                       |                      ❌                       |             ❌              |                ❌                 |                    ❌                     |
+| [$network](#network-modifier)               |                      ✅                      |                      ❌                       |                      ❌                       |                      ❌                       |             ❌              |                ❌                 |                    ❌                     |
+| [$permissions](#permissions-modifier)       | ✅ [*[4]](#permissions-modifier-limitations) |                      ✅                       |                      ✅                       | ✅ [*[4]](#permissions-modifier-limitations)  |             ❌              |                ❌                 |                    ❌                     |
+| [$redirect](#redirect-modifier)             |                      ✅                      |                      ✅                       |   ✅ [*[5]](#redirect-modifier-limitations)   |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
+| [$redirect-rule](#redirect-rule-modifier)   |                      ✅                      |                      ✅                       |                      ❌                       |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
+| [$referrerpolicy](#referrerpolicy-modifier) |                      ✅                      |                      ❌                       |                      ❌                       |                      ❌                       |             ❌              |                ❌                 |                    ❌                     |
+| [$removeheader](#removeheader-modifier)     |                      ✅                      | ✅ [*[7]](#removeheader-modifier-limitations) | ✅ [*[7]](#removeheader-modifier-limitations) | ✅ [*[6]](#removeheader-modifier-limitations) |             ❌              |                ❌                 |                    ❌                     |
+| [$removeparam](#removeparam-modifier)       |                      ✅                      |                      ✅                       | ✅ [*[7]](#removeparam-modifier-limitations)  |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
+| [$replace](#replace-modifier)               |                      ✅                      |                      ❌                       |                      ❌                       |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
+| [$urltransform](#urltransform-modifier)     |                      ✅                      |                      ✅                       | ✅ [*[8]](#urltransform-modifier-limitations) |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
+| [$reason](#reason-modifier)                 |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
+| [noop](#noop-modifier)                      |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ✅              |                ✅                 |                    ❌                     |
+| [$empty 👎](#empty-modifier "udfaset")       |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
+| [$mp4 👎](#mp4-modifier "udfaset")           |                      ✅                      |                      ✅                       |                      ✅                       |                      ✅                       |             ❌              |                ❌                 |                    ❌                     |
 
 :::note
 
-- ✅ — fully supported
-- ✅ * — supported, but reliability may vary or limitations may occur; check the modifier description for more details
-- ❌ — not supported
-- 👎 — deprecated; still supported but will be removed in the future
+- ✅ — fuldt understøttet
+- ✅ * — understøttet, men pålideligheden kan variere, eller begrænsninger kan forekomme; tjek modifikatorbeskrivelsen for flere detaljer
+- ⏳ — funktion, der er planlagt implementeret, men som endnu ikke er tilgængelig i noget produkt
+- ❌ — uunderstøttet
+- 👎 — udfaset; dog stadig understøttet, men fjernes på et tidspunkt
 
 :::
 
 #### **`$all`** {#all-modifier}
 
-`$all` modifier is made of [all content-types modifiers](#content-type-modifiers) and [`$popup`](#popup-modifier). E.g. rule `||example.org^$all` is converting into rule:
+Modifikatoren `$all` udgøres af [alle indholdstyper-modifikatorer](#content-type-modifiers) samt [`$popup`](#popup-modifier). F.eks. reglen `||example.org^$all` konverteres til reglen:
 
 ```adblock
 ||example.org^$document,subdocument,font,image,media,object,other,ping,script,stylesheet,websocket,xmlhttprequest,popup
@@ -1400,119 +1421,119 @@ These modifiers are able to completely change the behavior of basic rules.
 
 :::caution Restriktioner
 
-This modifier cannot be used as an exception with the `@@` mark.
+Denne modifikator kan ikke bruges som en undtagelse med markeringen `@@`.
 
 :::
 
-##### `$all` modifier limitations {#all-modifier-limitations}
+##### `$all`-modifikatorbegrænsninger {#all-modifier-limitations}
 
 :::caution Begrænsninger
 
-Since `$popup` is a part if `$all`, the `$all` modifier is not supported by AdGuard for Chrome MV3 because of [`$popup` modifier limitations](#popup-modifier-limitations).
+Da `$popup` er en del af `$all`, understøttes modifikatoren `$all` ikke af AdGuard til Chrome MV3 grundet [`$popup`-modifikatorbegrænsninger](#popup-modifier-limitations).
 
 :::
 
 :::info Kompatibilitet
 
-Rules with `$all` modifier are not supported by AdGuard Content Blocker.
+Regler med modifikatoren `$all` understøttes ikke af AdGuard Mini til Android.
 
 :::
 
 #### **`$badfilter`** {#badfilter-modifier}
 
-The rules with the `$badfilter` modifier disable other basic rules to which they refer. It means that the text of the disabled rule should match the text of the `$badfilter` rule (without the `$badfilter` modifier).
+Regler med modifikatoren `$badfilter` deaktiverer andre basisregler, til hvilke de henviser. Dette betyder, at teksten i den deaktiverede regel bør matche teksten i reglen `$badfilter` (uden modifikatoren `$badfilter`).
 
 **Eksempler**
 
-- `||example.com$badfilter` disables `||example.com`
-- `||example.com$image,badfilter` disables `||example.com$image`
-- `@@||example.com$badfilter` disables `@@||example.com`
-- `||example.com$domain=domain.com,badfilter` disables `||example.com$domain=domain.com`
+- `||example.com$badfilter` dealtiverer `||example.com`
+- `||example.com$image,badfilter` dealtiverer `||example.com$image`
+- `@@||example.com$badfilter` dealtiverer `@@||example.com`
+- `||example.com$domain=domain.com,badfilter` dealtiverer `||example.com$domain=domain`
 
-Rules with `$badfilter` modifier can disable other basic rules for specific domains if they fulfill the following conditions:
+Regler med modifikatoren `$badfilter` kan deaktivere andre basisregler for specifikke domæner, hvis de opfylder flg. betingelser:
 
-1. The rule has a `$domain` modifier
-1. The rule does not have a negated domain `~` in `$domain` modifier value
+1. Reglen har en `$domain`-modifikator
+1. Reglen har ikke et negeret domæne `~` i modifikatorværdien `$domain`
 
-In that case, the `$badfilter` rule will disable the corresponding rule for domains specified in both the `$badfilter` and basic rules. Please note that [wildcard-TLD logic](#wildcard-for-tld) works here as well.
+I så fald vil reglen `$badfilter` deaktivere den modsvarende regel for domæner angivet i både `$badfilter` og basisregler. Bemærk, at [jokertegn-TLD-logik](#wildcard-for-tld) også fungerer her.
 
 **Eksempler**
 
-- `/some$domain=example.com|example.org|example.io` is disabled for `example.com` by `/some$domain=example.com,badfilter`
-- `/some$domain=example.com|example.org|example.io` is disabled for `example.com` and `example.org` by `/some$domain=example.com|example.org,badfilter`
-- `/some$domain=example.com|example.org` and `/some$domain=example.io` are disabled completely by `/some$domain=example.com|example.org|example.io,badfilter`
-- `/some$domain=example.com|example.org|example.io` is disabled completely by `/some$domain=example.*,badfilter`
-- `/some$domain=example.*` is disabled for `example.com` and `example.org` by `/some$domain=example.com|example.org,badfilter`
-- `/some$domain=example.com|example.org|example.io` is NOT disabled for `example.com` by `/some$domain=example.com|~example.org,badfilter` because the value of `$domain` modifier contains a negated domain
+- `/some$domain=example.com|example.org|example.io` deaktiveres for `example.com` af `/some$domain=example.com,badfilter`
+- `/some$domain=example.com|eksempel.org|example.io` er deaktiveret for `example.com` og `example.org` af `/some$domain=example.com|example.org,badfilter`
+- `/some$domain=example.com|example.org` og `/some$domain=example.io` er helt deaktiveret af `/some$domain=example.com|example.org|example.io,badfilter`
+- `/some$domain=example.com|example.org|example.io` er helt deaktiveret af `/some$domain=example.*,badfilter`
+- `/some$domain=example.*` er deaktiveret for `example.com` og `example.org` af `/some$domain=example.com|example.org,badfilter`
+- `/some$domain=example.com|example.org|example.io` er IKKE deaktiveret for `example.com` af `/some$domain=example.com|~example.org,badfilter`, da værdien af modifikatoren `$domain` indeholder et negeret domæne
 
-##### `$badfilter` modifier limitations {#badfilter-modifier-limitations}
+##### `$badfilter`-modifikatorbegrænsninger {#badfilter-modifier-limitations}
 
 :::caution Begrænsninger
 
-In [AdGuard for Chrome MV3][ext-mv3] a rule with the `$badfilter` modifier is applied in DNR only if it fully cancels the source rule. We cannot calculate it if it is only partially canceled. [Examples][badfilter-in-mv3].
+I [AdGuard til Chromium MV3][ext-mv3], anvendes en regel med modifikatoren `$badfilter` kun i DNR, såfremt den helt annullerer kildereglen. Beregning er ikke mulig, hvis den kun delvist annulleres. [Eksempler][badfilter-in-mv3].
 
 :::
 
 :::info Kompatibilitet
 
-Rules with `$badfilter` modifier are not supported by AdGuard Content Blocker.
+Regler med modifikatoren `$badfilter` understøttes ikke af AdGuard Mini til Android.
 
 :::
 
 #### **`$cookie`** {#cookie-modifier}
 
-The `$cookie` modifier completely changes rule behavior. Instead of blocking a request, this modifier makes AdGuard suppress or modify the `Cookie` and `Set-Cookie` headers.
+Modifikatoren `$cookie` ændrer regeladfærden fuldstændigt. I stedet for at blokere en forespørgsel, får denne modifikator AdGuard til at undertrykke eller ændre headerne `Cookie` og `Set-Cookie`.
 
-**Multiple rules matching a single request**
+**Flere regler matchende én enkelt forespørgsel**
 
-In case if multiple `$cookie` rules match a single request, we will apply each of them one by one.
+Matcher flere `$cookie`-regler én enkelt forespørgsel, anvendes hver af dem én efter én.
 
 **Syntaks**
 
 ```adblock
-$cookie [= name[; maxAge = seconds [; sameSite = strategy ]]]
+$cookie [= navn[; maxAge = sekunder [; sameSite = strategi ]]]
 ```
 
-where:
+hvor:
 
-- **`name`** — optional, string or regular expression to match cookie name.
-- **`seconds`** — number of seconds for current time to offset the expiration date of cookie.
-- **`strategy`** — string for [Same-Site](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite) strategy to be applied to the cookie.
+- **`navn`** — valgfrit, streng eller regulært udtryk til at matche cookienavnet.
+- **`sekunder`** — antal sekunder fra det aktuelle tidspunkt til udskydelse af cookieudlløbsdatoen.
+- **`strategy`** — streng til [Same-Site](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite)-strategi, der skal anvendes på cookien.
 
-For example,
+F.eks.
 
 ```adblock
-||example.org^$cookie=NAME;maxAge=3600;sameSite=lax
+||example.org^$cookie=NAME;maksAge=3600;sameSite=lax
 ```
 
-every time AdGuard encounters a cookie called `NAME` in a request to `example.org`, it will do the following:
+hver gang AdGuard støder på en cookie kaldet `NAME` i en forespørgsel til `example.org`, sker flg.:
 
-- Set its expiration date to current time plus `3600` seconds
-- Makes the cookie use [Same-Site](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite) "lax" strategy.
+- Dens udløbsdato sættes til aktuelt tidspunkt plus `3600` sekunder
+- Får cookien til at bruge [Same-Site](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite) "lax"-strategien.
 
-**Escaping special characters**
+**Escape af specialtegn**
 
-If regular expression `name` is used for matching, two characters must be escaped: comma `,` and dollar sign `$`. Use backslash `\` to escape each of them. For example, escaped comma looks like this: `\,`.
+Bruges det regulære udtryk `name` til matchning, skal to tegn escapes: Komma `,` og dollartegn `$`. Brug en omvendt skråstreg, `\`, til at escape hver af dem. F.eks. ser et escaped komma således ud: `\,`.
 
 **Eksempler**
 
-- `||example.org^$cookie` blocks **all** cookies set by `example.org`; this is an equivalent to setting `maxAge=0`
-- `$cookie=__cfduid` blocks CloudFlare cookie everywhere
-- `$cookie=/__utm[a-z]/` blocks Google Analytics cookies everywhere
-- `||facebook.com^$third-party,cookie=c_user` prevents Facebook from tracking you even if you are logged in
+- `||example.org^$cookie` blokerer **alle** cookies sat af `example.org`; svarer til indstillingen `maxAge=0`
+- `$cookie=__cfduid` blokerer CloudFlare-cookies overalt
+- `$cookie=/__utm[a-z]/` blokerer Google Analytics-cookies overalt
+- `||facebook.com^$third-party,cookie=c_user` forhindrer Facebook i at spore brugeren, selv hvis indlogget
 
-There are two methods to deactivate `$cookie` rules: the primary method involves using an exception marked with `@@` — `@@||example.org^$cookie`. The alternative method employs a `$urlblock` exception (also included under the `$document` exception alias — `$elemhide,jsinject,content,urlblock,extension`). Here's how it works:
+Der er to metoder til deaktivering af `$cookie`-regler: Den primære metode involverer brug af en undtagelse markeret med `@@` — `@@||example.org^$cookie`. Den alternative metode anvender en `$urlblock`-undtagelse (også inkluderet under `$document`-undtagelsesaliaset — `$elemhide,jsinject,content,urlblock,extension`). Sådan fungerer det:
 
-- `@@||example.org^$cookie` unblocks all cookies set by `example.org`
-- `@@||example.org^$urlblock` unblocks all cookies set by `example.org` and disables blocking of all requests sent from `example.org`
-- `@@||example.org^$cookie=concept` unblocks a single cookie named `concept`
-- `@@||example.org^$cookie=/^_ga_/` unblocks every cookie that matches the regular expression
+- `@@||example.org^$cookie` afblokerer alle cookies sat af `example.org`
+- `@@||example.org^$urlblock` afblokerer alle cookies sat af `example.org` og deaktiverer blokering af alle forespørgsler sendt fra `example.org`
+- `@@||example.org^$cookie=concept` afblokerer én enkelt cookie ved navn `concept`
+- `@@||example.org^$cookie=/^_ga_/` afblokerer hver cookie matchende det regulære udtryk
 
-##### `$cookie` modifier limitations {#cookie-modifier-limitations}
+##### `$cookie`-modifikatorbegrænsninger {#cookie-modifier-limitations}
 
 :::caution Begrænsninger
 
-In [AdGuard for Chrome MV3][ext-mv3] we delete cookies in 2 ways: from `content-script` side (to which we have access) and from `onBeforeSendHeaders` listener. Since `onBeforeSendHeaders` and other listeners are no longer blocking, we are not able to delete them in all cases. You can check if a rule works with [this test](https://testcases.agrd.dev/Filters/cookie-rules/test-cookie-rules).
+In [AdGuard for Chromium MV3][ext-mv3], we delete cookies in 2 ways: from `content-script` side (to which we have access) and from `onBeforeSendHeaders` listener. Since `onBeforeSendHeaders` and other listeners are no longer blocking, we are not able to delete them in all cases. You can check if a rule works with [this test](https://testcases.agrd.dev/Filters/cookie-rules/test-cookie-rules).
 
 :::
 
@@ -1524,7 +1545,7 @@ In [AdGuard for Chrome MV3][ext-mv3] we delete cookies in 2 ways: from `content-
 
 :::info Kompatibilitet
 
-Rules with `$cookie` modifier are not supported by AdGuard Content Blocker, AdGuard for iOS, and AdGuard for Safari.
+Regler med modifikatoren `$cookie` understøttes ikke af AdGuard til iOS og AdGuard Mini til Mac/Android.
 
 :::
 
@@ -1538,98 +1559,98 @@ In order to use this type of rules, it is required to have the basic understandi
 
 :::
 
-For the requests matching a `$csp` rule, we will strengthen response security policy by enhancing the content security policy, similar to the content security policy of the `$csp` modifier contents. `$csp` rules are applied independently from any other rule type. **Only document-level exceptions** can influence it (see the examples section), but no other basic rules.
+For forespørgsler matchende en `$csp`-regel vil svarsikkerhedspolitikken blive styrket ved at forbedre indholdssikkerhedspolitikken, svarende til indholdssikkerhedspolitikken for `$csp`-modifikatorindhold. `$csp`-regler anvendes uafhængigt af alle øvrige regeltyper. **Kun undtagelser på dokumentniveau** kan påvirke den (se eksempelafsnittet), men ingen øvrige basisregler.
 
-**Multiple rules matching a single request**
+**Flere regler matchende én enkelt forespørgsel**
 
-In case if multiple `$csp` rules match a single request, we will apply each of them.
+Matcher flere `$csp`-regler én enkelt forespørgsel, anvendes de én efter én.
 
 **Syntaks**
 
-`$csp` value syntax is similar to the Content Security Policy header syntax.
+`$csp`-værdisyntaks svarer til Indholdssikkerhedspolitik-header-syntaksen.
 
-`$csp` value can be empty in the case of exception rules. See examples section below.
+`$csp`-værdien kan være tom i tilfælde af undtagelsesregler. Se eksempelafsnittet nedenfor.
 
 **Eksempler**
 
-- `||example.org^$csp=frame-src 'none'` blocks all frames on example.org and its subdomains.
-- `@@||example.org/page/*$csp=frame-src 'none'` disables all rules with the `$csp` modifier exactly matching `frame-src 'none'` on all the pages matching the rule pattern. For instance, the rule above.
-- `@@||example.org/page/*$csp` disables all the `$csp` rules on all the pages matching the rule pattern.
-- `||example.org^$csp=script-src 'self' 'unsafe-eval' http: https:` disables inline scripts on all the pages matching the rule pattern.
-- `@@||example.org^$document` or `@@||example.org^$urlblock` disables all the `$csp` rules on all the pages matching the rule pattern.
+- `||example.org^$csp=frame-src 'none'` blokerer alle frames på example.org inkl. underdomæner.
+- `@@||example.org/page/*$csp=frame-src 'none'` deaktiverer alle regler med modifikatoren `$csp` matchende nøjagtigt `frame-src 'none'` på alle sider matchende regelmønsteret. F.eks. reglen ovenfor.
+- `@@||example.org/page/*$csp` deaktiverer alle `$csp`-regler på alle sider matchende regelmønsteret.
+- `||example.org^$csp=script-src 'self' 'unsafe-eval' http: https:` deaktiverer inline-scripts på alle sider matchende regelmønsteret.
+- `@@||example.org^$document` eller `@@||example.org^$urlblock` deaktiverer alle `$csp`-regler på alle sider matchende regelmønstret.
 
 :::caution Restriktioner
 
-- There are a few characters forbidden in the `$csp` value: `,`, `$`.
-- `$csp` rules support three types of modifiers: `$domain`, `$important`, `$subdocument`.
-- Rules with `report-*` directives are considered invalid.
+- Flg. tegn er ugyldige i `$csp`-værdien: `,`, `$`.
+- `$csp`-regler understøtter de tre modifikatortyper `$domain`, `$important` og `$subdocument`.
+- Regler med `report-*`-direktiver anses for ugyldige.
 
 :::
 
 :::info Kompatibilitet
 
-Rules with `$csp` modifier are not supported by AdGuard Content Blocker, AdGuard for iOS and AdGuard for Safari.
+Regler med modifikatoren `$csp` understøttes ikke af AdGuard til iOS og AdGuard Mini til Mac/Android.
 
 :::
 
 #### **`$hls`** {#hls-modifier}
 
-`$hls` rules modify the response of a matching request. They are intended as a convenient way to remove segments from [HLS playlists (RFC 8216)](https://datatracker.ietf.org/doc/html/rfc8216).
+`$hls`-regler ændrer svaret på en matchende forespørgsel. De er tænkt som en bekvem måde til fjernelse af segmenter fra [HLS-afspilningslister (RFC 8216)](https://datatracker.ietf.org/doc/html/rfc8216).
 
 :::note
 
-The word "segment" in this document means either a "Media Segment" or a "playlist" as part of a "Master Playlist": `$hls` rules do not distinguish between a "Master Playlist" and a "Media Playlist".
+Ordet "segment" i dette dokument refererer til enten et "Mediesegment" eller en "afspilningsliste" som en del af en "Hovedafspilningsliste": `$hls`-regler skelner ikke mellem "Hovedafspilningsliste" og "Medieafspilningsliste".
 
 :::
 
 **Syntaks**
 
-- `||example.org^$hls=urlpattern` removes segments whose URL matches the URL pattern `urlpattern`. The pattern works just like the one in basic URL rules, however, the characters `/`, `$` and `,` must be escaped with `\` inside `urlpattern`.
-- `||example.org^$hls=/regexp/options` removes segments where the URL or one of the tags (for certain options, if present) is matched by the regular expression `regexp`. Available `options` are:
-    - `t` — instead of testing the segment's URL, test each of the segment's tags against the regular expression. A segment with a matching tag is removed;
-    - `i` — make the regular expression case-insensitive.
+- `||example.org^$hls=urlpattern` fjerner segmenter, hvis URL matcher URL-mønstret `urlpattern`. Mønstret fungerer på samme måde som i basis-URL-reglerne, men tegnene `/`, `$` og `,` skal dog escapes med `\` i `urlpattern`.
+- `||example.org^$hls=/regexp/options` fjerner segmenter, hvor URL'en eller et tag (for visse indstillinger, hvis de findes) matches af det regulære udtryk `regexp`. Tilgængelige `valgmuligheder` er:
+    - `t` — i stedet for at teste segmentets URL, test hvert af segmentets tags ift. det regulære udtryk. Et segment med et matchende tag fjernes;
+    - `i` — får det regulære udtryk til at skelne mellem minuskeler/majuskler.
 
-The characters `/`, `$` and `,` must be escaped with `\` inside `regexp`.
+Tegnene `/`, `$` og `,` skal escapes med `\` i selve `regexp`.
 
-**Exceptions**
+**Undtagelser**
 
-Basic URL exceptions shall not disable rules with the `$hls` modifier. They can be disabled as described below:
+Basis-URL-undtagelser skal ikke deaktivere regler med modifikatoren `$hls`. Disse kan deaktiveres som angivet nedenfor:
 
-- `@@||example.org^$hls` disables all `$hls` rules for responses from URLs matching `||example.org^`.
-- `@@||example.org^$hls=text` disables all `$hls` rules with the value of the `$hls` modifier equal to `text` for responses from URLs matching `||example.org^`.
+- `@@||example.org^$hls` deaktiverer alle `$hls`-regler til svar fra URL'er matchende `||example.org^`.
+- `@@||example.org^$hls=text` deaktiverer alle `$hls`-regler, hvor værdien af modifikatoren `$hls` er lig med `text` for svar fra URL'er matchende `||example.org^`.
 
 :::tip
 
-`$hls` rules can also be disabled by `$document`, `$content` and `$urlblock` exception rules.
+`$hls`-regler kan også deaktiveres af `$document`-, `$content`- og `$urlblock`-undtagelsesregler.
 
 :::
 
 :::note
 
-When multiple `$hls` rules match the same request, their effect is cumulative.
+Matcher flere `$hls`-regler samme forespørgsel, er deres effekt kumulativ.
 
 :::
 
 **Eksempler**
 
-- `||example.org^$hls=\/videoplayback^?*&source=dclk_video_ads` removes all segments with the matching URL.
-- `||example.org^$hls=/\/videoplayback\/?\?.*\&source=dclk_video_ads/i` achieves more or less the same with a regular expression instead of a URL pattern.
-- `||example.org^$hls=/#UPLYNK-SEGMENT:.*\,ad/t` removes all segments which have the matching tag.
+- `||example.org^$hls=\/videoplayback^?*&source=dclk_video_ads` fjerner alle segmenter med den matchende URL.
+- `||example.org^$hls=/\/videoplayback\/?\?.*\&source=dclk_video_ads/i` opnår sort set det samme med et regulært udtryk fremfor et URL-mønster.
+- `||example.org^$hls=/#UPLYNK-SEGMENT:.*\,ad/t` fjerner alle segmenter med det matchende tag.
 
-**Anatomy of an HLS playlist**
+**HLS-afspilningslisteanatomi**
 
-A quick summary of the [specification](https://datatracker.ietf.org/doc/html/rfc8216):
+En hurtig oversigt over [specifikationen](https://datatracker.ietf.org/doc/html/rfc8216):
 
-1. An HLS playlist is a collection of text lines
-1. A line may be empty, a comment (starts with `#`), a tag (also starts with `#`, can only be recognized by name) or a URL
-1. A URL line is called a "segment"
-1. Tags may apply to a single segment, i.e. the first URL line after the tag, to all segments following the tag and until the tag with the same name, or to the whole playlist
+1. En HLS-afspilningsliste er en samling af tekstlinjer
+1. En linje kan være tom, en kommentar (starter med `#`), et tag (starter også med `#`, kan kun genkendes på navn) eller en URL
+1. En URL-linje kaldes et "segment"
+1. Tags kan gælde for et enkelt segment, dvs. den første URL-linje efter tagget, for alle segmenter efter tagget og indtil tagget med samme navn eller for hele afspilningslisten
 
-Some points specific to the operation of `$hls` rules:
+Nogle specifikke punkter for operationen af `$hls`-regler:
 
-1. When a segment is removed, all of the tags that apply only to that segment are also removed
-1. When there is a tag that applies to multiple segments, and all of those segments are removed, the tag is also removed
-1. Since there is no way to recognize different kinds of tags by syntax, we recognize all of the tags specified by the RFC, plus some non-standard tags that we have seen in the field. Any lines starting with `#` and not recognized as a tag are passed through without modification, and are not matched against the rules
+1. Når et segment fjernes, fjernes også alle tags gældende alene dette segment
+1. Når et tag gælder for flere segmenter, og alle disse segmenter fjernes, fjernes tagget ligeledes
+1. Da forskellige typer tags ikke kan genkendes via syntaks, genkendes alle de tags, som er angivet af RFC'en, plus nogle ikke-standard tags, som er set i feltet. Alle linjer startende med `#`, og som ikke genkendes som et tag, sendes igennem uden ændringer og matches ikke mod reglerne
 1. Tags will not be matched if they apply to the entire playlist, and `$hls` rules cannot be used to remove them, as these rule types are intended for segment removals. If you know what you are doing, you can use `$replace` rules to remove or rewrite just a single tag from the playlist
 
 **An example of a transformation done by the rules:**
@@ -1700,7 +1721,7 @@ preroll.ts
 
 :::info Kompatibilitet
 
-Rules with the `$hls` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.10 or later.
+Regler med modifikatoren `$hls` understøttes af AdGuard til Windows/Mac/Android/Linus med [CoreLibs][] fra v1.10.
 
 :::
 
@@ -1724,7 +1745,7 @@ The `$inline-font` modifier is designed to block inline fonts embedded into the 
 
 `$jsonprune` rules modify the response to a matching request by removing JSON items that match a modified [JSONPath](https://goessner.net/articles/JsonPath/) expression. They do not modify responses which are not valid JSON documents.
 
-In AdGuard for Windows, Mac, and Android with [CoreLibs][] v1.11 or later, `$jsonprune` also supports modifying JSONP (padded JSON) documents.
+I AdGuard til Windows/Mac/Android med [CoreLibs][] fra v1.11 understøtter `$jsonprune` også ændring af JSONP (padded JSON) dokumenter.
 
 **Syntaks**
 
@@ -1750,9 +1771,9 @@ https://www.site24x7.com/tools/jsonpath-finder-validator.html https://jsonpathfi
 
 Keep in mind, though, that all JSONPath implementations have unique features/quirks and are subtly incompatible with each other.
 
-**Exceptions**
+**Undtagelser**
 
-Basic URL exceptions shall not disable rules with the `$jsonprune` modifier. They can be disabled as described below:
+Basic URL exceptions shall not disable rules with the `$jsonprune` modifier. Disse kan deaktiveres som angivet nedenfor:
 
 - `@@||example.org^$jsonprune` disables all `$jsonprune` rules for responses from URLs matching `||example.org^`.
 - `@@||example.org^$jsonprune=text` disables all `$jsonprune` rules with the value of the `$jsonprune` modifier equal to `text` for responses from URLs matching `||example.org^`.
@@ -1797,7 +1818,7 @@ When multiple `$jsonprune` rules match the same request, they are sorted in lexi
 
 </details>
 
-- `||example.org^$jsonprune=\$.a[?(has ad_origin)]` removes all children of `a` that have an `ad_origin` key.
+- `||example.org^$jsonprune=\$.a[?(has ad_origin)]` fjerner alle underordnede til `a`, som har en `ad_origin`-nøgle.
 
 <details>
 <summary>Input</summary>
@@ -1833,15 +1854,15 @@ When multiple `$jsonprune` rules match the same request, they are sorted in lexi
 
 </details>
 
-- `||example.org^$jsonprune=\$.*.*[?(key-eq 'Some key' 'Some value')]` removes all items that are at nesting level 3 and have a property "Some key" equal to "Some value".
+- `||example.org^$jsonprune=\$.*.*[?(key-eq 'En eller anden nøgle' 'En eller anden værdi')]` fjerner alle elementer, som er på indlejringsniveau 3 og har egenskaben "En eller anden nøgle" lig med "En eller anden værdi".
 
 <details>
 <summary>Input</summary>
 
 ```json
 {
-    "a": {"b": {"c": {"Some key": "Some value"}, "d": {"Some key": "Other value"}}},
-    "e": {"f": [{"Some key": "Some value"}, {"Some key": "Other value"}]}
+    "a": {"b": {"c": {"En eller anden nøgle": "En eller anden værdi"}, "d": {"En eller anden nøgle": "Anden værdi"}}},
+    "e": {"f": [{"En eller anden nøgle": "En eller anden værdi"}, {"En eller anden nøgle": "Anden værdi"}]}
 }
 ```
 
@@ -1852,18 +1873,18 @@ When multiple `$jsonprune` rules match the same request, they are sorted in lexi
 
 ```json
 {
-    "a": {"b": {"d": {"Some key": "Other value"}}},
-    "e": {"f": [{"Some key": "Other value"}]}
+    "a": {"b": {"d": {"En eller anden nøgle": "Anden værdi"}}},
+    "e": {"f": [{"En eller anden nøgle": "Anden værdi"}]}
 }
 ```
 
 </details>
 
-**Nested JSONPath expressions**
+**Indlejrede JSONPath-udtryk**
 
-In AdGuard for Windows, Mac and Android with [CoreLibs][] v1.11 or later, JSONPath expressions may be used as keys in filter expressions.
+I AdGuard til Windows, Mac og Android med [CoreLibs][] fra v1.11 kan JSONPath-udtryk bruges som nøgler i filterudtryk.
 
-- `||example.org^$jsonprune=\$.elems[?(has "\$.a.b.c")]` removes all children of `elems` which have a property selectable by the JSONPath expression `$.a.b.c`.
+- `||example.org^$jsonprune=\$.elems[?(har "\$.a.b.c")]` fjerner alle underordnede til `elems` med en egenskab valgbar af JSONPath-udtrykket `$.a.b.c`.
 
 <details>
 <summary>Input</summary>
@@ -1901,7 +1922,7 @@ In AdGuard for Windows, Mac and Android with [CoreLibs][] v1.11 or later, JSONPa
 
 </details>
 
-- `||example.org^$jsonprune=\$.elems[?(key-eq "\$.a.b.c" "abc")]` removes all children of `elems` which have a property selectable by the JSONPath expression `$.a.b.c` with a value equal to `"abc"`.
+- `||example.org^$jsonprune=\$.elems[?(key-eq "\$.a.b.c" "abc")]` fjerner alle underordnede til `elems` med en egenskab valgbar af JSONPath-udtrykket `$.a.b.c` med en værdi lig med `"abc"`.
 
 <details>
 <summary>Input</summary>
@@ -1938,30 +1959,30 @@ In AdGuard for Windows, Mac and Android with [CoreLibs][] v1.11 or later, JSONPa
 
 :::caution Restriktioner
 
-- `$jsonprune` rules are only compatible with these modifiers: `$domain`, `$third-party`, `$strict-third-party`, `$strict-first-party`, `$app`, `$important`, `$match-case`, and `$xmlhttprequest`.
-- `$jsonprune` rules do not apply if the size of the original response is greater than 10 MB.
+- `$jsonprune`-regler er kun kompatible med modifikatorerne `$domain`, `$third-party`, `$strict-third-party`, `$strict-first-party`, `$app`, `$important`, `$match-case` og `$xmlhttprequest`.
+- `$jsonprune`-regler anvendes ikke, hvis det oprindelige svar er større end 10 MB.
 
 :::
 
 :::info Kompatibilitet
 
-Rules with the `$jsonprune` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.10 or later.
+Regler med modifikatoren `$jsonprune` understøttes af AdGuard til Windows/Mac/Android/Linus med [CoreLibs][] fra v1.10.
 
 :::
 
 #### **`$xmlprune`** {#xmlprune-modifier}
 
-`$xmlprune` rules modify the response to a matching request by removing XML items that match an [XPath 1.0](https://www.w3.org/TR/1999/REC-xpath-19991116/) expression. The expression must return a [node-set](https://www.w3.org/TR/1999/REC-xpath-19991116/#node-sets). `$xmlprune` rules do not modify responses which are not well-formed XML documents.
+`$xmlprune`-regler ændrer svaret på en matchende forespørgsel ved at fjerne XML-elementer matchende et [XPath 1.0](https://www.w3.org/TR/1999/REC-xpath-19991116/)-udtryk. Udtrykket skal returnere et [node-set](https://www.w3.org/TR/1999/REC-xpath-19991116/#node-sets). `$xmlprune`-regler ændrer ikke svar, som ikke er korrekt formaterede XML-dokumenter.
 
 **Syntaks**
 
-- `||example.org^$xmlprune=expression` removes items that match the XPath expression `expression` from the response.
+- `||example.org^$xmlprune=expression` fjerner elementer matchende XPath-udtrykket `-expression` fra svaret.
 
 Due to the way rule parsing works, the characters `$` and `,` must be escaped with `\` inside `expression`.
 
-**Exceptions**
+**Undtagelser**
 
-Basic URL exceptions shall not disable rules with the `$xmlprune` modifier. They can be disabled as described below:
+Basic URL exceptions shall not disable rules with the `$xmlprune` modifier. Disse kan deaktiveres som angivet nedenfor:
 
 - `@@||example.org^$xmlprune` disables all `$xmlprune` rules for responses from URLs matching `||example.org^`.
 - `@@||example.org^$xmlprune=text` disables all `$xmlprune` rules with the value of the `$xmlprune` modifier equal to `text` for responses from URLs matching `||example.org^`.
@@ -2183,7 +2204,7 @@ When multiple `$xmlprune` rules match the same request, they are applied in lexi
 
 :::info Kompatibilitet
 
-Rules with the `$xmlprune` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.15 or later.
+Regler med modifikatoren `$xmlprune` understøttes af AdGuard til Windows/Mac/Android/Linux med [CoreLibs][] fra v1.15.
 
 :::
 
@@ -2215,7 +2236,7 @@ The `$network` modifier can only be used in rules together with the `$app` and `
 
 :::info Kompatibilitet
 
-Only AdGuard for Windows, Mac, and Android are technically capable of using rules with `$network` modifier.
+Kun AdGuard til Windows/Mac/Android er teknisk i stand til at anvende regler med modifikatoren `$network`.
 
 :::
 
@@ -2229,7 +2250,7 @@ In order to use this type of rules, it is required to have a basic understanding
 
 :::
 
-For the requests matching a `$permissions` rule, AdGuard strengthens response's permissions policy by adding an additional permission policy equal to the `$permissions` modifier contents. `$permissions` rules are applied independently from any other rule type. **Only document-level exceptions** can influence it (see the examples section), but no other basic rules.
+For the requests matching a `$permissions` rule, AdGuard strengthens response's permissions policy by adding an additional permission policy equal to the `$permissions` modifier contents. `$permissions` rules are applied independently from any other rule type. **Kun undtagelser på dokumentniveau** kan påvirke den (se eksempelafsnittet), men ingen øvrige basisregler.
 
 **Syntaks**
 
@@ -2245,7 +2266,7 @@ Available directives are listed in the [Permissions Policy](https://developer.mo
 **Eksempler**
 
 - `||example.org^$permissions=autoplay=()` disallows autoplay media requested through the `HTMLMediaElement` interface across `example.org`.
-- `@@||example.org/page/*$permissions=autoplay=()` disables all rules with the `$permissions` modifier exactly matching `autoplay=()` on all the pages matching the rule pattern. For instance, the rule above. It is important to note that the exception rule only takes effect in the case of an **exact value match**. For example, if you want to disable the rule  `$permissions=a=()\,b=()`, you need exception rule `@@$permissions=a=()\,b=()`, and **not** `@@$permissions=b=()\,a=()`, **nor** `@@$permissions=b=()` because `b=()\,a=()` or `b=()` does not match with `a=()\,b=()`.
+- `@@||example.org/page/*$permissions=autoplay=()` disables all rules with the `$permissions` modifier exactly matching `autoplay=()` on all the pages matching the rule pattern. F.eks. reglen ovenfor. It is important to note that the exception rule only takes effect in the case of an **exact value match**. For example, if you want to disable the rule  `$permissions=a=()\,b=()`, you need exception rule `@@$permissions=a=()\,b=()`, and **not** `@@$permissions=b=()\,a=()`, **nor** `@@$permissions=b=()` because `b=()\,a=()` or `b=()` does not match with `a=()\,b=()`.
 - `@@||example.org/page/*$permissions` disables all the `$permissions` rules on all the pages matching the rule pattern.
 - `$domain=example.org|example.com,permissions=storage-access=()\, camera=()` disallows using the Storage Access API to request access to unpartitioned cookies and using video input devices across `example.org` and `example.com`.
 - `$domain=example.org|example.com,permissions=storage-access=()|camera=()` does the same — a `|` can be used to separate the features instead of an escaped comma.
@@ -2281,8 +2302,8 @@ Firefox ignores the `Permissions-Policy` header. For more information, see [this
 
 :::info Kompatibilitet
 
-- Rules with the `$permissions` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.11 or later, and AdGuard Browser Extension with [TSUrlFilter][] v3.0.0 or later.
-- Pipe separator `|` instead of escaped comma is supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.14 or later, and AdGuard Browser Extension with [TSUrlFilter][] v3.0.0 or later.
+- Regler med modifikatoren `$permissions` understøttes af AdGuard til Windows/Mac/Android/Linux med [CoreLins][] fra v1.11 samt AdGuard Browser Extension med [TSUrlFilter][] fra v3.0.0.
+- Pipe-separator, `|`, i stedet for escapet komma, understøttes af AdGuard til Windows/Mac/Android/Linux med [CoreLibs][] fra v1.14 og AdGuard Browser Extension med [TSUrlFilter][] fra v3.0.0.
 
 :::
 
@@ -2315,19 +2336,19 @@ More information on redirects and their usage is available [on GitHub](https://g
 
 **In short: `$important` > `@@` > `$redirect` > `basic rules`.**
 
-Go to [rules priorities](#rule-priorities) for more details.
+Gå til [regelprioriteter](#rule-priorities) for flere detaljer.
 
 ##### `$redirect` modifier limitations {#redirect-modifier-limitations}
 
 :::caution Begrænsninger
 
-In [AdGuard for Chrome MV3][ext-mv3] allowlist rules with `$redirect` are not supported.
+In [AdGuard for Chromium MV3][ext-mv3], allowlist rules with `$redirect` are not supported.
 
 :::
 
 :::info Kompatibilitet
 
-- Rules with `$redirect` modifier are not supported by [AdGuard Content Blocker][and-cb], [AdGuard for iOS][ios-app], and [AdGuard for Safari][ext-saf] .
+- Regler modifikatoren `$redirect` understøttes ikke af [AdGuard Mini til Android][mini-android], [AdGuard til iOS][ios-app] og [AdGuard Mini til Mac][mini-mac] .
 - `$redirect` in uBlock Origin supports specifying priority, e.g. `$redirect=noopjs:42`. AdGuard does not support it and instead just discards the priority postfix.
 
 :::
@@ -2336,7 +2357,7 @@ In [AdGuard for Chrome MV3][ext-mv3] allowlist rules with `$redirect` are not su
 
 This is basically an alias to [`$redirect`](#redirect-modifier) since it has the same "redirection" values and the logic is almost similar. The difference is that `$redirect-rule` is applied only in the case when the target request is blocked by a different basic rule.
 
-Go to [rules priorities](#rule-priorities) for more details.
+Gå til [regelprioriteter](#rule-priorities) for flere detaljer.
 
 Negating `$redirect-rule` works exactly the same way as for regular `$redirect` rules. Even more than that, `@@||example.org^$redirect` will negate both `$redirect` and `$redirect-rule` rules.
 
@@ -2351,7 +2372,7 @@ In this case, only requests to `example.org/script.js` will be "redirected" to `
 
 :::info Kompatibilitet
 
-Rules with `$redirect-rule` modifier are not supported by [AdGuard Content Blocker][and-cb], [AdGuard for iOS][ios-app], [AdGuard for Safari][ext-saf], and [AdGuard for Chrome MV3][ext-mv3]. [The discussion about adding support for `$redirect-rule` rules in Chrome MV3 extensions](https://github.com/w3c/webextensions/issues/493) is currently open.
+Regler med modifikatoren `$redirect-rule` understøttes ikke af [AdGuard Mini til Android][mini-android], [AdGuard til iOS][ios-app], [AdGuard Mini til Mac][mini-mac] og [AdGuard til Chromium MV3][ext-mv3]. [The discussion about adding support for `$redirect-rule` rules in MV3 extensions](https://github.com/w3c/webextensions/issues/493) is currently open.
 
 :::
 
@@ -2371,7 +2392,7 @@ If a request matches multiple `$referrerpolicy` rules not disabled by exceptions
 
 :::info Kompatibilitet
 
-Rules with the `$referrerpolicy` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.12 or later.
+Regler med modifikatoren `$referrerpolicy` understøttes af AdGuard til Windows/Mac/Android/Linux med [CoreLibs][] fra v1.12.
 
 :::
 
@@ -2399,7 +2420,7 @@ Use `@@` to negate `$removeheader`:
 - `@@||example.org^$removeheader` negates **all** `$removeheader` rules for URLs that match `||example.org^`.
 - `@@||example.org^$removeheader=header` negates the rule with `$removeheader=header` for any request matching `||example.org^`.
 
-`$removeheader` rules can also be disabled by `$document` and `$urlblock` exception rules. But basic exception rules without modifiers will not do that. For example, `@@||example.com^` will not disable `$removeheader=p` for requests to `example.com`, but `@@||example.com^$urlblock` will.
+`$removeheader` rules can also be disabled by `$document` and `$urlblock` exception rules. But basic exception rules without modifiers will not do that. For example, `@@||example.com^` will not disable `$removeheader=p` for requests to `example.com`, but `@@||example.com^$urlblock` will. En `$removeheader`-regel med `$important`, der rangerer højere end undtagelsen, gælder stadig; en undtagelse, der også har `$important`, rangerer til gengæld højere end den, f.eks. `@@||example.com^$document,important`.
 
 :::note
 
@@ -2423,7 +2444,7 @@ In case of multiple `$removeheader` rules matching a single request, we will app
 
 :::caution Begrænsninger
 
-[AdGuard for Chrome MV3][ext-mv3] has some limitations:
+[AdGuard for Chromium MV3][ext-mv3] has some limitations:
 
 - Negation and allowlist rules are not supported.
 - Group of similar `$removeheader` rules will be combined into one declarative rule. F.eks.:
@@ -2435,7 +2456,7 @@ In case of multiple `$removeheader` rules matching a single request, we will app
     $xmlhttprequest,removeheader=P2case2
     ```
 
-    is converted to
+    konverteres til
 
     ```bash
     [
@@ -2547,7 +2568,7 @@ This type of rules can only be used [**in trusted filters**](#trusted-filters).
 
 :::info Kompatibilitet
 
-Rules with `$removeheader` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard Browser Extension for Chrome, Firefox, and Edge.
+Regler med modifikatoren `$removeheader` understøttes af AdGuard til Windows/Mac/Android/Linux samt AdGuard Browser Extension til Chrome, Firefox og Edge.
 
 :::
 
@@ -2573,7 +2594,7 @@ You can also use regular expressions to match query parameters and/or their valu
 
 - `$removeparam=/regexp/[options]` — removes query parameters that matches the `regexp` regular expression from URLs of any request. Unlike basic syntax, it means *"remove query parameters normalized to a `name=value` string which match the `regexp` regular expression"*. `[options]` here is the list of regular expression options. At the moment, the only supported option is `i` which makes matching case-insensitive.
 
-**Escaping special characters**
+**Escape af specialtegn**
 
 Special characters should be URL-encoded in a rule to correctly match the URL text.
 
@@ -2622,7 +2643,7 @@ Use `@@` to negate `$removeparam`:
 - `@@||example.org^$removeparam=param` negates the rule with `$removeparam=param` for any request matching `||example.org^`.
 - `@@||example.org^$removeparam=/regexp/` negates the rule with `$removeparam=/regexp/` for any request matching `||example.org^`.
 
-**Multiple rules matching a single request**
+**Flere regler matchende én enkelt forespørgsel**
 
 In the case when multiple `$removeparam` rules match a single request, each of them will be applied one by one.
 
@@ -2662,16 +2683,16 @@ $removeparam=/^(utm_content|utm_campaign|utm_referrer)=/
 
 With these rules, specified UTM parameters will be removed from any request save for requests to `example.org`.
 
-`$removeparam` rules can also be disabled by `$document` and `$urlblock` exception rules. But basic exception rules without modifiers do not do that. For example, `@@||example.com^` will not disable `$removeparam=p` for requests to **example.com**, but `@@||example.com^$urlblock` will.
+`$removeparam` rules can also be disabled by `$document` and `$urlblock` exception rules. But basic exception rules without modifiers do not do that. For example, `@@||example.com^` will not disable `$removeparam=p` for requests to **example.com**, but `@@||example.com^$urlblock` will. En `$removeparam`-regel med `$important`, der rangerer højere end undtagelsen, gælder stadig; en undtagelse, der også har `$important`, rangerer til gengæld højere end den, f.eks. `@@||example.com^$document,important`.
 
 ##### `$removeparam` modifier limitations {#removeparam-modifier-limitations}
 
 :::caution Begrænsninger
 
-[AdGuard for Chrome MV3][ext-mv3] has some limitations:
+[AdGuard for Chromium MV3][ext-mv3] has some limitations:
 
-- Regular expressions, negation and allowlist rules are not supported.
-- Each `$removeparam` rule with a named parameter gets its own declarative rule with a param-aware `urlFilter` (e.g. `^utm_source=`). Chrome DNR applies a redirect only once per navigation, so without this, only the highest-priority rule would fire and the rest would be skipped. The param-aware `urlFilter` makes each rule fire only when its target parameter is present, forming a redirect chain — one parameter stripped per hop — until all are removed. Chrome allows up to 20 hops per navigation, which is enough for real-world tracking URLs. These hops are invisible to users. Example:
+- Regular expressions, inversion (`$removeparam=~param`), and exception rules with `$removeparam`, such as `@@||example.com^$removeparam`, are not supported.
+- Each `$removeparam` rule with a named parameter gets its own declarative rule with a param-aware `urlFilter` (e.g. `^utm_source=`). Chrome DNR applies a redirect only once per navigation, so without this, only the highest-priority rule would fire and the rest would be skipped. The param-aware `urlFilter` makes each rule fire only when its target parameter is present, forming a redirect chain — one parameter stripped per hop — until all are removed. Chrome allows up to 20 hops per navigation, which is enough for real-world tracking URLs. These hops are invisible to users. Eksempel:
 
     ```bash
     ||testcases.adguard.com$xmlhttprequest,removeparam=p1case1
@@ -2680,7 +2701,7 @@ With these rules, specified UTM parameters will be removed from any request save
     $xmlhttprequest,removeparam=p1case2
     ```
 
-    is converted to
+    konverteres til
 
     ```bash
     [
@@ -2784,7 +2805,7 @@ With these rules, specified UTM parameters will be removed from any request save
 
 :::info Kompatibilitet
 
-- Rules with `$removeparam` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.7 or later, and AdGuard Browser Extension v3.6 or later.
+- Regler med modifikatoren `$removeparam` understøttes af AdGuard til Windows, Mac og Android med [CoreLibs][] fra v1.7 og AdGuard BrowserExtension fra v3.6.
 - `$removeparam` syntax for regular expressions is supported AdGuard for Windows, AdGuard for Mac, and AdGuard for Android with [CoreLibs][] v1.8 or later, and AdGuard Browser Extension v4.0 or later.
 - `POST` request types are supported only by AdGuard for Windows, Mac, and Android with [CoreLibs][] v1.10 or later, and AdGuard Browser Extension with [TSWebExtension][] v0.4.6 or later.
 
@@ -2806,7 +2827,7 @@ You will need some knowledge of regular expressions to use `$replace` modifier.
 
 `$replace` value can be empty in the case of exception rules. See examples section for further information.
 
-**Multiple rules matching a single request**
+**Flere regler matchende én enkelt forespørgsel**
 
 In case if multiple `$replace` rules match a single request, we will apply each of them. **The order is defined alphabetically.**
 
@@ -2867,7 +2888,7 @@ Rules with `$replace` modifier are supported by AdGuard for Windows, AdGuard for
 
 #### **`$urltransform`** {#urltransform-modifier}
 
-The `$urltransform` rules allow you to modify the request URL by replacing text matched by a regular expression.
+The `$urltransform` rules allow you to modify the request URL by applying a series of transformations.
 
 **Funktioner**
 
@@ -2877,9 +2898,9 @@ The `$urltransform` rules allow you to modify the request URL by replacing text 
 
 The `$urltransform` value can be empty for exception rules.
 
-**Multiple rules matching a single request**
+**Flere regler matchende én enkelt forespørgsel**
 
-If multiple `$urltransform` rules match a single request, we will apply each of them. **The order is defined alphabetically.**
+If multiple `$urltransform` rules match a single request, they are applied one-by-one in lexicographical order, each rule being applied to the result of the previous one.
 
 **Syntaks**
 
@@ -2916,7 +2937,7 @@ This section only applies to AdGuard for Windows, AdGuard for Mac, AdGuard for A
 
 :::
 
-As stated above, normally `$urltransform` rules are only allowed to change the path and query parts of the URL. However, if the rule's `regexp` begins with the string `^http`, then the full URL is searched and can be modified by the rule. Such a rule will not be applied if the URL transformation can not be achieved via an HTTP redirect (for example, if the request's method is `POST`).
+As stated above, normally `$urltransform` rules are only allowed to change the path and query parts of the URL. However, if the value of the `$urltransform` modifier begins with the string `/^http`, then the full URL becomes the input for, and can be modified by, the rule. Such a rule will not be applied if the URL transformation can not be achieved via an HTTP redirect (for example, if the request's method is `POST`).
 
 **Eksempler**
 
@@ -2965,19 +2986,35 @@ Many websites use tracking URLs to monitor clicks before redirecting to the actu
 
 Below is an example of how to obtain the clean destination link to bypass tracking websites and go directly to the destination.
 
-In our example:
+In our first example, the destination URL is percent-encoded:
 
- 1. The initial URL (with click tracking): `https://www.aff.example.com/visit?url=https%3A%2F%2Fwww.somestore.com%2F%26referrer%3Dhttps%3A%2F%2Fwww.aff.example.com%2F%26ref%3Dref-123`
- 1. Tracking URL after decoding special characters: `https://www.aff.example.com/visit?url=https://www.somestore.com/`
- 1. The website you want to visit: `https://www.somestore.com`
+ 1. The initial URL (with click tracking): `https://www.aff.example.com/visit?url=https%3A%2F%2Fwww.somestore.com%2F&ref=ref-123`
+ 1. Webstedet, der skal besøges: `https://www.somestore.com/`
 
-To clean the URL, we first need to decode special characters (like `%3A` → `:`, `%2F` → `/`, etc.) and extract the real URL from the tracking parameters. We will use the `$urltransform` modifier to do this. The following 4 rules replace URL-encoded symbols with their real characters:
+To clean the URL, extract the encoded destination from the `url` parameter and decode it with the `pct` transformation:
 
-`/^https?:\/\/(?:[a-z0-9-]+\.)*?aff\.example\.com\/visit\?url=/$urltransform=/%3A/:/` `/^https?:\/\/(?:[a-z0-9-]+\.)*?aff\.example\.com\/visit\?url=/$urltransform=/%2F/\//` `/^https?:\/\/(?:[a-z0-9-]+\.)*?aff\.example\.com\/visit\?url=/$urltransform=/%3F/?/` `/^https?:\/\/(?:[a-z0-9-]+\.)*?aff\.example\.com\/visit\?url=/$urltransform=/%3D/=/` `/^https?:\/\/(?:[a-z0-9-]+\.)*?aff\.example\.com\/visit\?url=/$urltransform=/%26/&/`
+```adblock
+/^https?:\/\/(?:[a-z0-9-]+\.)*?aff\.example\.com\/visit\?url=/$urltransform=/^https?:\/\/(?:[a-z0-9-]+\.)*?aff\.example\.com\/visit\?url=([^&]*).*/\$1/|pct
+```
 
-After that, we need to write the rule that will block the tracking website and redirect you directly to the target address (somestore.com):
+The first transformation extracts `https%3A%2F%2Fwww.somestore.com%2F`, and `pct` decodes it to `https://www.somestore.com/`.
 
-`/^https?:\/\/(?:[a-z0-9-]+\.)*?aff\.example\.com\/visit\?url=/$urltransform=/^https?:\/\/(?:[a-z0-9-]+\.)*?aff\.example\.com.*url=([^&]*).*/\$1/`
+If the full target URL with a tracking parameter is Base64-encoded, the same approach can be used with the `b64` transformation, followed by another substitution that removes the tracking parameter:
+
+ 1. Den oprindelige URL (med kliksporing): `https://www.aff.example.com/visit?url=aHR0cHM6Ly93d3cuc29tZXN0b3JlLmNvbS8/cmVmPXJlZi0xMjM=`
+ 1. Webstedet, der ønskes besøgt: `https://www.somestore.com/`
+
+```adblock
+/^https?:\/\/(?:[a-z0-9-]+\.)*?aff\.example\.com\/visit\?url=/$urltransform=/^https?:\/\/(?:[a-z0-9-]+\.)*?aff\.example\.com\/visit\?url=([^&]*).*/\$1/|b64|/[?&]ref=[^&]*//
+```
+
+The first transformation extracts `aHR0cHM6Ly93d3cuc29tZXN0b3JlLmNvbS8/cmVmPXJlZi0xMjM=`, and `b64` decodes it to `https://www.somestore.com/?ref=ref-123`. The final substitution removes the `ref` tracking parameter.
+
+:::caution Changing the origin
+
+Note that in both rules, the `$urltransform` value starts with `/^http`, so the full request URL is transformed. Without this prefix, only the path and query parts of the URL can be transformed.
+
+:::
 
 Tracking links will now be automatically cleaned up, allowing direct navigation to the destination website without tracking.
 
@@ -2997,7 +3034,7 @@ Rules with the `$urltransform` modifier are supported by AdGuard for Windows, Ad
 
 `$urltransform` rules with [content-type modifiers](#content-type-modifiers) are supported starting from [CoreLibs][] v1.19 or later. In earlier versions, content-type modifiers were not allowed with `$urltransform`.
 
-Rules with the `$urltransform` modifier and [content-type modifiers](#content-type-modifiers) are also supported by [AdGuard Browser Extension][ext-chr] v5.5 or later, and by [AdGuard for Chrome MV3][ext-mv3] v5.5 or later with [limitations](#urltransform-modifier-limitations).
+Rules with the `$urltransform` modifier and [content-type modifiers](#content-type-modifiers) are also supported by [AdGuard Browser Extension][ext-chr] v5.5 or later, and by [AdGuard for Chromium MV3][ext-mv3] v5.5 or later with [limitations](#urltransform-modifier-limitations).
 
 :::
 
@@ -3005,16 +3042,16 @@ Rules with the `$urltransform` modifier and [content-type modifiers](#content-ty
 
 :::caution Begrænsninger
 
-In [AdGuard for Chrome MV3][ext-mv3], the `$urltransform` modifier has the following limitations:
+In [AdGuard for Chromium MV3][ext-mv3], the `$urltransform` modifier has the following limitations:
 
-1. **No decode stages** — pipeline transforms containing `b64` (Base64 decode) or `pct` (percent-decode) stages are not supported and will be discarded.
-2. **No global replacement** — only the **first match** is replaced. The `/g` (global) flag is ignored. This is usually not an issue for full-URL transforms anchored with `^`, but path-only patterns that rely on replacing all occurrences will only replace the first one.
-3. **Single redirect per request** — when multiple `$urltransform` rules match the same request, only the highest-priority one takes effect. In CoreLibs, all matching rules are applied sequentially.
+1. **Ingen afkodningstrin** — pipeline-transformationer indeholdende trinnene `b64` (Base64-afkodning) eller `pct` (procentafkodning) understøttes ikke og kasseres derfor.
+2. **Ingen global erstatning** — kun det **første match** erstattes. Flaget `/g` (globalt) ignoreres. Dette er normalt ikke et problem for fuld-URL-transformationer forankret med `^`, men sti-kun-mønstre, som er afhængige af at erstatte alle forekomster, vil kun erstatte den første.
+3. **Enkelt omdirigering pr. forespørgsel** — når flere `$urltransform`-regler matcher den samme forespørgsel, træder kun den højestprioriterede i kraft. I CoreLibs anvendes alle matchende regler sekventielt.
 :::
 
 #### **`$reason`** {#reason-modifier}
 
-The `$reason` modifier allows you to add a custom explanation message that will be displayed on the blocking page when a request is blocked by this rule. This modifier only works with the `$document` content-type modifier.
+The `$reason` modifier allows you to add a custom explanation message that will be displayed on the blocking page when a request is blocked by this rule. This modifier only works with the `$document` content-type modifier or `$all`.
 
 **Character limitations and escaping requirements:**
 
@@ -3043,7 +3080,10 @@ Instead of custom text, you can use predefined tokens that will be automatically
 
 :::info Kompatibilitet
 
-AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with CoreLibs v1.20 or later support rules with the `$reason` modifier. AdGuard Content Blocker does not support these rules.
+- Rules with the `$reason` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.20 or later.
+- Rules with the `$reason` modifier are supported by [AdGuard Browser Extension][ext-chr], [AdGuard for Chromium MV3][ext-mv3], and [AdGuard for Firefox][ext-ff] v5.7 or later.
+- AdGuard for iOS and AdGuard Mini for Mac do not support this modifier: Safari cannot show a custom blocking page. SafariConverterLib will discard the modifier during conversion (see [SafariConverterLib#83](https://github.com/AdguardTeam/SafariConverterLib/issues/83)).
+- AdGuard Mini for Android does not support these rules.
 
 :::
 
@@ -3060,7 +3100,7 @@ AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux
 
 :::info Kompatibilitet
 
-Rules with `noop` modifier are not supported by AdGuard Content Blocker.
+Rules with `noop` modifier are not supported by AdGuard Mini for Android.
 
 :::
 
@@ -3080,7 +3120,7 @@ Usually, blocked requests look like a server error to browser. If you use `$empt
 
 :::info Kompatibilitet
 
-Rules with `$empty` modifier are not supported by AdGuard Content Blocker, AdGuard for iOS, and AdGuard for Safari.
+Rules with `$empty` modifier are not supported by AdGuard Mini for Android, AdGuard for iOS, and AdGuard Mini for Mac.
 
 :::
 
@@ -3100,7 +3140,7 @@ As a response to blocked request AdGuard returns a short video placeholder.
 
 :::info Kompatibilitet
 
-Rules with `$mp4` modifier are not supported by AdGuard Content Blocker, AdGuard for iOS, and AdGuard for Safari.
+Rules with `$mp4` modifier are not supported by AdGuard Mini for Android, AdGuard for iOS, and AdGuard Mini for Mac.
 
 :::
 
@@ -3130,8 +3170,8 @@ The base priority of any rule is 1. If the calculated priority is a floating-poi
 
 :::info Kompatibilitet
 
-- The concept of priority has been introduced in [TSUrlFilter][] v2.1.0 and [CoreLibs][] v1.13. Before that AdGuard didn't have any special priority computation algorithm and collisions handling could be different depending on AdGuard product and version.
-- AdGuard for iOS, Safari, and AdGuard Content Blocker rely on the browsers implementation and they cannot follow the rules specified here.
+- The concept of priority has been introduced in [TSUrlFilter][] v2.1.0 and [CoreLibs][] v1.13. Before that AdGuard didn’t have any special priority computation algorithm and collisions handling could be different depending on AdGuard product and version.
+- AdGuard for iOS, Safari, and AdGuard Mini for Android rely on the browsers implementation and they cannot follow the rules specified here.
 
 :::
 
@@ -3306,23 +3346,23 @@ The [`$replace`](#replace-modifier) modifier takes precedence over all blocking 
 
 However, basic rules may not be enough to block ads. Sometimes you need to hide an element or change part of the HTML code of a web page without breaking anything. The rules described in this section are created specifically for this purpose.
 
-| Categories \ Products                     | [CoreLibs apps][cl-apps] | [AdGuard for Chromium][ext-chr] | [AdGuard for Chrome MV3][ext-mv3] | [AdGuard for Firefox][ext-ff] | [AdGuard til iOS][ios-app] | [AdGuard til Safari][ext-saf] | [AdGuard Content Blocker][and-cb] |
-| ------------------------------------------ |:------------------------:|:-------------------------------:|:---------------------------------:|:-----------------------------:|:--------------------------:|:-----------------------------:|:---------------------------------:|
-| [Element hiding](#cosmetic-elemhide-rules) |            ✅             |                ✅                |                 ✅                 |               ✅               |             ✅              |               ✅               |                 ✅                 |
-| [CSS rules](#cosmetic-css-rules)           |            ✅             |                ✅                |                 ✅                 |               ✅               |             ✅              |               ✅               |                 ❌                 |
-| [Extended CSS](#extended-css-selectors)    |            ✅             |                ✅                |                 ✅                 |               ✅               |             ✅              |               ✅               |                 ❌                 |
-| [HTML filtering](#html-filtering-rules)    |            ✅             |                ❌                |                 ❌                 |               ✅               |             ❌              |               ❌               |                 ❌                 |
-| [JavaScript](#javascript-rules)            |            ✅             |                ✅                |                 ✅                 |               ✅               |             ✅              |               ✅               |                 ❌                 |
-| [Scriptlets](#scriptlets)                  |            ✅             |                ✅                |                 ✅                 |               ✅               |             ✅              |               ✅               |                 ❌                 |
+| Categories \ Products                     | [CoreLibs-apps][cl-apps] | [AdGuard til Chromium][ext-chr] | [AdGuard til Chrome MV3][ext-mv3] | [AdGuard til Firefox][ext-ff] | [AdGuard til iOS][ios-app] | [AdGuard Mini til Mac][mini-mac] | [AdGuard Mini til Android][mini-android] |
+| ------------------------------------------ |:------------------------:|:-------------------------------:|:---------------------------------:|:-----------------------------:|:--------------------------:|:--------------------------------:|:----------------------------------------:|
+| [Element hiding](#cosmetic-elemhide-rules) |            ✅             |                ✅                |                 ✅                 |               ✅               |             ✅              |                ✅                 |                    ✅                     |
+| [CSS rules](#cosmetic-css-rules)           |            ✅             |                ✅                |                 ✅                 |               ✅               |             ✅              |                ✅                 |                    ❌                     |
+| [Extended CSS](#extended-css-selectors)    |            ✅             |                ✅                |                 ✅                 |               ✅               |             ✅              |                ✅                 |                    ❌                     |
+| [HTML filtering](#html-filtering-rules)    |            ✅             |                ❌                |                 ❌                 |               ✅               |             ❌              |                ❌                 |                    ❌                     |
+| [JavaScript](#javascript-rules)            |            ✅             |                ✅                |                 ✅                 |               ✅               |             ✅              |                ✅                 |                    ❌                     |
+| [Scriptlets](#scriptlets)                  |            ✅             |                ✅                |                 ✅                 |               ✅               |             ✅              |                ✅                 |                    ❌                     |
 
 :::note
 
-- ✅ — fully supported
-- ❌ — not supported
+- ✅ — fuldt understøttet
+- ❌ — uunderstøttet
 
 :::
 
-## Cosmetic rules {#cosmetic-rules}
+## Kosmetiske regler {#cosmetic-rules}
 
 :::info
 
@@ -3350,7 +3390,7 @@ If you want to limit the rule application area to certain domains, just enter th
 
 This rule will be also applied to all subdomains of `example.org` and `example.com`.
 
-If you want the rule not to be applied to certain domains, start a domain name with `~` sign. For example: `~example.org##selector`.
+Ønskes reglen ikke anvendt på visse domæner, start domænenavnet med tegnet `~`. For example: `~example.org##selector`.
 
 You can use both approaches in a single rule. For example, `example.org,~subdomain.example.org##domain` will work for `example.org` and all subdomains, **except `subdomain.example.org`**.
 
@@ -3366,11 +3406,11 @@ Element hiding rules are not dependent on each other. If there is a rule `exampl
 - `example.com,example.org###adblock` — hides an element with attribute `id` equals `adblock` at `example.com`, `example.org` and all subdomains.
 - `~example.com##.textad` — hides an element with the class `textad` at all domains, except `example.com` and its subdomains.
 
-**Limitations**
+**Begrænsninger**
 
-Safari does not support both allowed and disallowed domains. So the rules like `example.org,~foo.example.org##.textad` are invalid in AdGuard for Safari.
+Safari does not support both allowed and disallowed domains. So the rules like `example.org,~foo.example.org##.textad` are invalid in AdGuard Mini for Mac.
 
-**Exceptions**
+**Undtagelser**
 
 Exceptions can disable some rules on particular domains. They are very similar to usual exception rules, but instead of `##` you have to use `#@#`.
 
@@ -3423,7 +3463,7 @@ example.com#$#body { background-color: #333!important; }
 
 This rule will apply a style `background-color: #333!important;` to the `body` element at `example.com` and all subdomains.
 
-**Exceptions**
+**Undtagelser**
 
 Just like with element hiding, there is a type of rules that disable the selected CSS style rule for particular domains. Exception rule syntax is almost the same, you just have to change `#$#` to `#@$#`.
 
@@ -3449,7 +3489,7 @@ Styles that lead to loading any resource are forbidden. Basically, it means that
 
 :::info Kompatibilitet
 
-CSS rules are not supported by AdGuard Content Blocker.
+CSS rules are not supported by AdGuard Mini for Android.
 
 CSS rules may operate differently [depending on the platform](#cosmetic-rules-priority).
 
@@ -3477,7 +3517,7 @@ example.org#@#body{remove:true;}
 
 ### Extended CSS selectors {#extended-css-selectors}
 
-- [Limitations](#extended-css-limitations)
+- [Begrænsninger](#extended-css-limitations)
 - [Pseudo-class `:has()`](#extended-css-has)
 - [Pseudo-class `:contains()`](#extended-css-contains)
 - [Pseudo-class `:matches-css()`](#extended-css-matches-css)
@@ -3487,9 +3527,11 @@ example.org#@#body{remove:true;}
 - [Pseudo-class `:nth-ancestor()`](#extended-css-nth-ancestor)
 - [Pseudo-class `:upward()`](#extended-css-upward)
 - [Pseudo-class `:remove()` and pseudo-property `remove`](#remove-pseudos)
+- [Pseudo-class `:remove-attr()`](#extended-css-remove-attr)
+- [Pseudo-class `:remove-class()`](#extended-css-remove-class)
 - [Pseudo-class `:is()`](#extended-css-is)
 - [Pseudo-class `:not()`](#extended-css-not)
-- [Pseudoklasse `:empty-trimmed`](#extended-css-empty-trimmed)
+- [Pseudo-class `:empty-trimmed`](#extended-css-empty-trimmed)
 - [Pseudo-class `:if-not()` (removed)](#extended-css-if-not)
 
 CSS 3.0 is not always enough to block ads. To solve this problem AdGuard extends CSS capabilities by adding support for the new pseudo-elements. We have developed a separate [open-source library](https://github.com/AdguardTeam/ExtendedCss) for non-standard element selecting and applying CSS styles with extended properties.
@@ -3502,7 +3544,7 @@ Extended selectors can be used in any cosmetic rule, whether they are [element h
 
 :::info Kompatibilitet
 
-Rules with extended CSS selectors are not supported by AdGuard Content Blocker.
+Rules with extended CSS selectors are not supported by AdGuard Mini for Android.
 
 :::
 
@@ -3540,11 +3582,9 @@ Pseudo-class names are case-insensitive, e.g. `:HAS()` works as `:has()`. Still 
 
 1. CSS [comments](https://developer.mozilla.org/en-US/docs/Web/CSS/Comments) and [at-rules](https://developer.mozilla.org/en-US/docs/Web/CSS/At-rule) are not supported.
 
-2. Specific pseudo-class may have its own limitations: [`:has()`](#extended-css-has-limitations), [`:xpath()`](#extended-css-xpath-limitations), [`:nth-ancestor()`](#extended-css-nth-ancestor-limitations), [`:upward()`](#extended-css-upward-limitations), [`:is()`](#extended-css-is-limitations), [`:not()`](#extended-css-not-limitations), and [`:remove()`](#extended-css-remove-limitations).
+2. Specific pseudo-class may have its own limitations: [`:has()`](#extended-css-has-limitations), [`:xpath()`](#extended-css-xpath-limitations), [`:nth-ancestor()`](#extended-css-nth-ancestor-limitations), [`:upward()`](#extended-css-upward-limitations), [`:is()`](#extended-css-is-limitations), [`:not()`](#extended-css-not-limitations), [`:remove()`](#extended-css-remove-limitations), [`:remove-attr()`](#extended-css-remove-attr-limitations), and [`:remove-class()`](#extended-css-remove-class-limitations).
 
 #### Pseudo-class `:has()` {#extended-css-has}
-
-Draft CSS 4.0 specification describes the [`:has()` pseudo-class](https://www.w3.org/TR/selectors-4/#relational). Unfortunately, [it is not yet supported](https://caniuse.com/css-has) by all popular browsers.
 
 :::note
 
@@ -3553,15 +3593,15 @@ Rules with the `:has()` pseudo-class must use the [native implementation of `:ha
 AdGuard products support the native implementation of `:has()`:
 
 - AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux **support** it with [CoreLibs][] v1.12 or later.
-- AdGuard for iOS and AdGuard for Safari **support** it with [SafariConverterLib](#safari-converter-lib) v2.0.39 and [Safari browser v16.4][safari-16.4] or later.
+- AdGuard for iOS and AdGuard Mini for Mac **support** it with [SafariConverterLib](#safari-converter-lib) v2.0.39 or later and [Safari browser v16.4][safari-16.4] or later. Safari supports native `:has()` since 15.4, but content blockers apply `:has()` rules only since 16.4 ([WebKit bug 250609][webkit-250609]).
 - AdGuard Browser Extension **supports** it in v5.3 or later:
     - **Manifest V3** (Chromium-based): always uses native `:has()` by default.
     - **Manifest V2**: Detects native `:has()` support using `CSS.supports()` and falls back to ExtendedCss if the browser doesn’t support it natively.
-- All other AdGuard products **do not support** it.
+- AdGuard Mini for Android passes native `:has()` to the browser. They work only if the engine supports `:has()`: Samsung Internet 20+ and Yandex Browser 23+. Content Blocker does not support ExtendedCss, so it cannot fall back.
 
 To force the ExtendedCss implementation of `:has()` to be used (regardless of native support), use the `#?#` or `#$?#` rule markers explicitly, e.g., `example.com#?#p:has(> a)` or `example.com#$?#div:has(> span) { display: none !important; }`.
 
-And since the `:has()` pseudo-class cannot be nested within another `:has()` in native implementation, e.g. `div:has(p:has(a))`, it is always treated as extended in AdGuard Browser Extension.
+And since the `:has()` pseudo-class cannot be nested within another `:has()` in native implementation, e.g. `div:has(p:has(a))`, such rules are always treated as extended CSS in products that support ExtendedCss. AdGuard Mini for Android drops them.
 
 :::
 
@@ -3569,7 +3609,7 @@ And since the `:has()` pseudo-class cannot be nested within another `:has()` in 
 
 Synonyms `:-abp-has()` is supported by ExtendedCss for better compatibility.
 
-:::danger Removal notice
+:::danger – Meddelelse om fjernelse
 
 `:if()` is no longer supported as a synonym for `:has()`.
 
@@ -3581,7 +3621,7 @@ Synonyms `:-abp-has()` is supported by ExtendedCss for better compatibility.
 [target]:has(selector)
 ```
 
-- `target` — valgfri, standard eller udvidet CSS-vælger, kan udelades ved tjek af *ethvert* element
+- `target` — optional, standard or extended CSS selector, can be skipped for checking *any* element
 - `selector` — required, standard or extended CSS selector
 
 The pseudo-class `:has()` selects the `target` elements that fit to the `selector`. Also the `selector` can start with a combinator.
@@ -3678,7 +3718,7 @@ Synonyms `:-abp-contains()` and `:has-text()` are supported for better compatibi
 [target]:contains(match)
 ```
 
-- `target` — valgfri, standard eller udvidet CSS-vælger, kan udelades ved tjek af *ethvert* element
+- `target` — optional, standard or extended CSS selector, can be skipped for checking *any* element
 - `match` — required, string or regular expression for matching element `textContent`. Regular expression flags are supported.
 
 **Eksempler**
@@ -3727,7 +3767,7 @@ The `:matches-css()` pseudo-class allows to match the element by its current sty
 [target]:matches-css([pseudo-element, ] property: pattern)
 ```
 
-- `target` — valgfri, standard eller udvidet CSS-vælger, kan udelades ved tjek af *ethvert* element
+- `target` — optional, standard or extended CSS selector, can be skipped for checking *any* element
 - `pseudo-element` — optional, valid standard pseudo-element, e.g. `before`, `after`, `first-line`, etc.
 - `property` — required, a name of CSS property to check the element for
 - `pattern` — required, a value pattern that is using the same simple wildcard matching as in the basic URL filtering rules or a regular expression. For this type of matching, AdGuard always does matching in a case-insensitive manner. In the case of a regular expression, the pattern looks like `/regexp/`.
@@ -3794,11 +3834,11 @@ The `:matches-attr()` pseudo-class allows selecting an element by its attributes
 [target]:matches-attr("name"[="value"])
 ```
 
-- `target` — valgfri, standard eller udvidet CSS-vælger, kan udelades ved tjek af *ethvert* element
+- `target` — optional, standard or extended CSS selector, can be skipped for checking *any* element
 - `name` — required, simple string *or* string with wildcard *or* regular expression for attribute name matching
 - `value` — optional, simple string *or* string with wildcard *or* regular expression for attribute value matching
 
-**Escaping special characters**
+**Escape af specialtegn**
 
 For **regexp** patterns `"` and `\` should be **escaped**, e.g. `div:matches-attr(class=/[\\w]{5}/)`.
 
@@ -3850,11 +3890,11 @@ The `:matches-property()` pseudo-class allows selecting an element by matching i
 [target]:matches-property("name"[="value"])
 ```
 
-- `target` — valgfri, standard eller udvidet CSS-vælger, kan udelades ved tjek af *ethvert* element
+- `target` — optional, standard or extended CSS selector, can be skipped for checking *any* element
 - `name` — required, simple string *or* string with wildcard *or* regular expression for element property name matching
 - `value` — optional, simple string *or* string with wildcard *or* regular expression for element property value matching
 
-**Escaping special characters**
+**Escape af specialtegn**
 
 For **regexp** patterns `"` and `\` must be escaped, e.g. `div:matches-property(prop=/[\\w]{4}/)`.
 
@@ -3963,7 +4003,7 @@ subject:nth-ancestor(n)
 ```
 
 - `subject` — required, standard or extended CSS selector
-- `n` — required, number >= 1 and < 256, distance to the needed ancestor from the element selected by `subject`
+- `n` — obligatorisk, nummer >= 1 og < 256, afstand til den nødvendige overordnede fra elementet valgt af `subject`
 
 **Syntaks**
 
@@ -3972,7 +4012,7 @@ subject:nth-ancestor(n)
 ```
 
 - `subject` — required, standard or extended CSS selector
-- `n` — required, number >= 1 and < 256, distance to the needed ancestor from the element selected by `subject`
+- `n` — obligatorisk, nummer >= 1 og < 256, afstand til den nødvendige overordnede fra elementet valgt af `subject`
 
 ##### `:nth-ancestor()` limitations {#extended-css-nth-ancestor-limitations}
 
@@ -4081,6 +4121,77 @@ Rules with the `remove` pseudo-property must use `#$?#` marker: `$` for CSS-styl
 
 :::
 
+#### Pseudo-class `:remove-attr()` {#extended-css-remove-attr}
+
+The `:remove-attr()` pseudo-class removes attributes from matching elements instead of hiding them. It is compatible with the [`:remove-attr()`](https://github.com/gorhill/uBlock/wiki/Static-filter-syntax#subjectremove-attrarg-subjectremove-classarg) action operator of uBlock Origin.
+
+**The pseudo-class can be placed only at the end of a selector.**
+
+**Syntaks**
+
+```text
+target:remove-attr(attr)
+```
+
+- `target` — required, standard or extended CSS selector; use the universal selector `*` to apply the action to any element
+- `attr` — required, an attribute name for exact match (optionally quoted, e.g. `"onclick"`), or a regexp literal `/.../` with optional `i`, `m`, `u` flags
+
+:::info Kompatibilitet
+
+Added in ExtendedCSS v2.3.0.
+
+Rules with the `:remove-attr()` pseudo-class are supported by AdGuard Browser Extension v5.6 or later. Such rules do not work in AdGuard Mini for Android.
+
+:::
+
+**Eksempler**
+
+```adblock
+a:remove-attr(href)
+*:remove-attr(onclick)
+div:remove-attr(/^on[a-z]+/)
+div:remove-attr(/^data-(foo|bar)$/i)
+```
+
+##### `:remove-attr()`-begrænsninger {#extended-css-remove-attr-limitations}
+
+The `:remove-attr()` pseudo-class works only at the end of a selector. All style properties declared in the same rule are ignored except for the [`debug` pseudo-property](#selectors-debug-mode). Unlike the [`remove-attr` scriptlet](#scriptlets), the pseudo-class does not require a [trusted filter](#trusted-filters).
+
+#### Pseudo-class `:remove-class()` {#extended-css-remove-class}
+
+The `:remove-class()` pseudo-class removes classes from matching elements instead of hiding them. It is compatible with the [`:remove-class()`](https://github.com/gorhill/uBlock/wiki/Static-filter-syntax#subjectremove-attrarg-subjectremove-classarg) action operator of uBlock Origin.
+
+**The pseudo-class can be placed only at the end of a selector.**
+
+**Syntaks**
+
+```text
+target:remove-class(class)
+```
+
+- `target` — required, standard or extended CSS selector; use the universal selector `*` to apply the action to any element
+- `class` — required, a class name for exact match (optionally quoted, e.g. `"ads"`), or a regexp literal `/.../` with optional `i`, `m`, `u` flags
+
+:::info Kompatibilitet
+
+Added in ExtendedCSS v2.3.0.
+
+Rules with the `:remove-class()` pseudo-class are supported by AdGuard Browser Extension v5.6 or later. Such rules do not work in AdGuard Mini for Android.
+
+:::
+
+**Eksempler**
+
+```adblock
+div:remove-class(ads)
+*:remove-class(ads)
+div:remove-class(/^ad-/)
+```
+
+##### `:remove-class()` begrænsninger {#extended-css-remove-class-limitations}
+
+The `:remove-class()` pseudo-class works only at the end of a selector. All style properties declared in the same rule are ignored except for the [`debug` pseudo-property](#selectors-debug-mode). Unlike the [`remove-class` scriptlet](#scriptlets), the pseudo-class does not require a [trusted filter](#trusted-filters).
+
 #### Pseudo-class `:is()` {#extended-css-is}
 
 The `:is()` pseudo-class allows to match any element that can be selected by any of selectors passed to it. Invalid selectors are skipped and the pseudo-class deals with valid ones with no error thrown. Our implementation of the [native `:is()` pseudo-class](https://developer.mozilla.org/en-US/docs/Web/CSS/:is).
@@ -4091,7 +4202,7 @@ The `:is()` pseudo-class allows to match any element that can be selected by any
 [target]:is(selectors)
 ```
 
-- `target` — valgfri, standard eller udvidet CSS-vælger, kan udelades ved tjek af *ethvert* element
+- `target` — optional, standard or extended CSS selector, can be skipped for checking *any* element
 - `selectors` — [*forgiving selector list*](https://drafts.csswg.org/selectors-4/#typedef-forgiving-selector-list) of standard or extended selectors. For extended selectors, only compound selectors are supported, not complex.
 
 ##### `:is()` limitations {#extended-css-is-limitations}
@@ -4137,7 +4248,7 @@ The `:not()` pseudo-class allows to select elements which are *not matched* by s
 [target]:not(selectors)
 ```
 
-- `target` — valgfri, standard eller udvidet CSS-vælger, kan udelades ved tjek af *ethvert* element
+- `target` — optional, standard or extended CSS selector, can be skipped for checking *any* element
 - `selectors` — list of standard or extended selectors
 
 ##### `:not()` limitations {#extended-css-not-limitations}
@@ -4163,17 +4274,17 @@ The `:not()` is considered as a standard CSS pseudo-class inside the argument of
 </div>
 ```
 
-#### Pseudoklasse `:empty-trimmed` {#extended-css-empty-trimmed}
+#### Pseudo-class `:empty-trimmed` {#extended-css-empty-trimmed}
 
 The `:empty-trimmed` pseudo-class allows selecting elements without text content. Unlike the native CSS [`:empty`](https://developer.mozilla.org/en-US/docs/Web/CSS/:empty) pseudo-class, which matches elements that have no child nodes at all (no elements, no text nodes), `:empty-trimmed` checks `textContent` of the element **and its descendants**. It also matches elements whose text content consists only of whitespace, including non-breaking spaces such as `&nbsp;`.
 
 **Syntaks**
 
 ```text
-[mål]:empty-trimmed
+[target]:empty-trimmed
 ```
 
-- `target` — valgfri, standard eller udvidet CSS-vælger, kan udelades ved tjek af *ethvert* element
+- `target` — optional, standard or extended CSS selector, can be skipped for checking *any* element
 
 :::note
 
@@ -4185,7 +4296,7 @@ This pseudo-class has no arguments.
 
 Added in ExtendedCSS v2.0.0.
 
-Rules with the `:empty-trimmed` pseudo-class are supported by AdGuard Browser Extension v5.5 or later. Such rules do not work in AdGuard Content Blocker.
+Rules with the `:empty-trimmed` pseudo-class are supported by AdGuard Browser Extension v5.5 or later. Such rules do not work in AdGuard Mini for Android.
 
 :::
 
@@ -4199,9 +4310,9 @@ Rules with the `:empty-trimmed` pseudo-class are supported by AdGuard Browser Ex
   <p id="empty"></p>
   <p id="spaces">   </p>
   <p id="nbsp">&nbsp;</p>
-  <p id="text">hej</p>
+  <p id="text">hello</p>
   <p id="child-empty"><span></span></p>
-  <p id="child-text"><span>verden</span></p>
+  <p id="child-text"><span>world</span></p>
   <p id="comment"><!-- hidden --></p>
   <p id="zwsp">&#x200B;</p>
 </div>
@@ -4221,9 +4332,9 @@ Zero-width characters such as zero-width space (`\u200B`) are **not** treated as
 
 #### Pseudo-class `:if-not()` (removed) {#extended-css-if-not}
 
-:::danger Removal notice
+:::danger – Meddelelse om fjernelse
 
-The `:if-not()` pseudo-class is removed and is no longer supported. Rules with it are considered as invalid.
+The `:if-not()` pseudo-class is removed and is no longer supported. Regler, som bruger den, anses som ugyldige.
 
 :::
 
@@ -4239,7 +4350,7 @@ The way **element hiding** and **CSS rules** are applied is platform-specific.
 
 **Extended CSS selectors** use JavaScript to work and basically add an inline style themselves, therefore they can override any style.
 
-## HTML filtering rules {#html-filtering-rules}
+## HTML-filtreringsregler {#html-filtering-rules}
 
 In most cases, the basis and cosmetic rules are enough to filter ads. But sometimes it is necessary to change the HTML-code of the page itself before it is loaded. This is when you need filtering rules for HTML content. They allow to indicate the HTML elements to be cut out before the browser loads the page.
 
@@ -4327,20 +4438,43 @@ In addition to checking standard HTML attributes, you can filter elements based 
 
 The recommended way to filter elements by their content is using the `:contains()` pseudo-class. It allows you to target elements based on the actual text or script variables they contain, supporting both plain text strings and regular expressions.
 
-**Eksempler:**
+**Examples:**
 
-```example.com$$script:contains(Adverts)
-example.com$$div:contains("Sponsored by")
+```adblock
+example.com$$script:contains(Adverts)
+example.com$$div:contains(Sponsored by)
 example.com$$script:contains(/ad_system_\d+/)
 ```
 
 The first rule removes any `<script>` tag containing the word `Adverts`. The second targets any `<div>` containing the phrase `Sponsored by`. The third rule utilizes a regular expression to match dynamic script patterns.
+
+:::note
+
+The argument of `:contains()` is the raw text between the parentheses, taken as-is: quotes (of any kind), if present, are literal characters of the text to match, not delimiters. For example, `:contains("Sponsored by")` matches text containing the characters `"Sponsored by"` (double quotes included). The argument may also contain unbalanced parentheses, e.g. `:contains((function(g,b,a,c,e,d)`.
+
+:::
 
 :::caution Deprecation notice
 
 The attributes listed below are legacy features kept only for backward compatibility. They may become unsupported in future updates. Prefer using the `:contains()` pseudo-class where it is available.
 
 :::
+
+Each of these attributes has an equivalent `:contains()` form, and filter lists are converted to these forms where possible:
+
+| Attributform                                    | Ækvivalent `:contains()`-form                          |
+| ----------------------------------------------- | ------------------------------------------------------ |
+| `$$div[tag-content="banner"]`                   | `$$div:contains(banner)`                               |
+| `$$div[wildcard="*banner*"]`                    | `$$div:contains(/^.*banner.*$/s)`                      |
+| `$$div[min-length="400"]`                       | `$$div:contains(/^(?=.{400,}$).*/s)`                   |
+| `$$div[min-length="400"][max-length="800"]`     | `$$div:contains(/^(?=.{400,800}$).*/s)`                |
+| `$$div[tag-content="banner"][max-length="400"]` | `$$div:contains(banner):contains(/^(?=.{0,400}$).*/s)` |
+
+There is no `:contains()` equivalent for `[min-length]` and `[max-length]` values above `65535`: the generated regular expression would exceed the [quantifier limit](#html-filtering-rules--contains). Rules with such values keep the attribute form:
+
+```adblock
+$$div[tag-content="banner"][max-length="300000"]
+```
 
 #### `tag-content`
 
@@ -4392,10 +4526,6 @@ This limitation does not apply to AdGuard Browser Extension v5.3 or later.
 
 Specifies the maximum length for content of HTML element. If this parameter is set and the content length exceeds the value, a rule does not apply to the element.
 
-**Default value**
-
-If this parameter is not specified, the `max-length` is considered to be 8192.
-
 F.eks.:
 
 ```adblock
@@ -4439,16 +4569,15 @@ This limitation does not apply to AdGuard Browser Extension v5.3 or later.
 ##### Syntaks
 
 ```text
-:contains(unquoted text)
+:contains(value)
 ```
 
-or
+where `value` is:
 
-```text
-:contains(/reg(ular )?ex(pression)?/)
-```
+- Raw text between the parentheses of the pseudo-class, taken as-is and matched as a literal substring. Quotes (of any kind) inside the text are literal characters of the matched text, not delimiters: `:contains("Sponsored by")` matches text containing the characters `"Sponsored by"` (double quotes included). The text may also contain unbalanced parentheses, e.g. `:contains((function(g,b,a,c,e,d)` — the argument runs from the opening parenthesis up to the last closing parenthesis of the selector.
+- Argument in the `/regexp/flags` form is treated as a regular expression.
 
-:::note Compatibility
+:::note
 
 `:-abp-contains()` and `:has-text()` are synonyms for `:contains()`.
 
@@ -4457,6 +4586,8 @@ or
 :::info Kompatibilitet
 
 The `:contains()` pseudo-class is supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, AdGuard for Linux with [CoreLibs][] v1.13 or later, and AdGuard Browser Extension v5.3 or later.
+
+Arguments with unbalanced parentheses are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, AdGuard for Linux with [CoreLibs][] v1.13 or later, and by AdGuard Browser Extension for Firefox starting from v5.6.
 
 :::
 
@@ -4468,9 +4599,13 @@ A `:contains()` pseudo-class must not appear in a selector to the left of a `>` 
 
 This limitation does not apply to AdGuard Browser Extension v5.3 or later.
 
+A regular expression argument is compiled by the regular expression engine of the product. In AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux the engine is PCRE2, which limits the number in a repetition (quantifier) — `{n}`, `{n,m}`, `{n,}` — to `65535`. A pattern with a larger number is invalid, and the rule is ignored by these products.
+
+This is why a content length condition cannot use a value above `65535` in these products: the length is matched with a quantifier, so the pattern `/^(?=.{0,300000}$).*/s` is invalid. To match elements by a larger content length, use the [`max-length`](#max-length) or [`min-length`](#min-length) attribute.
+
 :::
 
-### Exceptions
+### Undtagelser
 
 Similar to hiding rules, there is a special type of rules that disable the selected HTML filtering rule for particular domains. The syntax is the same, you just have to change `$$` to `$@$`.
 
@@ -4513,7 +4648,7 @@ rule = [domains] "#%#" script
 
 - `example.org#%#window.__gaq = undefined;` executes the code `window.__gaq = undefined;` on all pages at `example.org` and all subdomains.
 
-**Exceptions**
+**Undtagelser**
 
 Similar to hiding rules, there is a special type of rules that disable the selected JavaScript rule for particular domains. The syntax is the same, you just have to change `#%#` to `#@%#`.
 
@@ -4545,7 +4680,7 @@ JavaScript rules can only be used [**in trusted filters**](#trusted-filters).
 
 :::info Kompatibilitet
 
-JavaScript rules are not supported by AdGuard Content Blocker.
+JavaScript rules are not supported by AdGuard Mini for Android.
 
 :::
 
@@ -4646,7 +4781,7 @@ Scriptlets rules can only be used [**in trusted filters**](#trusted-filters).
 
 :::info Kompatibilitet
 
-Scriptlet rules are not supported by AdGuard Content Blocker.
+Scriptlet rules are not supported by AdGuard Mini for Android.
 
 The full syntax of scriptlet exception rules is supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs][] v1.16 or later, and AdGuard Browser Extension for Chrome, Firefox, and Edge with [TSUrlFilter][] v3.0 or later. Previous versions only support exception rules that disable specific scriptlets.
 
@@ -4670,7 +4805,7 @@ Trusted scriptlets rules can only be used [**in trusted filters**](#trusted-filt
 
 :::info Kompatibilitet
 
-Trusted scriptlets rules are not supported by AdGuard Content Blocker.
+Trusted scriptlets rules are not supported by AdGuard Mini for Android.
 
 :::
 
@@ -4696,18 +4831,18 @@ For example, `[$domain=example.com,app=test_app]##selector`.
 
 In the modifiers values, the following characters must be escaped: `[`, `]`, `,`, and `\` (unless it is used for the escaping). Use `\` to escape them. For example, an escaped bracket looks like this: `\]`.
 
-| Modifier \ Products                  | [CoreLibs apps][cl-apps] |        [AdGuard for Chromium][ext-chr]         |        [AdGuard for Chrome MV3][ext-mv3]         |         [AdGuard for Firefox][ext-ff]          | [AdGuard til iOS][ios-app] | [AdGuard til Safari][ext-saf] | [AdGuard Content Blocker][and-cb] |
-| ------------------------------------- |:------------------------:|:----------------------------------------------:|:------------------------------------------------:|:----------------------------------------------:|:--------------------------:|:-----------------------------:|:---------------------------------:|
-| [$app](#non-basic-app-modifier)       |            ✅             |                       ❌                        |                        ❌                         |                       ❌                        |             ❌              |               ❌               |                 ❌                 |
-| [$domain](#non-basic-domain-modifier) |            ✅             |                       ✅                        | ✅ [*[1]](#non-basic-domain-modifier-limitations) |                       ✅                        |             ✅              |               ✅               |                 ❌                 |
-| [$path](#non-basic-path-modifier)     |            ✅             | ✅ [*[2]](#non-basic-path-modifier-limitations) |                        ❌                         | ✅ [*[2]](#non-basic-path-modifier-limitations) |             ✅              |               ✅               |                 ❌                 |
-| [$url](#non-basic-url-modifier)       |            ✅             | ✅ [*[3]](#non-basic-url-modifier-limitations)  |  ✅ [*[3]](#non-basic-url-modifier-limitations)   | ✅ [*[3]](#non-basic-url-modifier-limitations)  |             ❌              |               ❌               |                 ❌                 |
+| Modifikator\Produkter                | [CoreLibs-apps][cl-apps] |        [AdGuard til Chromium][ext-chr]         |        [AdGuard til Chrome MV3][ext-mv3]         |         [AdGuard til Firefox][ext-ff]          | [AdGuard til iOS][ios-app] | [AdGuard Mini til Mac][mini-mac] | [AdGuard Mini til Android][mini-android] |
+| ------------------------------------- |:------------------------:|:----------------------------------------------:|:------------------------------------------------:|:----------------------------------------------:|:--------------------------:|:--------------------------------:|:----------------------------------------:|
+| [$app](#non-basic-app-modifier)       |            ✅             |                       ❌                        |                        ❌                         |                       ❌                        |             ❌              |                ❌                 |                    ❌                     |
+| [$domain](#non-basic-domain-modifier) |            ✅             |                       ✅                        | ✅ [*[1]](#non-basic-domain-modifier-limitations) |                       ✅                        |             ✅              |                ✅                 |                    ❌                     |
+| [$path](#non-basic-path-modifier)     |            ✅             | ✅ [*[2]](#non-basic-path-modifier-limitations) |                        ❌                         | ✅ [*[2]](#non-basic-path-modifier-limitations) |             ✅              |                ✅                 |                    ❌                     |
+| [$url](#non-basic-url-modifier)       |            ✅             | ✅ [*[3]](#non-basic-url-modifier-limitations)  |  ✅ [*[3]](#non-basic-url-modifier-limitations)   | ✅ [*[3]](#non-basic-url-modifier-limitations)  |             ❌              |                ❌                 |                    ❌                     |
 
 :::note
 
-- ✅ — fully supported
-- ✅ * — supported, but reliability may vary or limitations may occur; check the modifier description for more details
-- ❌ — not supported
+- ✅ — fuldt understøttet
+- ✅ * — understøttet, men pålideligheden kan variere, eller begrænsninger kan forekomme; tjek modifikatorbeskrivelsen for flere detaljer
+- ❌ — uunderstøttet
 
 :::
 
@@ -4755,7 +4890,7 @@ Since the non-basic `$domain` works the same as the basic one, it has the same [
 
 :::info Kompatibilitet
 
-Such rules with `$domain` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, AdGuard Browser Extension for Chrome, Chrome MV3, Firefox, and Edge.
+Such rules with `$domain` modifier are supported by AdGuard for Windows, AdGuard for Mac, AdGuard for Android, AdGuard Browser Extension for Chrome, Chromium MV3, Firefox, and Edge.
 
 :::
 
@@ -4800,7 +4935,7 @@ targets = [target0, target1[, ...[, targetN]]]
  target = domain [path]
 ```
 
-**Eksempler:**
+**Examples:**
 
 - `example.org/checkout##.promo-banner` — hides `.promo-banner` elements only on checkout pages
 - `news.site.com/article##.sidebar-ad` — hides sidebar ads only on article pages
@@ -4825,7 +4960,7 @@ In AdGuard Browser Extension, the non-basic `$path` modifier is compatible with 
 
 :::info Kompatibilitet
 
-Rules with `$path` modifier are not supported by AdGuard Content Blocker.
+Rules with `$path` modifier are not supported by AdGuard Mini for Android.
 
 :::
 
@@ -4891,11 +5026,43 @@ The `!#include` directive allows to include contents of a specified file into th
 !#include file_path
 ```
 
-where `file_path` is a same origin absolute or relative file path to be included.
+where `file_path` is a same origin absolute URL or a path relative to the directory of the file that contains the directive. A path that starts with `/` is also relative to that directory: the leading slash is ignored.
 
 The files must originate from the same domain, but may be located in a different folder.
 
-If included file is not found or unavailable, the whole filter update should fail.
+A relative or root-absolute include must stay inside the directory of the file that contains the directive. If such an include points outside this directory, the ad blocker ignores the include and continues the filter update. The ad blocker does not download the file. This also applies to paths with `..`, percent-encoded dot segments, or encoded path separators.
+
+An absolute URL from the same origin is allowed from any folder.
+
+Et absolut `file:` URL-mål er en lokal kilde. Den følger den samme begrænsningsregel: Adblockeren opløser den i mappen for filen indeholdende direktivet og ignorerer et mål uden for denne mappe uden at downloade den. Et `file:`-mål opløses kun, når selve filteret indlæses fra en `file:`-URL. I et filter indlæst fra en anden URL ignorerer adblockeren include uden en forespørgsel.
+
+A scheme-less target whose first path segment has the `userinfo@host` shape, for example `user:pass@example.org/path/includedfile.txt`, is invalid. The ad blocker rejects it with an error before it reads a file or makes a request. The error hides the username and the password. The query and the fragment are not part of the path, so a colon and an at sign in them are ignored. Both `/` and `\` separate path segments here. A colon in a later path segment is not userinfo, so `sub/file:name@2x.txt` stays a path. An at sign without a userinfo colon also stays a path, for example `file@2x.txt`. An absolute Windows path stays a path, for example `C:\filters\include.txt`, and the same target is ignored for a URL origin. A drive-relative path such as `C:file@2x.txt` is rejected because it has the userinfo shape.
+
+If an included file inside this directory is not found or unavailable, the whole filter update should fail.
+
+:::info Kompatibilitet
+
+Ignoring an `!#include` that points outside the directory of the file that contains the directive is supported by the [FiltersDownloader][gh-filters-downloader] v3.1.0 or later. Earlier versions may download such an include or fail the filter update.
+
+:::
+
+:::info Kompatibilitet
+
+An absolute `file:` URL target in `!#include` is supported by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions may build a doubled path and fail the filter update, or reject such an include.
+
+:::
+
+:::info Kompatibilitet
+
+A scheme-less `!#include` target whose first path segment has the `userinfo@host` shape is rejected by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions may resolve it as a path, drop the include, or fail with a different error.
+
+:::
+
+:::info Kompatibilitet
+
+A cyclic `!#include`, where a filter includes itself directly or through another file, is rejected with the `Cyclic include detected` error by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions may repeat the download until it fails.
+
+:::
 
 Same-origin limitation should be disabled for local custom filters.
 
@@ -4907,17 +5074,23 @@ Filter URL: `https://example.org/path/filter.txt`
 ! Valid (same origin):
 !#include https://example.org/path/includedfile.txt
 !
-! Valid (relative path):
+! Valid (relative or root-absolute path inside the directory):
 !#include /includedfile.txt
+!#include includedfile.txt
+!
+! Ignoreret (uden for mappen):
 !#include ../path2/includedfile.txt
 !
 ! Invalid (another origin):
 !#include https://domain.com/path/includedfile.txt
+!
+! Invalid (scheme-less userinfo):
+!#include user:pass@example.org/path/includedfile.txt
 ```
 
 #### Conditions {#conditions-directive}
 
-Filter maintainers can use conditions to supply different rules depending on the ad blocker type. A conditional directive beginning with an `!#if` directive must explicitly be terminated with an `!#endif` directive. Conditions support all basic logical operators.
+Filter maintainers can use conditions to supply different rules depending on the ad blocker type. A conditional directive beginning with an `!#if` directive must explicitly be terminated with an `!#endif` directive. Conditions support all basic logical operators. Both operands of `&&` and `||` must be non-empty. An empty operand makes the condition invalid, for example `!#if adguard ||`.
 
 There are two possible scenarios:
 
@@ -4939,7 +5112,7 @@ rules_list
 !#endif
 ```
 
-or
+eller
 
 ```adblock
 !#if (conditions)
@@ -4949,7 +5122,7 @@ false_conditions_rules_list
 !#endif
 ```
 
-where:
+hvor:
 
 - `!#if (conditions)` — start of the block when conditions are true
 - `conditions` — just like in some popular programming languages, preprocessor conditions are based on constants declared by ad blockers. Authors of ad blockers define on their own what exact constants they declare. Possible values:
@@ -4960,15 +5133,17 @@ where:
         - `adguard_app_cli` — AdGuard for Linux
         - `adguard_app_android` — AdGuard for Android
         - `adguard_app_ios` — AdGuard for iOS
-        - `adguard_ext_safari` — AdGuard for Safari
+        - `adguard_ext_safari` — AdGuard Mini for Mac
         - `adguard_ext_chromium` — AdGuard Browser Extension for Chrome (and chromium-based browsers, e.g. new Microsoft Edge)
-        - `adguard_ext_chromium_mv3` — [AdGuard for Chrome MV3][ext-mv3]
+        - `adguard_ext_chromium_mv3` — [AdGuard for Chromium MV3][ext-mv3]
         - `adguard_ext_firefox` — AdGuard Browser Extension for Firefox
         - `adguard_ext_edge` — AdGuard Browser Extension for Edge Legacy
+        - `adguard_ext_edge_mv3` — AdGuard Browser Extension for Edge MV3
         - `adguard_ext_opera` — AdGuard Browser Extension for Opera
-        - `adguard_ext_android_cb` — AdGuard Content Blocker for mobile Samsung and Yandex browsers
+        - `adguard_ext_opera_mv3` — AdGuard Browser Extension for Opera MV3
+        - `adguard_ext_android_cb` — AdGuard Mini for Android for mobile Samsung and Yandex browsers
         - `ext_ublock` — special case; this one is declared when a uBlock version of a filter is compiled by the [FiltersRegistry][]
-        - `cap_html_filtering` — products that support HTML filtering rules: AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux
+        - `cap_html_filtering` — products that support HTML filtering rules: AdGuard for Windows, AdGuard for Mac, AdGuard for Android, AdGuard for Linux, and AdGuard Browser Extension for Firefox
 - `!#else` — start of the block when conditions are false
 - `rules_list`, `true_conditions_rules_list`, `false_conditions_rules_list` — lists of rules
 - `!#endif` — end of the block
@@ -4976,7 +5151,7 @@ where:
 **Eksempler**
 
 ```adblock
-! for all AdGuard products except AdGuard for Safari
+! for all AdGuard products except AdGuard Mini for Mac
 !#if (adguard && !adguard_ext_safari)
 ||example.org^$third-party
 domain.com##div.ad
@@ -4992,14 +5167,20 @@ domain.com##div.ad
 
 ```adblock
 !#if (adguard && !adguard_ext_safari)
-! for all AdGuard products except AdGuard for Safari
+! for all AdGuard products except AdGuard Mini for Mac
 ||example.org^$third-party
 domain.com##div.ad
 !#else
-! for AdGuard for Safari only
+! for AdGuard Mini for Mac only
 ||subdomain.example.org^$third-party
 !#endif
 ```
+
+:::info Kompatibilitet
+
+An `!#if` condition with an empty operand, for example `!#if adguard||` or `!#if unknown_platform&&`, is rejected by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions may resolve the condition to `true` or `false`, or throw an error, depending on the other operand.
+
+:::
 
 :::info Kompatibilitet
 
@@ -5009,13 +5190,25 @@ It is already supported for filter lists compiled by the [FiltersRegistry][], bu
 
 - AdGuard for Windows, Mac, and Android with [CoreLibs][] v1.13;
 - AdGuard Browser Extension v4.2.208;
-- AdGuard for Safari v1.11.16.
+- AdGuard Mini for Mac v1.11.16.
+
+:::
+
+:::info Kompatibilitet
+
+Unspaced `&&` and `||` operators in `!#if` conditions are supported by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions remove the last character of the left operand when the operator has no spaces, for example `!#if adguard&&adguard_ext_chromium` may drop the block.
+
+:::
+
+:::info Kompatibilitet
+
+A conditional block with a nested `!#if` and an outer `!#else` is resolved correctly by the [FiltersDownloader][gh-filters-downloader] v4.0.0 or later. Earlier versions can drop the rules between `!#else` and `!#endif`, or stop the resolution with an error.
 
 :::
 
 #### Safari affinity {#safari-affinity-directive}
 
-Safari's limit for each content blocker is 150,000 active rules. But in AdGuard for Safari and AdGuard for iOS, we've split the rules into 6 content blockers, thus increasing the rule limit to 900,000.
+Safari’s limit for each content blocker is 150,000 active rules. But in AdGuard Mini for Mac and AdGuard for iOS, we’ve split the rules into 6 content blockers, thus increasing the rule limit to 900,000.
 
 Here is the composition of each content blocker:
 
@@ -5042,7 +5235,7 @@ rules_list
 !#safari_cb_affinity
 ```
 
-where:
+hvor:
 
 - `!#safari_cb_affinity(content_blockers)` — start of the block
 - `content_blockers` — comma-separated list of content blockers. Possible values:
@@ -5098,7 +5291,7 @@ Rules usage frequency comes from the collected [filter rules statistics](../trac
 "strict": true
 ```
 
-where:
+hvor:
 
 - **filter** — filter identifier
 - **percent** — expected optimization percent `~= (rules count in optimized filter) / (rules count in original filter) * 100`
@@ -5149,13 +5342,25 @@ Used to specify the platforms to apply the rules. List of existing platforms and
 
 - `ext_edge` — AdGuard Browser Extension for Edge — [https://filters.adtidy.org/extension/edge/filters/2.txt](https://filters.adtidy.org/extension/edge/filters/2.txt)
 
+- `ext_edge_mv3` — AdGuard Browser Extension for Edge MV3 — [https://filters.adtidy.org/extension/edge-mv3/filters/2.txt](https://filters.adtidy.org/extension/edge-mv3/filters/2.txt)
+
 - `ext_opera` — AdGuard Browser Extension for Opera — [https://filters.adtidy.org/extension/opera/filters/2.txt](https://filters.adtidy.org/extension/opera/filters/2.txt)
 
-- `ext_safari` — AdGuard for Safari — [https://filters.adtidy.org/extension/safari/filters/2_optimized.txt](https://filters.adtidy.org/extension/safari/filters/2_optimized.txt)
+- `ext_opera_mv3` — AdGuard Browser Extension for Opera MV3 — [https://filters.adtidy.org/extension/opera-mv3/filters/2.txt](https://filters.adtidy.org/extension/opera-mv3/filters/2.txt)
 
-- `ext_android_cb` — AdGuard Content Blocker — [https://filters.adtidy.org/extension/android-content-blocker/filters/2_optimized.txt](https://filters.adtidy.org/extension/android-content-blocker/filters/2_optimized.txt)
+- `ext_safari` — AdGuard Mini for Mac — [https://filters.adtidy.org/extension/safari/filters/2_optimized.txt](https://filters.adtidy.org/extension/safari/filters/2_optimized.txt)
+
+- `ext_android_cb` — AdGuard Mini for Android — [https://filters.adtidy.org/extension/android-content-blocker/filters/2_optimized.txt](https://filters.adtidy.org/extension/android-content-blocker/filters/2_optimized.txt)
 
 - `ext_ublock` — uBlock Origin — [https://filters.adtidy.org/extension/ublock/filters/2.txt](https://filters.adtidy.org/extension/ublock/filters/2.txt)
+
+The `corelibs` alias stands for `windows,mac,cli,android`, i.e. all [CoreLibs][]-based apps. It can be used in both `PLATFORM` and `NOT_PLATFORM`:
+
+```adblock
+! det samme som !+ PLATFORM(windows,mac,cli,android)
+!+ PLATFORM(corelibs)
+||example.org^
+```
 
 **Eksempler**
 
@@ -5166,7 +5371,7 @@ This rule will be available only in AdGuard for Windows, Mac, Android:
 ||example.org^
 ```
 
-Except for AdGuard for Safari, AdGuard Content Blocker, and AdGuard for iOS, this rule is available on all platforms:
+Except for AdGuard Mini for Mac, AdGuard Mini for Android, and AdGuard for iOS, this rule is available on all platforms:
 
 ```adblock
 !+ NOT_PLATFORM(ext_safari, ext_android_cb, ios)
@@ -5182,6 +5387,19 @@ This hint is used to skip validation of the rule. It is useful for rules for whi
 ```adblock
 !+ NOT_VALIDATE
 ||example.org^$newmodifier
+```
+
+#### `NOT_CONVERT`
+
+This hint disables conversion of the next rule to AdGuard syntax. It applies only to the rule directly after the hint. The rule is passed to the output as-is, so it must already be written in the syntax that the target product understands.
+
+Such a rule is not validated either: the compiler only logs a warning that it was kept as-is.
+
+Use `NOT_CONVERT` for rules that are valid but use something the current compiler version does not know yet, e.g. a new scriptlet. Without the hint, such a rule may be converted incorrectly or discarded. If conversion is fine and only validation has to be skipped, use `NOT_VALIDATE` instead.
+
+```adblock
+!+ NOT_CONVERT
+example.org#%#//scriptlet('new-scriptlet', 'arg')
 ```
 
 ## How to debug filtering rules
@@ -5201,7 +5419,7 @@ Depending on which AdGuard product you are using, Filtering log can be located i
 
 :::note
 
-In **AdGuard for iOS** and **AdGuard for Safari**, Filtering log does not exist because of the way content blockers are implemented in Safari. AdGuard does not see the web requests and therefore cannot display them.
+In **AdGuard for iOS** and **AdGuard Mini for Mac**, Filtering log does not exist because of the way content blockers are implemented in Safari. AdGuard does not see the web requests and therefore cannot display them.
 
 :::
 
@@ -5263,9 +5481,9 @@ Now you can now use the `ExtendedCss` from global scope, and run its method [`qu
 **Eksempler**
 
 ```js
-const selector = 'div.block:has=(.header:matches-css(after, content: Ads))';
+const selector = 'div.block:has(.header:matches-css(after, content: Ads))';
 
-// array of HTMLElements matched the `selector` is to be returned
+// række af HTMLElements matchende `vælger` skal returneres
 ExtendedCss.query(selector);
 ```
 
@@ -5301,29 +5519,29 @@ The following scriptlets also may be used for debug purposes:
 
 1. `CoreLibs apps` — [AdGuard for Windows](/adguard-for-windows/), [AdGuard for Mac](/adguard-for-mac/features/main), [AdGuard for Android](/adguard-for-android/features/protection/ad-blocking), and [AdGuard for Linux](/adguard-for-linux)
 1. `AdGuard for Chromium` — [AdGuard Browser Extension](/adguard-browser-extension/availability) for Chrome and other Chromium-based browsers such as Microsoft Edge and Opera
-1. `AdGuard for Chrome MV3` — [AdGuard Browser Extension for Chrome MV3](/adguard-browser-extension/mv3-version)
+1. `AdGuard for Chromium MV3` — MV3 versions of [AdGuard Browser Extension](/adguard-browser-extension/mv3-version) for Chrome, Microsoft Edge, and Opera
 1. `AdGuard for Firefox` — [AdGuard Browser Extension](/adguard-browser-extension/availability) for Firefox
 1. `AdGuard for iOS` — [AdGuard for iOS](/adguard-for-ios/features/safari-protection) and AdGuard Pro for iOS (for mobile Safari browser)
-1. `AdGuard for Safari` — [AdGuard for desktop Safari browser](/archive/adguard-for-safari/features/general)
-1. `AdGuard Content Blocker` — [Content Blocker](/adguard-content-blocker/overview) for Android mobile browsers: Samsung Internet and Yandex Browser
+1. `AdGuard Mini for Mac` — [AdGuard for desktop Safari browser](/adguard-mini-for-mac)
+1. `AdGuard Mini for Android` — [AdGuard Mini for Android](/adguard-mini-for-android/adguard-mini-for-android.md) for Android mobile browsers: Samsung Internet and Yandex Browser
 
 ### Compatibility shortcuts {#what-compatibility}
 
 :::note
 
-- ✅ — fully supported
-- ✅ * — supported, but reliability may vary or limitations may occur; check the modifier description for more details
+- ✅ — fuldt understøttet
+- ✅ * — understøttet, men pålideligheden kan variere, eller begrænsninger kan forekomme; tjek modifikatorbeskrivelsen for flere detaljer
 - 🧩 — may already be implemented in nightly or beta versions but is not yet supported in release versions
-- ⏳ — feature that is planned to be implemented but is not yet available in any product
-- ❌ — not supported
-- 👎 — deprecated; still supported but will be removed in the future
-- 🚫 — removed and no longer supported
+- ⏳ — funktion, der er planlagt implementeret, men som endnu ikke er tilgængelig i noget produkt
+- ❌ — uunderstøttet
+- 👎 — udfaset; dog stadig understøttet, men fjernes på et tidspunkt
+- 🚫 — fjernet og ikke længere understøttet
 
 :::
 
 [popup-in-mv3]: https://github.com/AdguardTeam/tsurlfilter/tree/master/packages/dnr-converter/src/examples/README.md#basic_modifiers__$popup
 
-[Sec-Fetch-Dest header]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-Fetch-Dest
+[Sec-Fetch-Dest-headeren]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-Fetch-Dest
 
 [jsinject-in-mv3]: https://github.com/AdguardTeam/tsurlfilter/tree/master/packages/dnr-converter/src/examples/README.md#exception_rules_modifiers__$jsinject
 
@@ -5333,21 +5551,26 @@ The following scriptlets also may be used for debug purposes:
 
 [native-has]: https://developer.mozilla.org/docs/Web/CSS/:has
 [safari-16.4]: https://www.webkit.org/blog/13966/webkit-features-in-safari-16-4/
+[webkit-250609]: https://bugs.webkit.org/show_bug.cgi?id=250609
 
-[cl-apps]: #what-product "AdGuard for Windows, Mac, Linux, Android"
+[cl-apps]: #what-product "AdGuard til Windows, Mac, Linux, Android"
+[ext-chr]: #what-product "AdGuard Browser Extension til Chrome og andre Chromium-baserede webbrowsere"
 [ext-chr]: #what-product "AdGuard Browser Extension for Chrome and other Chromium-based browsers"
-[ext-chr]: #what-product "AdGuard Browser Extension for Chrome and other Chromium-based browsers"
-[ext-mv3]: #what-product "AdGuard Browser Extension for Chrome MV3"
+[ext-mv3]: #what-product "MV3-versioner af AdGuard Browser Extension til Chrome, Microsoft Edge og Opera"
+[ext-mv3]: #what-product "MV3 versions of AdGuard Browser Extension for Chrome, Microsoft Edge, and Opera"
+[ext-mv3]: #what-product "MV3 versions of AdGuard Browser Extension for Chrome, Microsoft Edge, and Opera"
+[ext-ff]: #what-product "AdGuard Browserudvidelse til Firefox"
 [ext-ff]: #what-product "AdGuard Browser Extension for Firefox"
+[ios-app]: #what-product "AdGuard til iOS og AdGuard til iOS Pro"
 [ios-app]: #what-product "AdGuard for iOS and AdGuard Pro for iOS"
-[ios-app]: #what-product "AdGuard for iOS and AdGuard Pro for iOS"
-[ext-saf]: #what-product "AdGuard til Safari"
-[ext-saf]: #what-product "AdGuard til Safari"
-[ext-saf]: #what-product "AdGuard for Safari"
-[and-cb]: #what-product "AdGuard Content Blocker for Samsung Internet and Yandex Browser on Android"
+[mini-mac]: #what-product "AdGuard Mini til Mac"
+[mini-mac]: #what-product "AdGuard Mini for Mac"
+[mini-android]: #what-product "AdGuard Mini til Android"
+[mini-android]: #what-product "AdGuard Mini for Android"
 
 [gh-filters-downloader]: https://github.com/AdguardTeam/FiltersDownloader
 [FiltersRegistry]: https://github.com/AdguardTeam/FiltersRegistry
 [CoreLibs]: https://adguard.com/en/blog/introducing-corelibs.html
+[CoreLins]: https://adguard.com/en/blog/introducing-corelibs.html
 [TSUrlFilter]: https://github.com/AdguardTeam/tsurlfilter/tree/master/packages/tsurlfilter#tsurlfilter
 [TSWebExtension]: https://github.com/AdguardTeam/tsurlfilter/tree/master/packages/tswebextension#tswebextension
