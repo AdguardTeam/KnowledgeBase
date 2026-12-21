@@ -5188,7 +5188,7 @@ We provide preprocessor directives that can be used by filter maintainers to imp
 - [including a file](#include-directive)
 - [applying rules conditionally by ad blocker type](#conditions-directive)
 - [content blocker specifying for rules applying in Safari](#safari-affinity-directive)
-- [applying rules conditionally on Advanced protection state](#safari-advanced-directive)
+- [applying rules conditionally on the state of advanced filtering in Safari](#safari-advanced-directive)
 
 :::note
 
@@ -5441,9 +5441,9 @@ where:
 - `rules_list` — list of rules
 - `!#safari_cb_affinity` — end of the block
 
-Affinity blocks can be nested. Each opening `!#safari_cb_affinity(content_blockers)` directive is pushed onto a stack, and each closing `!#safari_cb_affinity` directive pops it. An inner block temporarily overrides the affinity of the outer block, and closing the inner block restores the outer affinity. A closing directive with an empty stack does nothing.
+Affinity blocks can be nested. Each opening `!#safari_cb_affinity(content_blockers)` directive is pushed onto a stack, and each closing `!#safari_cb_affinity` directive pops it. An inner block temporarily overrides the affinity of the outer block, and closing the inner block restores the outer affinity or the default content blocker if the outer directive is empty or malformed. A closing directive with an empty stack does nothing.
 
-Keywords are case-sensitive. Spaces around keywords are ignored. An empty or malformed opening directive, for example `!#safari_cb_affinity()`, does not set affinity. The rules inside this block are added to the content blocker that corresponds to the group of the filter list.
+Keywords are case-sensitive. Spaces around keywords are ignored. An empty or malformed opening directive, for example `!#safari_cb_affinity()`, does not set affinity. The rules inside this block are added to the content blocker that corresponds to the filter group.
 
 If an opening directive contains an unknown keyword, the whole block is ignored until the matching closing directive. Nested blocks inside it are also ignored, and `!#safari_advanced` directives inside it do not change the advanced state.
 
@@ -5467,9 +5467,15 @@ example.org#@#.adBanner
 
 #### Safari advanced directive {#safari-advanced-directive}
 
-AdGuard for iOS and AdGuard Mini for Mac apply some rule types only with the *Advanced protection* module. These rule types are [CSS rules](#cosmetic-css-rules), [extended CSS selectors](#extended-css-selectors), and [scriptlets](#scriptlets). Safari content blockers cannot apply them, so the AdGuard extension applies these rules only when *Advanced protection* is enabled.
+Safari content blockers cannot apply advanced filtering rules such as [CSS rules](#cosmetic-css-rules), [extended CSS selectors](#extended-css-selectors), and [scriptlets](#scriptlets). AdGuard for iOS applies these rules through the AdGuard extension when [*Advanced protection*](/adguard-for-ios/features/advanced-protection.md) is enabled. AdGuard Mini for Mac applies them through the *AdGuard for Safari* extension when [*Advanced blocking*](/adguard-mini-for-mac/features/advanced-blocking.md) is enabled.
 
-Filter maintainers use `!#safari_advanced` to control whether a filter list includes rules depending on the state of *Advanced protection*.
+Filter maintainers use `!#safari_advanced` to control whether rules are included when the filter list is converted, depending on the state of advanced filtering.
+
+:::caution
+
+Currently, only SafariConverterLib interprets the `!#safari_advanced` directive. FiltersCompiler and AGLint treat it as a regular comment. Rules inside the block can therefore be applied in other products regardless of the specified status, subject to their usual rule compatibility.
+
+:::
 
 **Syntax**
 
@@ -5492,14 +5498,14 @@ where:
 - `!#safari_advanced` — start of the block with status `true` when no advanced block is active, or end of the active block
 - `!#safari_advanced(status)` — start of the block with the specified status, or change of the status of the active block
 - `status` — status of the block. Possible values:
-    - `true` — the rules are included into the filter list only when *Advanced protection* is enabled
-    - `false` — the rules are included into the filter list only when *Advanced protection* is disabled
+    - `true` — the rules are included during conversion only when advanced filtering is enabled
+    - `false` — the rules are included during conversion only when advanced filtering is disabled
 - `rules_list` — list of rules
 - `!#safari_advanced` — end of the block
 
 :::note
 
-The advanced directive state is a single value. It does not form a stack: each `!#safari_advanced` directive changes the status for all rules that follow it. When no advanced block is active, rules are included regardless of the *Advanced protection* state.
+The advanced directive state is a single value. It does not form a stack: each `!#safari_advanced` directive changes the status for all rules that follow it. When no advanced block is active, rules are included regardless of the state of advanced filtering.
 
 :::
 
@@ -5509,28 +5515,28 @@ Status values are case-sensitive. Spaces around status values are ignored. An in
 
 :::note
 
-`advanced` is not a keyword of `!#safari_cb_affinity`. To limit rules by the *Advanced protection* state, use `!#safari_advanced`.
+`advanced` is not a keyword of `!#safari_cb_affinity`. To limit rules by the state of advanced filtering, use `!#safari_advanced`.
 
 :::
 
 **Examples**
 
 ```adblock
-! to apply the scriptlet only when Advanced protection is enabled:
+! to apply the scriptlet only when advanced filtering is enabled:
 !#safari_advanced
 example.org#%#//scriptlet('abort-on-property-read', 'alert')
 !#safari_advanced
 ```
 
 ```adblock
-! to unblock the website only when Advanced protection is disabled:
+! to unblock the website only when advanced filtering is disabled:
 !#safari_advanced(false)
 @@||example.org^
 !#safari_advanced
 ```
 
 ```adblock
-! to add the scriptlet to the Privacy content blocker and apply it only when Advanced protection is enabled:
+! to add the scriptlet to the Privacy content blocker and apply it only when advanced filtering is enabled:
 !#safari_cb_affinity(privacy)
 !#safari_advanced
 example.org#%#//scriptlet('abort-on-property-read', 'alert')
