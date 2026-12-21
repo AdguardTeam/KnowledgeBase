@@ -5471,12 +5471,6 @@ Safari content blockers cannot apply advanced filtering rules such as [CSS rules
 
 Filter maintainers use `!#safari_advanced` to control whether rules are included when the filter list is converted, depending on the state of advanced filtering.
 
-:::caution
-
-Currently, only SafariConverterLib interprets the `!#safari_advanced` directive. FiltersCompiler and AGLint treat it as a regular comment. Rules inside the block can therefore be applied in other products regardless of the specified status, subject to their usual rule compatibility.
-
-:::
-
 **Syntax**
 
 ```adblock
