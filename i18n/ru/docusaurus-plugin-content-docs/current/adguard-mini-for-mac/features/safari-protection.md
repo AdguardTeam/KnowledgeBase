@@ -13,7 +13,7 @@ sidebar_position: 2
 
 ![Вкладка Основные](https://cdn.adtidy.org/content/kb/ad_blocker/mini_mac/safari-protection.png)
 
-The _Safari protection_ section is the most important area for the app’s core purpose. Настройки сгруппированы логически и объяснены простым языком, так что вы быстро поймёте, за что отвечает каждая опция.
+Раздел _Защита Safari_ — самая важная область для основной задачи приложения. Настройки сгруппированы логически и объяснены простым языком, так что вы быстро поймёте, за что отвечает каждая опция.
 
 Вот простое объяснение того, что делает каждая группа настроек:
 
@@ -21,16 +21,16 @@ The _Safari protection_ section is the most important area for the app’s core 
 
 ![Экран защиты часть вторая \*border](https://cdn.adtidy.org/content/release_notes/ad_blocker/mini_for_mac/new/safari_protection_2.png)
 
-### Health-check notifications
+### Уведомления о проверке работоспособности
 
-The _Safari protection_ section includes health-check notifications that alert you to configuration issues that may affect filtering. Each notification describes the detected issue and suggests how to resolve it, where applicable.
+В разделе _Защита Safari_ содержатся уведомления о проверке состояния системы, которые предупреждают о проблемах с конфигурацией, способных повлиять на фильтрацию. В каждом уведомлении описывается обнаруженная проблема и предлагаются способы ее решения.
 
-Notifications are divided into two categories:
+Уведомления разделены на две категории:
 
-- **Critical notifications** are highlighted in orange and indicate issues that may prevent AdGuard Mini from functioning properly. These issues include missing background permissions, disabled Safari extensions, Safari extension errors, and reaching the Safari rule limit.
+- **Критические уведомления** выделены оранжевым цветом и указывают на проблемы, которые могут помешать правильной работе AdGuard Mini. К таким проблемам относятся отсутствие разрешений на работу в фоновом режиме, отключённые расширения Safari, ошибки расширений Safari и достижение лимита правил Safari.
 
-![Orange alert](https://cdn.adtidy.org/content/release_notes/ad_blocker/mini_for_mac/v2.3/extension_en.png)
+![Оранжевое предупреждение](https://cdn.adtidy.org/content/release_notes/ad_blocker/mini_for_mac/v2.3/extension_en.png)
 
-- **Standard notifications** are highlighted in gray and indicate less critical issues that can reduce protection quality, such as outdated filter lists or disabled features.
+- **Стандартные уведомления** выделены серым цветом и указывают на менее важные проблемы, которые могут снизить качество защиты, например на устаревшие списки фильтров или отключённые функции.
 
-![Gray alert](https://cdn.adtidy.org/content/release_notes/ad_blocker/mini_for_mac/v2.3/blocking_en.png)
+![Серое предупреждение](https://cdn.adtidy.org/content/release_notes/ad_blocker/mini_for_mac/v2.3/blocking_en.png)

@@ -17,11 +17,11 @@ La modification des paramètres de bas niveau peut entraîner des problèmes de 
 
 :::
 
-Pour accéder aux _Paramètres de bas niveau_, ouvrez l'application AdGuard et appuyez sur l'icône d'engrenage dans le coin inférieur droit de l'écran. Then select _General → Advanced → Low-level settings_.
+Pour accéder aux _Paramètres de bas niveau_, ouvrez l'application AdGuard et appuyez sur l'icône d'engrenage dans le coin inférieur droit de l'écran. Sélectionnez ensuite _Général → Avancé → Paramètres de bas niveau_.
 
 ## Paramètres de bas niveau
 
-For AdGuard for Android v4.x we’ve completely redesigned the low-level settings. Nous avons retravaillé la liste des paramètres et les avons organisés en groupes thématiques avec des descriptions améliorées. Nous avons également ajouté une validation de l'input et d'autres dispositifs de sécurité.
+Pour AdGuard pour Android v4.x, nous avons entièrement repensé les paramètres de bas niveau. Nous avons retravaillé la liste des paramètres et les avons organisés en groupes thématiques avec des descriptions améliorées. Nous avons également ajouté une validation de l'input et d'autres dispositifs de sécurité.
 
 ### Protection DNS
 
@@ -30,8 +30,8 @@ For AdGuard for Android v4.x we’ve completely redesigned the low-level setting
 Ici, vous pouvez spécifier le ou les résolveurs DNS de traitement de secours à utiliser lorsque le serveur configuré n'est pas disponible. Options disponibles :
 
 - _DNS automatique_: Sélectionnez cette option si vous souhaitez utiliser le DNS système ou le DNS AdGuard.
-- _None_: Select this option if you do not want to have any fallback.
-- _Custom DNS_: Select this option and enter plain DNS server IPv4 or IPv6 addresses, one per line. Ces adresses seront utilisées en amont.
+- _Aucun_ : Sélectionnez cette option si vous ne souhaitez pas de solution de repli.
+- _DNS personnalisé_ : Sélectionnez cette option et saisissez des adresses IPv4 ou IPv6 de serveur DNS simples, une par ligne. Ces adresses seront utilisées en amont.
 
 #### Domaines de secours
 
@@ -46,24 +46,24 @@ Si ce paramètre est activé, AdGuard détectera les domaines de recherche DNS e
 Bootstrap DNS pour les DNS chiffrés en amont, tels que les serveurs DoH, DoT et DoQ. Options disponibles :
 
 - _DNS automatique_: Sélectionnez cette option si vous souhaitez utiliser le DNS système ou le DNS AdGuard. Cette option est sélectionnée par défaut.
-- _Custom DNS_: Select this option and enter plain DNS server IPv4 or IPv6 addresses, one per line. Ces adresses seront utilisées comme adresses d'amorçage en amont.
+- _DNS personnalisé_ : Sélectionnez cette option et saisissez des adresses IPv4 ou IPv6 de serveur DNS simples, une par ligne. Ces adresses seront utilisées comme adresses d'amorçage en amont.
 
 #### Mode de blocage pour les règles de type adblock
 
-Here you can specify the response type for domains blocked by DNS rules based on adblock rule syntax (for example, `||example.org^`). Options disponibles :
+Ici, vous pouvez spécifier le type de réponse pour les domaines bloqués par les règles DNS basées sur la syntaxe des règles de blocage publicitaire (par exemple, `||example.org^`). Options disponibles :
 
-- _REFUSED_: Respond with REFUSED
-- _NXDOMAIN_: Respond with NXDOMAIN
-- _Custom IP address_: Select this option to respond with a custom IP address. Vous devrez entrer une adresse IPv4 pour les requêtes A bloquées et une adresse IPv6 pour les requêtes AAAA bloquées.
+- _REFUSED_ : Répondre avec le code REFUSED
+- _NXDOMAIN_ : Répondre avec le code NXDOMAIN
+- _Adresse IP personnalisée_ : sélectionnez cette option pour renvoyer une adresse IP personnalisée. Vous devrez entrer une adresse IPv4 pour les requêtes A bloquées et une adresse IPv6 pour les requêtes AAAA bloquées.
 
 #### Mode de blocage pour les règles d’hôtes
 
-Here you can specify the response type for domains blocked by DNS rules based on hosts rule syntax
-(for example, `<ip> <domain> 0.0.0.0 example.com`).
+Ici, vous pouvez spécifier le type de réponse pour les domaines bloqués par les règles DNS basées sur la syntaxe de règle d'hôtes
+(par exemple, `<ip> <domain> 0.0.0.0 example.com`).
 
-- _REFUSED_: Respond with REFUSED
-- _NXDOMAIN_: Respond with NXDOMAIN
-- _Custom IP address_: Select this option to respond with a custom IP address. Vous devrez entrer une adresse IPv4 pour les requêtes A bloquées et une adresse IPv6 pour les requêtes AAAA bloquées.
+- _REFUSED_ : Répondre avec le code REFUSED
+- _NXDOMAIN_ : Répondre avec le code NXDOMAIN
+- _Adresse IP personnalisée_ : sélectionnez cette option pour renvoyer une adresse IP personnalisée. Vous devrez entrer une adresse IPv4 pour les requêtes A bloquées et une adresse IPv6 pour les requêtes AAAA bloquées.
 
 #### Délai d'attente pour les requêtes DNS
 
@@ -84,173 +84,173 @@ Si ce paramètre est activé, AdGuard bloquera TLS Encrypted Hello (ECH) dans le
 
 #### Essayer HTTP/3 pour les amonts DNS-over-HTTPS
 
-If this setting is enabled, AdGuard will use HTTP/3 to speed up DNS query resolution for DNS-over-HTTPS upstreams. Otherwise, AdGuard will revert to its default behavior and use HTTP/2 to send all DNS requests for DNS-over-HTTPS.
+Si cette option est activée, AdGuard utilisera le protocole HTTP/3 pour accélérer la résolution des requêtes DNS pour les serveurs DNS en amont utilisant le protocole DNS-over-HTTPS. Sinon, AdGuard reviendra à son paramètre par défaut et utilisera HTTP/2 pour envoyer les requêtes pour DNS-over-HTTPS.
 
-#### SERVFAIL failure response
+#### Réponse d'erreur SERVFAIL
 
-If this setting is enabled, AdGuard will send a SERVFAIL response to the client if all upstreams, including the fallback ones, fail to reply. If this setting is disabled, no response will be sent to the client in such a case.
+Si ce paramètre est activé, AdGuard enverra une réponse SERVFAIL au client si toutes les requêtes en amont ne répondent pas. Si ce paramètre est désactivé, aucune réponse sera envoyer au client dans ces circonstances.
 
-#### Use fallback for all domains
+#### Utiliser le traitement de secours pour tous les domaines
 
-If this setting is enabled, AdGuard will use fallback upstreams for all domains, including non-fallback ones. Otherwise, fallback upstreams will only be used for fallback domains and search domains if the corresponding option is enabled.
+Si cette option est activée, AdGuard utilisera les serveurs de secours pour tous les domaines, y compris ceux qui ne sont pas prévus pour cela. Sinon, les serveurs de secours en amont ne seront utilisés pour les domaines de secours et les domaines de recherche que si l'option correspondante est activée.
 
-#### Validate DNS upstreams
+#### Vérifier les serveurs DNS en amont
 
-If this setting is enabled, AdGuard will test DNS upstreams before adding or updating custom DNS servers.
+Si cette option est activée, AdGuard vérifiera les serveurs DNS en amont avant d'ajouter ou de mettre à jour des serveurs DNS personnalisés.
 
-#### Filter secure DNS
+#### Filtrage DNS sécurisé
 
-If this setting is enabled, AdGuard will filter encrypted DNS requests in addition to plain DNS requests. Encrypted DNS traffic mostly comes from Chrome and other browsers that have a secure DNS setting.
+Si cette option est activée, AdGuard filtrera les requêtes DNS chiffrées en plus des requêtes DNS non chiffrées. Le trafic DNS chiffré provient principalement de Chrome et d'autres navigateurs configurés pour utiliser un DNS sécurisé.
 
-This setting has two modes:
+Ce paramètre dispose de deux modes :
 
-- **Filter on the fly**. In this mode, AdGuard will filter DNS-over-HTTPS traffic without redirecting it to the local DNS proxy. It will use the DNS server specified in the browser settings.
+- **Filtrer à la volée**. Dans ce mode, AdGuard filtrera le trafic DNS-over-HTTPS sans le rediriger vers le proxy DNS local. Il utilisera le serveur DNS indiqué dans les paramètres du navigateur.
 
-- **Redirect to DNS proxy**. In this mode, AdGuard will redirect DNS-over-HTTPS requests to the local DNS proxy for filtering. It will use the DNS server selected in the DNS settings of the AdGuard app.
+- **Redirection vers un proxy DNS**. Dans ce mode, AdGuard redirigera les requêtes DNS-over-HTTPS vers le proxy DNS local pour le filtrage. Il utilisera le serveur DNS sélectionné dans les paramètres DNS de l'application AdGuard.
 
-### Filtering
+### Filtrage
 
 #### Capture HAR
 
-If this setting is enabled, AdGuard will log all filtered HTTP requests in HAR 1.2 format to the “har” subdirectory in the app cache directory. These files can be analyzed with the Fiddler tool.
+Si cette option est activée, AdGuard enregistrera toutes les requêtes HTTP filtrées au format HAR 1.2 dans le sous-répertoire « har » du répertoire de cache de l'application. Ces fichiers peuvent être analysés à l'aide de l'outil Fiddler.
 
-This setting may slow down your device. Use it for debugging purposes only.
+Ce paramètre peut ralentir votre appareil. Utilisez-le uniquement à des fins de débogage.
 
 ### Filtrage HTTPS
 
 #### Encrypted Client Hello
 
-If this setting is enabled, AdGuard will encrypt ClientHellos, if necessary. This feature requires HTTPS filtering to be enabled. This feature uses a local DNS proxy to look for the ECH configuration for the domain. If it is found, the ClientHello packet will be encrypted. Make sure to use an encrypted DNS server with this feature.
+Si cette option est activée, AdGuard chiffrera les requêtes ClientHellos, si nécessaire. Cette fonctionnalité nécessite l'activation du filtrage HTTPS. Cette fonctionnalité utilise un proxy DNS local pour rechercher la configuration ECH du domaine. Si elle est trouvée, le paquet Client Hello sera chiffré. Veillez à utiliser un serveur DNS crypté doté de cette fonctionnalité.
 
-**About ClientHellos and ECH**: Every encrypted Internet connection has an unencrypted part. This is the very first packet that contains the name of the server you are connecting to. Encrypted Client Hello technology is designed to solve this problem by encrypting this packet.
+**À propos des ClientHellos et ECH** : Toute connexion Internet chiffrée comporte une partie non chiffrée. Il s'agit du tout premier paquet qui contient le nom du serveur auquel vous vous connectez. La technologie Encrypted Client Hello est conçue pour résoudre ce problème en chiffrant ce paquet.
 
-#### OCSP checking
+#### Vérification OCSP
 
-If this setting is enabled, AdGuard will automatically check the revocation status of SSL certificates before connecting to a website. This feature requires HTTPS filtering to be enabled.
+Si cette option est activée, AdGuard vérifiera automatiquement l'état de révocation des certificats SSL avant de se connecter à un site web. Cette fonctionnalité nécessite l'activation du filtrage HTTPS.
 
-If the check is completed within the required timeout, AdGuard will  allow the connection if the certificate is valid or immediately block the connection if the certificate is revoked.
+Si la vérification est effectuée dans le délai imparti, AdGuard autorisera la connexion si le certificat est valide ou la bloquera immédiatement si le certificat a été révoqué.
 
-If the verification takes too long, AdGuard will allow the connection while continuing to check the certificate status in the background. Si le certificat est révoqué, les connexions actuelles et futures au domaine seront bloquées.
+Si la vérification prend trop de temps, AdGuard autorisera la connexion tout en continuant à vérifier l'état du certificat en arrière-plan. Si le certificat est révoqué, les connexions actuelles et futures au domaine seront bloquées.
 
 #### Filtrer HTTP/3
 
-If this setting is enabled, AdGuard will filter requests sent over HTTP/3 in addition to other request types. This feature requires HTTPS filtering to be enabled.
+Si cette option est activée, AdGuard filtrera les requêtes envoyées via HTTP/3 en plus des autres types de requêtes. Cette fonctionnalité nécessite l'activation du filtrage HTTPS.
 
-**About HTTP/3**: This is the latest version of the HTTP protocol, based on QUIC.
+**À propos de HTTP/3** : Il s’agit de la dernière version du protocole HTTP, basée sur QUIC.
 
 **Limitations**:
 
-- Chrome-based browsers do not accept user certificates, so HTTP/3 filtering is not supported in them.
-- Firefox-based browsers behave similarly by default, but you can set the `network.http.http3.disable_when_third_party_roots_found` option in `about:config` to `false` to allow user certificates for HTTP/3.
-- Safari supports HTTP/3 filtering without additional configuration.
+- Les navigateurs basés sur Chrome n'acceptent pas les certificats utilisateur, le filtrage HTTP/3 n'y est donc pas pris en charge.
+- Les navigateurs basés sur Firefox se comportent de manière similaire par défaut, mais vous pouvez définir l'option `network.http.http3.disable_when_third_party_roots_found` dans `about:config` sur `false` pour autoriser les certificats utilisateur pour HTTP/3.
+- Safari prend en charge le filtrage HTTP/3 sans configuration supplémentaire.
 
-### Outbound proxy
+### Proxy sortant
 
-#### Show the Filter DNS requests setting
+#### Afficher le paramètre « Filtrer les requêtes DNS »
 
-When this setting is enabled, the _Filter DNS requests_ switch is displayed in the _Add proxy server_ dialog. To access the dialog, open **Settings**, then go to **Filtering** → **Network** → **Proxy** → **Proxy server**, and click _+ Add proxy server_. Turning on that switch enables filtering of DNS requests passing through the specified outbound proxy.
+Lorsque ce paramètre est activé, le bouton _Filtrer les requêtes DNS_ s'affiche dans la boîte de dialogue _Ajouter un serveur proxy_. Pour accéder à la boîte de dialogue, ouvrez **Paramètres**, puis accédez à **Filtrage** → **Réseau** → **Proxy** → **Serveur proxy**, puis cliquez sur _+ Ajouter un serveur proxy_. L'activation de ce paramètre permet de filtrer les requêtes DNS transitant par le proxy sortant spécifié.
 
 ### Protection
 
-#### Port ranges
+#### Plages de ports
 
-This setting allows you to specify the port ranges that should be filtered. Enter port ranges, one range per line. Use `..` to specify the range. For example, `80..5221`.
+Ce paramètre vous permet de définir les plages de ports à filtrer. Saisissez les plages de ports, une plage par ligne. Utilisez `..` pour spécifier la plage. Par exemple, `80..5221`.
 
-#### Log removed HTML events
+#### Journaliser les événements HTML supprimés
 
-If this setting is enabled, AdGuard will write information about blocked HTML elements to _Recent activity_. To access the logs, go to go to **Statistics** → **Recent activity**.
+Si ce paramètre est activé, AdGuard enregistrera les informations relatives aux éléments HTML bloqués dans _Activité récente_. Pour accéder aux logs, rendez-vous dans _Statistiques_ → _Activité récente_.
 
-#### Scriptlet debugging
+#### Débogage de scriptlets
 
-If this setting is enabled, the app will display debugging information in the browser console. In this mode, debugging in scriptlets is activated, and the browser logs the events that occur when applying scriptlet rules are applied.
+Si ce paramètre est activé, l'application affichera des informations de débogage dans la console du navigateur. Dans ce mode, le débogage des scriptlets est activé, et le navigateur consigne les événements qui se produisent lors de l'application des règles de scriptlet.
 
-#### Excluded apps
+#### Applications exclues
 
-This setting allows you to list the packages and UIDs to exclude from AdGuard protection. Enter package names or UIDs, one per line. You can use `//` for comments.
+Ce paramètre vous permet de répertorier les paquets et les UID à exclure de la protection AdGuard. Saisissez les noms de paquets ou les UID, un par ligne. Vous pouvez utiliser `//` pour les commentaires.
 
-#### QUIC bypass packages
+#### Paquets de contournement QUIC
 
-Here you can specify package names for which AdGuard should bypass QUIC traffic. Enter package names, one per line. You can use `//` for comments.
+Ici, vous pouvez indiquer les noms des paquets pour lesquels AdGuard doit contourner le trafic QUIC. Saisissez les noms des paquets, un par ligne. Vous pouvez utiliser `//` pour les commentaires.
 
-#### Reconfigure Automatic proxy when network changes
+#### Reconfigurer le proxy automatique en cas de changement de réseau
 
-If this setting is enabled, the AdGuard protection will restart to reconfigure the automatic proxy parameters when your device connects to another network. This setting only applies when _Routing mode_ is set to _Automatic proxy_.
+Si cette option est activée, la protection AdGuard redémarrera afin de reconfigurer les paramètres du proxy automatique lorsque votre appareil se connectera à un autre réseau. Ce paramètre ne s'applique que lorsque le _Mode de routage_ est réglé sur _Proxy automatique_.
 
-#### IPv6 filtering
+#### Filtrage IPv6
 
-If this setting is enabled, AdGuard will filter IPv6 networks if an IPv6 network interface is available.
+Si ce paramètre est activé, AdGuard filtrera les réseaux IPv6 lorsqu'une interface réseau IPv6 est disponible.
 
-#### IPv4 ranges excluded from filtering
+#### Plages IPv4 exclues du filtrage
 
-Here you can list the IPv4 ranges to exclude from filtering. Enter one IP range per line. You can use `//` for comments.
+Ici, vous pouvez indiquer les plages d'adresses IPv4 à exclure du filtrage. Saisissez une plage d'adresses IP par ligne. Vous pouvez utiliser `//` pour les commentaires.
 
-#### IPv6 ranges excluded from filtering
+#### Plages IPv6 exclues du filtrage
 
-Here you can list the IPv6 ranges to exclude from filtering. Enter one IP range per line. You can use `//` for comments.
+Ici, vous pouvez indiquer les plages d'adresses IPv6 à exclure du filtrage. Saisissez une plage d'adresses IP par ligne. Vous pouvez utiliser `//` pour les commentaires.
 
-#### TCP keepalive for outgoing sockets
+#### Maintien de connexion TCP pour les sockets sortants
 
-If this setting is enabled, AdGuard will send a keepalive probe after the specified time interval to ensure that the TCP connection is still alive. After a system-defined number of unsuccessful attempts to get a response from the server, the system will automatically close the TCP connection.
+Si ce paramètre est activé, AdGuard enverra une sonde de maintien de connexion après l’intervalle de temps spécifié afin de s’assurer que la connexion TCP est toujours active. Après un nombre défini par le système de tentatives infructueuses pour obtenir une réponse du serveur, le système fermera automatiquement la connexion TCP.
 
-This setting allows you to specify:
+Ce paramètre vous permet de spécifier :
 
-- **Idle time**, in seconds, before sending TCP keepalive probes to outgoing sockets. The default value is 0. If you are having problems with NAT, set this to 20.
-- **Time between keepalive probes** for an unresponsive peer. The default value is 0 seconds.
+- **Temps d'inactivité**, en secondes, avant l'envoi de sondes de maintien de connexion TCP vers les sockets sortantes. La valeur par défaut est 0. Si vous rencontrez des problèmes liés au NAT, réglez ce paramètre sur 20.
+- **Intervalle entre les sondes de maintien de connexion** pour un pair qui ne répond pas. La valeur par défaut est de 0 secondes.
 
-### Local VPN settings
+### Paramètres VPN locaux
 
-#### Recovery delay for revoked VPN
+#### Délai de rétablissement pour un VPN révoqué
 
-Here you can set the delay in milliseconds before AdGuard tries to restore VPN protection after it has been revoked by a third-party VPN app or by deleting the VPN profile. The default value is 5000 ms.
+Ici, vous pouvez définir le délai en millisecondes avant qu'AdGuard ne tente de rétablir la protection VPN après que celle-ci a été désactivée par une application VPN tierce ou suite à la suppression du profil VPN. La valeur par défaut est de 5000 ms.
 
-#### Reschedule delay for revoked VPN recovery
+#### Report du délai de rétablissement du VPN après révocation
 
-Here you can set the delay in milliseconds before AdGuard reschedules the restoration of VPN protection after it has been revoked by a third-party VPN app or by deleting the VPN profile. The default value is 5000 ms.
+Ici, vous pouvez définir le délai en millisecondes avant qu'AdGuard ne reprogramme le rétablissement de la protection VPN après que celle-ci a été désactivée par une application VPN tierce ou suite à la suppression du profil VPN. La valeur par défaut est de 5000 ms.
 
 #### MTU
 
-Here you can set the maximum transmission unit (MTU) of the VPN interface. This is the maximum size of the data packet used in your local VPN. The recommended range is 1500-1900 bytes.
+Ici, vous pouvez définir l’unité de transmission maximale (MTU) de l’interface VPN. Il s'agit de la taille maximale du paquet de données utilisé par votre VPN local. La plage recommandée est de 1500 à 1900 octets.
 
-#### Packet capture (PCAP)
+#### Capture de paquets (PCAP)
 
-This setting enables logging of TUN interfaces. When enabled, AdGuard creates a file `timestamp.pcap`, such as  1682599851461.pcap, in the app cache directory. This file lists all network packets transmitted through the VPN and can be analyzed using the Wireshark tool.
+Ce paramètre active la journalisation des interfaces TUN. Lorsqu'il est activé, AdGuard crée un fichier `timestamp.pcap`, par exemple 1682599851461.pcap, dans le répertoire du cache de l'application. Ce fichier répertorie tous les paquets réseau transmis via le VPN et peut être analysé à l'aide de l'outil Wireshark.
 
-#### Include Wi-Fi gateway in VPN routes
+#### Inclure la passerelle Wi-Fi aux routes VPN
 
-If this setting is enabled, the gateway IP addresses will be added to VPN routes when the device is on Wi-Fi.
+Si ce paramètre est activé, les adresses IP de la passerelle seront ajoutées aux routes VPN lorsque l'appareil est connecté au Wi-Fi.
 
-#### IPv4 address
+#### Adresse IPv4
 
-Here you can specify the IP address that will be used to create a TUN interface. The default value is `172.18.11.218`.
+Ici, vous pouvez indiquer l'adresse IP qui sera utilisée pour créer une interface TUN. La valeur par défaut est `172.18.11.218`.
 
-#### Forcibly route LAN IPv4
+#### Forcer l'acheminement du LAN IPv4
 
-If this setting is enabled, AdGuard will filter all LAN connections, including local IPv4 network traffic, even if the _Route all LAN IPv4 connections_ option is enabled.
+Si ce paramètre est activé, AdGuard filtrera toutes les connexions LAN, y compris le trafic réseau IPv4 local, même si l'option _Acheminer toutes les connexions IPv4 LAN_ est activée.
 
-#### Route all LAN IPv4 connections
+#### Acheminer toutes les connexions LAN IPv4
 
-If this setting is enabled, AdGuard will exclude LAN connections from filtering for simple networks. This may not work for complex networks. This setting only applies if _Forcibly route LAN IPv4_ is disabled.
+Si ce paramètre est activé, AdGuard exclura les connexions LAN du filtrage pour les réseaux simples. Cela pourrait ne pas fonctionner pour les réseaux complexes. Ce paramètre ne s'applique que si l'option _Forcer l'acheminement du LAN IPv4_ est désactivée.
 
-#### IPv6 address
+#### Adresse IPv6
 
-Here you can enter the IP address that will be used to create a TUN interface. The default value is `2001:db8:ad:0:ff::`.
+Ici, vous pouvez indiquer l'adresse IP qui sera utilisée pour créer une interface TUN. La valeur par défaut est `2001:db8:ad:0:ff::`.
 
 ### Divers
 
-#### Show Developer tools on the main screen
+#### Afficher les outils de développement sur l’écran principal
 
-If this setting is enabled, AdGuard will display the **Developer tools** icon in the upper right corner of the app’s home screen.
+Si ce paramètre est activé, AdGuard affichera l'icône **Outils de développement** dans le coin supérieur droit de l'écran d'accueil de l'application.
 
-**Developer tools** is a specialized section available in AdGuard for Android v4.3 and later, designed for quick navigation and switching between features. It allows you to quickly enable or disable custom filters, access logs, enable various logs, and more.
+**Outils de développement** est une section spécialisée disponible dans AdGuard pour Android v4.3 et versions ultérieures, conçue pour permettre une navigation et un passage rapide d'une fonctionnalité à l'autre. Permet d'activer ou de désactiver rapidement des filtres personnalisés, d'accéder aux logs, d'activer divers logs, et bien plus encore.
 
-#### Simplified UI mode
+#### Mode interface utilisateur simplifié
 
-If this setting is enabled, AdGuard will only display the DNS icon on the app’s home screen.
+Si ce paramètre est activé, AdGuard n'affichera que l'icône DNS sur l'écran d'accueil de l'application.
 
 #### Détection de Samsung Pay
 
 Si ce paramètre est activé, la protection AdGuard sera mise en pause lorsque vous ouvrirez l'application Samsung Pay. Les utilisateurs coréens nécessitent cette fonctionnalité car ils rencontrent [des problèmes avec Samsung Pay](/adguard-for-android/solving-problems/samsungpay-with-adguard-in-south-korea) lorsque AdGuard est activé.
 
-#### Show cloned apps
+#### Afficher les applications clonées
 
-If this setting is enabled, you will be able to change routing, filtering, and firewall settings for cloned apps in _App management_.
+Si ce paramètre est activé, vous pourrez change les paramètres de routage, de filtrage et de pare-feu pour les applications clonées dans _Gestions des applications_.

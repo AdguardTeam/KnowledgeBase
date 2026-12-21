@@ -263,7 +263,7 @@ To view the current `outbound_proxy` configuration, enter:
 adguard-cli config show outbound_proxy
 ```
 
-:::info Compatibilidade
+:::info Compatibility
 
 Configuring `outbound_proxy` via URL is available starting from AdGuard for Linux v1.1.26 nightly and v1.1 stable release.
 
@@ -309,7 +309,7 @@ O Assistente de navegador AdGuard permite que você gerencie a proteção do AdG
 
 ![Janela do Assistente \*mobile](https://cdn.adtidy.org/content/kb/ad_blocker/mac/assistant_window.png)
 
-### Como funciona
+### How it works
 
 O Assistente de navegador AdGuard é uma extensão de navegador. It allows you to quickly manage AdGuard for Linux:
 
@@ -340,7 +340,7 @@ adguard-cli install-browser-integration --uninstall
 2. Abaixo do nome do seu navegador, selecione _Instalar_.
 3. Instale o Assistante a partir da loja de extensões do seu navegador.
 
-:::info Compatibilidade
+:::info Compatibility
 
 Support for AdGuard Browser Assistant is available starting from AdGuard for Linux v1.4.
 

@@ -5,18 +5,18 @@ sidebar_position: 1
 
 :::info
 
-Denne artikel dækker AdGuard til Mac, en multifunktionel adblocker, der beskytter enheden på systemniveau. To see how it works, [download the AdGuard app](https://agrd.io/download-kb-adblock)
+Denne artikel omhandler AdGuard til Mac, en multifunktionel adblocker, der beskytter enheden på systemniveau. For at se, hvordan den fungerer, [download AdGuard-appen](https://agrd.io/download-kb-adblock)
 
 :::
 
-- [Features](/adguard-for-mac/features/features.md)
+- [Funktioner](/adguard-for-mac/features/features.md)
 
-  Main features and settings available in AdGuard for Mac
+  Hovedfunktioner og indstillinger tilgængelige i AdGuard til Mac
 
 - [Installation](/adguard-for-mac/installation.md)
 
-  Installation, removal, and system requirements for AdGuard for Mac
+  Her findes systemkravene samt vejledning til, hvordan AdGuard til Mac installeres og afinstalleres
 
-- [Solving problems](/adguard-for-mac/solving-problems/solving-problems.md)
+- [Løsning af problemer](/adguard-for-mac/solving-problems/solving-problems.md)
 
-  Known issues and possible solutions
+  Dette afsnit indeholder forskellige artikler omhandlende kendte problemer og mulige løsninger

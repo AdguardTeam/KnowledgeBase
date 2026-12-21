@@ -3,26 +3,24 @@ title: Protection
 sidebar_position: 1
 ---
 
-:::info
+![Home screen \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/main_screen.png)
 
-Cet article décrit AdGuard pour Windows v8.0, un bloqueur de publicité complet qui protège votre appareil au niveau du système. Il s'agit d'une version bêta encore en développement. Pour l'essayer, téléchargez la [version bêta d'AdGuard pour Windows](https://agrd.io/windows_beta).
+Sur l'écran d'accueil, vous trouverez un bouton pour activer ou désactiver la protection AdGuard, ainsi que des icônes pour le _Blocage des publicités_, la _Protection contre le pistage_, la _Protection DNS_ et le _Blocage des nuisances_. Les paramètres principaux sont accessibles via le menu latéral gauche.
 
-:::
-
-![Onglet Protection](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/protection_section.png)
+![Protection tab \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/protection_section.png)
 
 L’onglet _Protection_ contient tous les paramètres clés de sécurité et de filtrage. Here you can control _Ad blocking_, _Tracking protection_, _Annoyance blocking_, _DNS protection_, _Browsing security_, _Parental control_, and _Extensions_. Vous pouvez également gérer l'Assistant AdGuard ici — c'est un outil qui vous permet de contrôler sa fonctionnalité sans ouvrir l'app. Chacune de ces fonctionnalités est décrite dans un article séparé.
 
-[Blocage des publicités](/adguard-for-windows/protection/ad-blocking)
+[Ad blocking](/adguard-for-windows/protection/ad-blocking)
 
-[Protection contre le suivi](/adguard-for-windows/protection/tracking-protection)
+[Tracking protection](/adguard-for-windows/protection/tracking-protection)
 
-[Blocage des nuisances](/adguard-for-windows/protection/annoyance-blocking)
+[Annoyance blocking](/adguard-for-windows/protection/annoyance-blocking)
 
-[Protection DNS](/adguard-for-windows/protection/dns-protection)
+[DNS protection](/adguard-for-windows/protection/dns-protection)
 
-[Navigation sécurisée](/adguard-for-windows/protection/browsing-security)
+[Browsing security](/adguard-for-windows/protection/browsing-security)
 
-[Contrôle parental](/adguard-for-windows/protection/parental-control)
+[Parental control](/adguard-for-windows/protection/parental-control)
 
 [Extensions](/adguard-for-windows/protection/extensions)

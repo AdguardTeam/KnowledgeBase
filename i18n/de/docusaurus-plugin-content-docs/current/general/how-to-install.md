@@ -7,14 +7,14 @@ Je nachdem, welche AdGuard-App oder Browsererweiterung Sie installieren möchten
 
 [AdGuard für Android](/adguard-for-android/installation)
 
+[AdGuard Mini for Android](/adguard-mini-for-android/installation.md)
+
 [AdGuard für iOS](/adguard-for-ios/installation)
 
-[AdGuard für Windows](/archive/adguard-for-windows/)
+[AdGuard für Windows](/adguard-for-windows/)
 
 [AdGuard für Mac](/adguard-for-mac/installation)
 
 [AdGuard Browsererweiterung](/adguard-browser-extension/installation)
 
 [AdGuard für Safari](/archive/adguard-for-safari/installation)
-
-[AdGuard-Inhaltsblocker](/adguard-content-blocker/installation)

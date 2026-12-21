@@ -11,7 +11,7 @@ sidebar_position: 1
 
 - [Функции](/adguard-for-android/features/features.md)
 
-  Main features and settings available in AdGuard for Android
+  Основные функции и настройки, доступные в AdGuard для Android
 
 - [Установка](/adguard-for-android/installation.md)
 

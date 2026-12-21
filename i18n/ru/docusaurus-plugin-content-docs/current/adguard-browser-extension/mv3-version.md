@@ -3,21 +3,31 @@ title: Браузерное расширение AdGuard MV3 для Chrome
 sidebar_position: 5
 ---
 
-Поскольку интернет-магазин Chrome скоро совсем перестанет поддерживать MV2-расширения, пользователям рекомендуется перейти на MV3-расширения, совместимые с новым API Chrome Manifest V3. Что мы думаем о новом API Chrome, мы не раз рассказывали [в блоге](https://adguard.com/ru/blog/tag/manifest-v3.html).
+[Chrome has removed all remaining Manifest V2 (MV2) extensions from the Chrome Web Store](https://adguard.com/en/blog/adguard-adblocker-manifestv2-removal.html), and other Chromium-based browsers, Opera and Microsoft Edge among them, are moving to MV3 as well. Users of these browsers need an MV3 extension, compatible with the new API Manifest V3. Our thoughts on this topic are extensively discussed on [our blog](https://adguard.com/en/blog/tag/manifest-v3.html).
 
 Наше MV3-расширение эффективно блокирует рекламу и трекеры, а также убирает виджеты социальных сетей, баннеры и видеорекламу. Большинство пользователей не заметят переход на MV3, но о некоторых ограничениях и изменениях следует рассказать.
 
 ## Где найти наши расширения
 
-**MV3-расширение** заменило наше старое расширение [в интернет-магазине Chrome](https://chromewebstore.google.com/detail/adguard-adblocker/bgnkhhnnamicmpeenaelnjfhikgbkllg).
+The **MV3 version** is our primary Chrome extension and is available in the
+[Chrome Web Store](https://chromewebstore.google.com/detail/adguard-adblocker/bgnkhhnnamicmpeenaelnjfhikgbkllg). MV3 builds are also published on [GitHub Releases](https://github.com/AdguardTeam/AdguardBrowserExtension/releases/latest) as `chrome-mv3.zip` for Chrome and `opera-mv3.zip` for Opera.
 
 **Бета-версия MV3** по-прежнему доступна [в интернет-магазине Chrome](https://chromewebstore.google.com/detail/adguard-adblocker-mv3-exp/apjcbfpjihpedihablmalmbbhjpklbdf).
 
-Бета-версия старого расширения будет переименована в [**AdGuard Антибаннер**](https://chromewebstore.google.com/detail/adguard-adblocker-beta/gfggjaccafhcbfogfkogggoepomehbjl) и будет поддерживаться до тех пор, пока Google это позволяет.
+**AdGuard Ad Blocker MV2** was removed from the Chrome Web Store together with all
+other MV2 extensions. MV2 keeps working in Firefox and in Chromium-based browsers that retained
+support for it — see [How to keep using AdGuard after Chrome removed MV2](/adguard-browser-extension/solving-problems/mv2-removal-in-chrome/).
 
 ## Основные изменения в функциях и настройках
 
-- **Нет автоматического и ручного обновления фильтров.** Во вкладке _Фильтры_ больше нет опций _Автообновление фильтров_ и _Проверить обновления фильтров_. Поскольку некоторые правила теперь применяются с помощью DNR, мы не можем обновлять фильтры по запросу, только через полное обновление расширения в сторах.
+- **Нет автоматического и ручного обновления фильтров.** Во вкладке _Фильтры_ больше нет опций _Автообновление фильтров_ и _Проверить обновления фильтров_. Keep automatic extension updates enabled in your
+  browser.
+
+  Custom filters you add by URL update on their own, independently of extension updates.
+
+- **AdGuard Quick Fixes filter.** Because built-in rules can’t be updated on request, the extension
+  ships the _AdGuard Quick Fixes_ filter. It uses dynamic rules to react to newly introduced ads and
+  broken websites between releases, so keep it enabled.
 
 - **Журнал фильтрации**
 
@@ -25,7 +35,7 @@ sidebar_position: 5
 
   Из-за ограничений declarativenetRequest мы не можем точно показать, какое правило сработало, но покажем «предполагаемое правило» на основе данных нашего движка. Для получения точной информации можно самостоятельно установить «распакованное» расширение в браузере. Как это сделать, вы узнаете [в другой статье](/adguard-browser-extension/solving-problems/debug-rules/).
 
-- _Защита от трекинга_
+- _Tracking protection_ (formerly known as _Stealth mode_)
 
   ![Tracking protection \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/tracking_protection_mv3.png)
 

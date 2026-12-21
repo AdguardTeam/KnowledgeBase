@@ -1,45 +1,36 @@
 ---
-title: AdGuard для Windows v8
+title: AdGuard для Windows
 sidebar_position: 1
 ---
 
 :::info
 
-В этой статье описывается AdGuard для Windows v8.0 — комплексный блокировщик рекламы, который защищает устройство на системном уровне. Это бета-релиз, который ещё находится в стадии разработки. Чтобы начать им пользоваться, скачайте [бета-версию AdGuard для Windows](https://agrd.io/windows_beta).
+В этой статье рассказывается об AdGuard для Windows — многофункциональном блокировщике рекламы, который защищает ваше устройство на системном уровне. [Скачайте приложение AdGuard](https://agrd.io/download-kb-adblock), чтобы увидеть, как оно работает
 
 :::
 
-AdGuard для Windows — это простой в использовании инструмент, блокирующий раздражающие баннеры, всплывающие окна, видеорекламу и трекеры. Но это ещё не всё: он помогает сохранить трафик, загружать интернет-страницы быстрее и защищать ваш компьютер от нежелательных и потенциально вредоносных веб-сайтов. Также AdGuard защищает вас от фишинговых сайтов, а ваших детей — от неприемлемого контента.
+AdGuard для Windows — это простой в использовании инструмент, блокирующий раздражающие баннеры, всплывающие окна, видеорекламу и трекеры. But that’s not all: it helps you save traffic, load web pages faster, and protect your computer from potentially malicious websites. Также AdGuard защищает вас от фишинговых сайтов, а ваших детей — от неприемлемого контента.
 
-## Системные требования
+- [Protection](/adguard-for-windows/protection/protection.md)
 
-- **OS version:** Microsoft Windows 10 or higher
-- **RAM:** at least 6 GB
-- **Processor:** 2-core, 2.0 GHz (or faster)
-- **Free disk space:** at least 4 GB.
+  Settings to configure _Ad blocking_, _Tracking protection_, _DNS protection_, _Annoyance blocking_, _Browsing security_, _Parental control_, and _Extensions_
 
----
+- [Statistics](/adguard-for-windows/statistics/statistics.md)
 
-![Главный экран](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/main_screen.png)
+  Detailed information about blocked ads, trackers, and data usage
 
-На главном экране вы найдёте тумблер для включения или отключения защиты AdGuard, а также иконки _Блокировка рекламы_, _Защита от трекинга_, _DNS-защита_ и _Блокировка раздражителей_. Основные настройки доступны через меню слева.
+- [App management](/adguard-for-windows/app-management/app-management.md)
 
-## [Защита](/adguard-for-windows/protection/)
+  Settings to customize traffic filtering and routing for each app and browser
 
-Настройки для конфигурации _Блокировки рекламы_, _Защиты от трекинга_, _DNS-защиты_, _Блокировки раздражителей_, _Защиты от фишинга_, _Родительского контроля_ и _Расширений_.
+- [Settings](/adguard-for-windows/settings/settings.md)
 
-## [Статистика](/adguard-for-windows/statistics/)
+  Language and theme, license information, support, and advanced and network settings
 
-Подробная информация о заблокированной рекламе, трекерах и использовании данных.
+- [Installation](/adguard-for-windows/installation.md)
 
-## [Приложения](/adguard-for-windows/app-management/)
+  Установка, удаление и системные требования AdGuard для Windows
 
-Настройки, которые позволяют персонализировать фильтрацию и маршрутизацию трафика для каждого приложения и браузера.
+- [Solving problems](/adguard-for-windows/solving-problems/solving-problems.md)
 
-## [Настройки](/adguard-for-windows/settings/)
-
-Параметры для выбора языка и темы, просмотра юридических документов, проверки информации о лицензии и связи со службой поддержки. Там же находятся расширенные и сетевые настройки.
-
-Нажмите _Проверить обновления_, чтобы узнать, актуальна ли версия вашего приложения, фильтры и расширения.
-
-![Проверить обновления](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/checking_for_updates.png)
+  Known issues, logs, and possible solutions

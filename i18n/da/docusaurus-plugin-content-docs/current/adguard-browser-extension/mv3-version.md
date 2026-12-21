@@ -1,76 +1,87 @@
 ---
-title: AdGuard Browser Extension for Chrome MV3
+title: AdGuard Browser Extension MV3
 sidebar_position: 5
 ---
 
-As MV2 extensions are being phased out in the Chrome Web Store, Chrome users may need to switch to MV3 extensions that are compatible with Chrome’s new API Manifest V3. Our thoughts on this topic are extensively discussed on [our blog](https://adguard.com/en/blog/tag/manifest-v3.html).
+[Chrome har fjernet alle resterende Manifest V2-udvidelser (MV2) fra Chrome Webshop](https://adguard.com/en/blog/adguard-adblocker-manifestv2-removal.html), og andre Chromium-baserede webbrowseren, bl.a. Microsoft Edge og Opera, overgår ligeledes til MV3. Brugere af disse webbrowsere behøver en MV3-udvidelse kompatibel med det nye API Manifest V3. Vores tanker om dette emne drøftes udførligt på [vores blog](https://adguard.com/en/blog/tag/manifest-v3.html).
 
-Our MV3 extension effectively blocks ads and trackers while seamlessly managing social widgets, banners, and video ads. Most users will not notice any operational differences, but there are some limitations and changes to be aware of.
+Vores MV3-udvidelse blokerer effektivt annoncer og trackere, mens den ubemærket håndterer sociale widgets, bannere og videoreklamer. De fleste brugere vil ikke bemærke nogen operationelle forskelle, men der er visse begrænsninger og ændringer at være opmærksom på.
 
-## Where to find our extensions
+## Her findes vores udvidelser
 
-The **MV3 version** has replaced our old extension in the [Chrome Web Store](https://chromewebstore.google.com/detail/adguard-adblocker/bgnkhhnnamicmpeenaelnjfhikgbkllg).
+**MV3-versionen** er vores primære Chrome-udvidelse og er tilgængelig i
+[Chrome Webshop](https://chromewebstore.google.com/detail/adguard-adblocker/bgnkhhnnamicmpeenaelnjfhikgbkllg). MV3-builds udgives også på [GitHub Releases](https://github.com/AdguardTeam/AdguardBrowserExtension/releases/latest) som `chrome-mv3.zip`.
 
-The **beta version of MV3** will still be available in the [Chrome Web Store](https://chromewebstore.google.com/detail/adguard-adblocker-mv3-exp/apjcbfpjihpedihablmalmbbhjpklbdf).
+**MV3-beta** er tilgængelig i [Chrome Webshop](https://chromewebstore.google.com/detail/adguard-adblocker-mv3-exp/apjcbfpjihpedihablmalmbbhjpklbdf).
 
-The old beta extension will be renamed to [**AdGuard Ad Blocker MV2**](https://chromewebstore.google.com/detail/adguard-adblocker-beta/gfggjaccafhcbfogfkogggoepomehbjl) and will be supported until Google phases it out.
+**AdGuard Ad Blocker MV2** er fjernet fra Chrome Webshop sammen med alle
+øvrige MV2-udvidelser. MV2 fortsætter med at fungere i Firefox og i Chromium-baserede webbrowsere, som har bibeholdt
+understøttelsen af den — se [Sådan fortsættes med at bruge AdGuard, efter Chrome har fjernet MV2](/adguard-browser-extension/solving-problems/mv2-removal-in-chrome/).
 
-## Main changes in features and settings
+## Vigtigste ændringer i funktioner og indstillinger
 
-- **No auto and manual filter updates.** The options _Auto-update filters_ and _Check filters update_ are no longer available in the _Filters_ tab. Since some of the rules are now applied in DNR form, we can’t update filters on request, only through the full process of updating the extension along with the review in the stores.
+- **Filteropdatinger.** Indstillingerne _Autoopdatér filtre_ og _Tjek filteropdateringer_ er ikke tilgængelige
+  fra fanen _Filtre_: regler, som er indbygget i udvidelsen, kan kun opdateres sammen med en
+  ny udvidelsesversion efter gennemgang af shoppen. Hold automatiske udvidelsesopdateinger aktiveret i
+  webbrowseren.
 
-- **Filtering log**
+  Tilpasserede filtr tilføjet efter URL opdateres uafhængigt af udvidelsesopdateringer.
 
-  ![Filtering log \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/filtering_log.png)
+- **AdGuard Quick Fixes-filter.** Da indbyggede regler ikke kan opdateres pr. anmodning, har udvidelsen
+  filteret _AdGuard Quick Fixes_ indbygget. Den bruger dynamiske regler til at reagere på nyligt introducerede annoncer og
+  defekte websteder mellem udgivelser, så hold den aktiveret.
 
-  Due to DNR restrictions, we can’t show exactly which rule worked, but we will provide an “assumed rule that was triggered” based on our engine. For precise information, you’ll need to install the “unpacked” form of the extension in your browser yourself. You’ll find detailed instructions on how to do this in a [separate article](/adguard-browser-extension/solving-problems/debug-rules/).
+- **Filtreringslog**
 
-- _Tracking protection_ (formerly known as _Stealth mode_)
+  ![Filtreringslog \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/filtering_log.png)
 
-  ![Tracking protection \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/tracking_protection_mv3.png)
+  Grundet DNR-restriktioner kan den præcise regel, der virkede, ikke vises, men vi vil angive en "omtrentlig regel, der blev udløst" baseret på vores motor. For præcise oplysninger vil den "udpakkede" form af udvidelsen skulle installeres i webbrowseren. Detaljeret vejledning til, hvordan dette gøres, kan findes i en [separat artikel](/adguard-browser-extension/solving-problems/debug-rules/).
 
-  There are no _Cookies_ section, along with _Self-destruction of first-party cookies_ and _Self-destruction of third-party cookies_ since we cannot set the TTL of cookies using declarative rules.
+- _Sporingsbeskyttelse_ (tidligere kendt som _Stealth mode_)
 
-- _Phishing & malware protection_ is no longer available in the general settings. To protect yourself from malicious websites and scams, enable the appropriate _Security_ filters in the _Filters_ tab.
+  ![Sporingsbeskyttelse \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/tracking_protection_mv3.png)
 
-  ![Security \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/security_filters.png)
+  Der er intet _Cookies_-afsnit sammen med _Selvdestruktion af førstepartscookies_ og _Selvdestruktion af tredjepartscookies_, da TTL for cookies ikke kan indstilles med deklarative regler.
 
-## Limitations
+- _Phishing- og malwarebeskyttelse_ er ikke længere tilgængelig i de generelle indstillinger. For beskyttelse mod ondsindede websteder og svindel, aktivér de relevante _Sikkerhedsfiltre_ via fanen _Filtre_.
 
-### Maximum number of rules and filters
+  ![Sikkerhed \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/security_filters.png)
 
-Manifest V3 imposes limits on static and regex rules per extension. Users may receive notifications when these limits are exceeded.
+## Begrænsninger
 
-![Rule limits \*border](https://cdn.adtidy.org/content/blog/new/rulelimits.png)
+### Maks. antal regler og filtre
 
-![Too many extensions \*border](https://cdn.adtidy.org/content/blog/new/other_extension.png)
+Manifest V3 pålægger kvoter for statiske og regex-regler pr. udvidelse. Brugere kan modtage notifikationer, når disse kvoter overskrides.
 
-Basically, Manifest V3 divides rules into static (built-in) and dynamic, with strict limits in place.
+![Regelkvoter \*border](https://cdn.adtidy.org/content/blog/new/rulelimits.png)
 
-**Static rules:** minimum **30,000** rules per extension, with a cumulative limit of **330,000** for all extensions installed by a single user.
+![For mange udvidelser \*border](https://cdn.adtidy.org/content/blog/new/other_extension.png)
 
-For regex rules, the limit is set at **1,000 per extension**.
+Grundlæggende opdeler Manifest V3 regler i statisk (indbygget) og dynamisk med strikse kvoter pålagt.
 
-The maximum number of simultaneously enabled filters is **50**.
+**Statiske regler:** Minimum **30.000** regler pr. udvidelse, med en kumulativ kvotegrænse på **330.000** for alle udvidelser installeret af en enkelt bruger.
 
-**Dynamic rules:** a strict cap of **5,000** rules is imposed, which includes a maximum of 1,000 regex rules.
+For regex-regler er kvotegrænsen sat til **1.000 pr. udvidelse**.
 
-If this limit is exceeded, only **5,000 converted rules** will be applied in the following order: first Allowlist, then User rules and finally Custom filters.
+Det maksimale antal samtidigt aktiverede filtre er **50**.
 
-> **Converted rules** are rules that have been transformed
-> to [DNR format] using the [declarative converter][github-declarative-converter].
-> During this conversion process, some rules may overwrite others (`$badfilter`), some may be combined (`$removeparam`),
-> resulting in a list of rules with a slightly different order.
+**Dynamiske regler:** En striks kvotegrænse på **5.000** regler er pålagt, hvilket omfattende maks. 1.000 regex-regler.
+
+Overskrides denne kvote, vil kun **5.000 konverterede regler** blive anvendt i flg. rækkefølge: Først Hvidliste, dernæst Brugerregler og endelig Tilpassede filtre.
+
+> **Konverterede regler** er regler, som er blevet transformeret
+> til \[DNR-format] med den [deklarative konverter][github-declarative-converter].
+> Under denne konverteringsproces kan nogle regler overskrive andre (`$badfilter`), nogle kan blive kombineret (`$removeparam`), hvilket resulterer i en liste af regler med en lidt anden rækkefølge.
 >
-> From this list of converted rules, we will only use 5,000 rules. The rest of them will be displayed in the editor, but not applied.
+> Fra denne liste over konverterede regler vil kun 5.000 regler blive anvendt. De øvrige vises i editoren, men de anvendes ikke.
 
-Here's how a rule with a basic modifier is converted to a declarative rule:
+Sådan konverteres en regel med en basismodifikator til en deklarativ regel:
 
 ```adblock
 ||example.org^$script,third-party,domain=example.com
 ```
 
-is converted to
+konverteres til
 
 ```json
 [
@@ -94,14 +105,14 @@ is converted to
 ]
 ```
 
-More examples can be found on [GitHub][github-declarative-converter-examples].
+Flere eksempler kan findes på [GitHub][github-declarative-converter-examples].
 
-### Network rule modifiers
+### Netværksregelmodifikatorer
 
-Network rule modifiers have limitations: some of them cannot be implemented in MV3, or can only be implemented with restrictions.
+Netværksregler har begrænsninger: Nogle regeltyper kan ikke implementeres i MV3 eller kan kun implementeres med restriktioner.
 
-More details about the limitations can be found on [GitHub][github-declarative-converter].
-For further information on modifiers, please refer to our [Knowledge base](/general/ad-filtering/create-own-filters).
+Flere detaljer om begrænsningerne kan findes på [GitHub][github-declarative-converter].
+For yderligere oplysninger om modifikatorer, se vores [Vidensbase](/general/ad-filtering/create-own-filters).
 
 [DNR format]: https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest#build-rules
 [github-declarative-converter]: https://github.com/AdguardTeam/tsurlfilter/tree/master/packages/dnr-converter/src/examples/README.md#table-of-contents

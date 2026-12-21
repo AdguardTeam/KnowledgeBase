@@ -3,15 +3,9 @@ title: Настройки
 sidebar_position: 1
 ---
 
-:::info
-
-В этой статье описывается AdGuard для Windows v8.0 — комплексный блокировщик рекламы, который защищает ваше устройство на системном уровне. Это бета-релиз, который ещё находится в стадии разработки. Чтобы начать им пользоваться, скачайте [бета-версию AdGuard для Windows](https://agrd.io/windows_beta).
-
-:::
-
 У AdGuard есть другие полезные функции, которые не следует обделять вниманием, поскольку благодаря им пользоваться программой значительно удобнее.
 
-![Настройки](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/settings/setting.png)
+![Настройки \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/settings/setting.png)
 
 ## [Настройки приложения](/adguard-for-windows/settings/app-settings)
 

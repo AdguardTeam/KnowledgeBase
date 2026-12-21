@@ -5,13 +5,13 @@ sidebar_position: 1
 
 :::info
 
-本文所述 AdGuard Android 版是在系统级上保护设备的多功能的广告拦截器。 要了解其工作原理，请[下载 AdGuard 应用程序](https://agrd.io/download-kb-adblock)
+本文所述 AdGuard Android 版是在系统级上保护设备的多功能的广告拦截器。要了解其工作原理，请[下载 AdGuard 应用程序](https://agrd.io/download-kb-adblock)
 
 :::
 
 - [功能](/adguard-for-android/features/features.md)
 
-  Main features and settings available in AdGuard for Android
+  Android 版 AdGuard 的主要功能和可用设置。
 
 - [安装](/adguard-for-android/installation.md)
 

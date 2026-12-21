@@ -3,15 +3,9 @@ title: Расширения
 sidebar_position: 7
 ---
 
-:::info
-
-В этой статье описывается AdGuard для Windows v8.0 — комплексный блокировщик рекламы, который защищает ваше устройство на системном уровне. Это бета-релиз, который ещё находится в стадии разработки. Чтобы начать им пользоваться, скачайте [бета-версию AdGuard для Windows](https://agrd.io/windows_beta).
-
-:::
-
 AdGuard может расширить функциональность сайта, выступая в роли [менеджера пользовательских скриптов](/general/extensions.md). Это позволяет вам добавлять собственные скрипты, а также управлять существующими.
 
-![Расширения](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/extensions.png)
+![Расширения \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/extensions.png)
 
 ## Автоматически определять расширения
 

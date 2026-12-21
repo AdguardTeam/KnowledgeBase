@@ -1,5 +1,5 @@
 ---
-title: Extensions
+title: Udvidelser
 sidebar_position: 6
 ---
 
@@ -17,7 +17,7 @@ AdGuard can significantly broaden website functionality by acting as a userscrip
 
 These userscripts come directly from the AdGuard developers, and we can guarantee that they are effective and safe. For some of the userscripts developed by others that we consider good and reliable, [scroll down to the next section](#top-picks). You can also find some of the [popular websites with scripts](#more-userscripts) below, but remember that whenever you download a userscript from an unknown source, you are exposing yourself to a certain risk, as some scripts may be harmful to your computer.
 
-#### AdGuard Extra
+#### AdGuard Ekstra
 
 An extension that blocks ads in difficult cases when the usual filter-based approach is not enough. AdGuard Extra comes pre-installed in AdGuard standalone apps, except for the one for iOS, so you don't need to do anything to enable it. However, if you want to use it alongside AdGuard Browser Extension or any other ad blocker, you'll need to use an additional extension. Learn more about this userscript and how to install it on [GitHub](https://github.com/AdguardTeam/AdGuardExtra).
 
@@ -75,7 +75,7 @@ To try it out:
 
 #### tinyShield
 
-A userscript for people visiting Korean websites and some international websites. The tinyShield userscript blocks Ad-Shield ads and anti-adblocks. This userscript can be installed in AdGuard CoreLibs-based apps, Violentmonkey, Tampermonkey, and [quoid/userscripts](https://github.com/quoid/userscripts). Learn more about tinyShield and how to install it on [GitHub](https://github.com/List-KR/tinyShield).
+tinyShield is primarily designed for Korean websites protected by Ad-Shield, but it also supports many international websites that use the same ad anti-adblocking technology. This userscript can be installed in AdGuard CoreLibs-based apps, Violentmonkey, Tampermonkey, and [quoid/userscripts](https://github.com/quoid/userscripts). Læs mere om tinyShield og installation heraf på [GitHub](https://github.com/FilteringDev/tinyShield).
 
 ### Where can you get more userscripts?{#more-userscripts}
 
@@ -95,6 +95,14 @@ Here we will describe some of the most popular userscript catalogs.
 
 [OpenUserJS.org](https://openuserjs.org/) is an open-source userscript catalog written in nodeJS. It's not moderated, so keep an eye out for suspicious scripts.
 
+#### NamuLink
+
+[NamuLink](https://github.com/FilteringDev/NamuLink) er et open source-brugerskript, der fjerner Naver PowerLink-annoncer fra NamuWiki ved at omgå webstedets avancerede linksløringsmekanismer. Projektet vedligeholdes af AdGuard-teamet og det generelle adblocking-fællesskab.
+
+#### Crackle
+
+[Crackle](https://github.com/FilteringDev/crackle/) er et open source-brugerscript designet til at fjerne annoncer og omgå anti-adblock-foranstaltninger på Chzzk-webplatformen. Det registrerer og erstatter annoncerelaterede svar brugt af Chzzks-annoncesystemer med kompatible annoncefrie svar og deaktiverer pre-roll- og mid-roll-videoreklamer.
+
 #### Community
 
 If you like the idea of customizing your browser with userscripts and have questions, you can ask them on one of these websites:
@@ -109,7 +117,7 @@ If you like the idea of customizing your browser with userscripts and have quest
 
 If you are developing your own userscript and want to test how it works with AdGuard, you can request a license by filling in [the form](https://surveys.adguard.com/en/for_developers_request/form.html).
 
-#### Compatibility
+#### Kompatibilitet
 
 ##### Metadata block
 
@@ -169,7 +177,7 @@ All listed old Greasemonkey functions are deprecated but still supported.
 
 You can find more information about Greasemonkey API in [its manual](https://wiki.greasespot.net/Greasemonkey_Manual:API).
 
-#### Example
+#### Eksempel
 
 ```javascript
 // ==UserScript==
@@ -223,14 +231,14 @@ You can access the instance of this class by using the `ADG_policyApi` variable 
 
 ##### Polyfilled methods
 
-- [`ADG_policyApi.createHTML`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedTypePolicy/createHTML). If not supported, returns `input: string`.
-- [`ADG_policyApi.createScript`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedTypePolicy/createScript). If not supported, returns `input: string`.
-- [`ADG_policyApi.createScriptURL`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedTypePolicy/createScriptURL). If not supported, returns `input: string`.
-- [`ADG_policyApi.getAttributeType`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedTypePolicyFactory/getAttributeType). If not supported, returns `null`.
-- [`ADG_policyApi.getPropertyType`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedTypePolicyFactory/getPropertyType). If not supported, returns `null`.
-- [`ADG_policyApi.isHTML`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedTypePolicyFactory/isHTML). If not supported, returns `false`.
-- [`ADG_policyApi.isScript`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedTypePolicyFactory/isScript). If not supported, returns `false`.
-- [`ADG_policyApi.isScriptURL`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedTypePolicyFactory/isScriptURL). If not supported, returns `false`.
+- [`ADG_policyApi.createHTML`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedTypePolicy/createHTML). Hvis uunderstøttet, returneres `input: string`.
+- [`ADG_policyApi.createScript`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedTypePolicy/createScript). Hvis uunderstøttet, returneres `input: string`.
+- [`ADG_policyApi.createScriptURL`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedTypePolicy/createScriptURL). Hvis uunderstøttet, returneres `input: string`.
+- [`ADG_policyApi.getAttributeType`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedTypePolicyFactory/getAttributeType). Hvis uunderstøttet, returneres `null`.
+- [`ADG_policyApi.getPropertyType`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedTypePolicyFactory/getPropertyType). Hvis uunderstøttet, returneres `null`.
+- [`ADG_policyApi.isHTML`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedTypePolicyFactory/isHTML). Hvis uunderstøttet, returneres `false`.
+- [`ADG_policyApi.isScript`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedTypePolicyFactory/isScript). Hvis uunderstøttet, returneres `false`.
+- [`ADG_policyApi.isScriptURL`](https://developer.mozilla.org/en-US/docs/Web/API/TrustedTypePolicyFactory/isScriptURL). Hvis uunderstøttet, returneres `false`.
 
 ##### Additional Types
 
@@ -343,7 +351,7 @@ divElement.innerHTML = ADG_policyApi.convertPropertyToTrusted("div", "innerHTML"
 
 #### Matching SPA sites
 
-:::info Compatibility
+:::info Kompatibilitet
 
 This section only applies to AdGuard for Windows, AdGuard for Mac, AdGuard for Android, and AdGuard for Linux with [CoreLibs] v1.19 or later.
 
@@ -379,7 +387,7 @@ This will allow userscripts to listen for URL changes and handle them accordingl
 :::note
 
 The `urlchange` event is only triggered for full URL changes, such as a change in the path or query, but not for fragment (hash) changes.
-Eksempler:
+Examples:
 
 - Navigation from `https://example.com/page1` to `https://example.com/page2` will trigger the event.
 - Navigation from `https://example.com/page1?query=1` to `https://example.com/page1?query=2` will trigger the event.
@@ -441,7 +449,7 @@ You can download userstyles from various websites. One of the most popular users
 
 4. Press the [+] button and paste the userstyle link
 
-5. Udført!
+5. Færdig!
 
 If you’re familiar with CSS rules, you can also create userstyles yourself.
 
@@ -484,7 +492,7 @@ We don’t support userstyles that contain `@var` or `@advanced` in the metadata
 
 5. Once you’re finished, press _Save and Close_. Your new userstyle has been successfully added to AdGuard
 
-### Example
+### Eksempel
 
 ```css
 /* ==UserStyle==

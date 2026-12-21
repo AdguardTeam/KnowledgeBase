@@ -11,7 +11,7 @@ sidebar_position: 1
 
 - [Защита](/adguard-for-android/features/protection/protection.md)
 
-  Available settings in the _Protection_ tab: _Ad blocking_, _Tracking protection_, _Annoyance blocking_, _DNS protection_, _Firewall_, and _Browsing security_
+  Настройки на вкладке _Защита_: _Блокировка рекламы_, _Защита от трекинга_, _Блокировка раздражителей_, _DNS-защита_, _Фаервол_ и _Защита от фишинга_
 
 - [Управление приложениями](/adguard-for-android/features/app-management.md)
 

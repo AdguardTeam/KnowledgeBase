@@ -1,5 +1,5 @@
 ---
-title: AdGuard для Windows
+title: AdGuard для Windows v7
 sidebar_position: 1
 ---
 
@@ -9,22 +9,22 @@ sidebar_position: 1
 
 :::
 
-- [Обзор](/archive/adguard-for-windows/)
+- [Функции](/archive/adguard-for-windows/features/features.md)
 
-  Краткое описание AdGuard для Windows и его основных возможностей.
+  Основные функции и настройки, доступные в AdGuard для Windows
 
-- [Защита](/adguard-for-windows/protection/)
+- [Установка](/archive/adguard-for-windows/installation.md)
 
-  Настройки для блокировки рекламы, защиты от отслеживания, DNS-защиты, устранения раздражителей, защиты от фишинга, родительского контроля и расширений.
+  Установка, удаление и системные требования AdGuard для Windows
 
-- [Статистика](/adguard-for-windows/statistics/)
+- [Браузерный помощник](/archive/adguard-for-windows/browser-assistant.md)
 
-  Подробная информация о заблокированной рекламе, трекерах и использовании трафика.
+  Расширение, которое дополняет десктопное приложение и позволяет управлять фильтрацией из браузера
 
-- [Управление приложениями](/adguard-for-windows/app-management/)
+- [Решение проблем](/archive/adguard-for-windows/solving-problems/solving-problems.md)
 
-  Настройки для управления фильтрацией и маршрутизацией трафика для отдельных приложений и браузеров.
+  Известные проблемы и возможные решения
 
-- [Настройки](/adguard-for-windows/settings/)
+- [Документация для администраторов](/archive/adguard-for-windows/admins-documentation.md)
 
-  Параметры языка и темы, лицензии, поддержки, а также дополнительные настройки приложения и сети.
+  Руководство по настройке для системных администраторов

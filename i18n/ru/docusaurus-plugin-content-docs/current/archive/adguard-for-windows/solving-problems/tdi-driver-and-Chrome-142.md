@@ -35,11 +35,11 @@ AdGuard уже считает TDI-драйвер устаревшим и пла�
 
 ## Постоянное решение
 
-From v8.0 RC, we’ve added experimental support for the SockFilter driver. It fixes the issue by solving conflicts in the WFP stack. [More information](/adguard-for-windows/settings/app-settings/network-settings/).
+Начиная с версии 7.22.4, мы добавили экспериментальную поддержку драйвера SockFilter. Это решает проблему, устранив конфликты в стеке WFP. [Подробнее](/archive/adguard-for-windows/features/network/#sockfilter-and-other-network-drivers).
 
-To use it, go to _Settings → Network → Traffic filtering_, enable traffic filtering, and select _SockFilter (Experimental)_ from the list of available options.
+Для использования этой функции перейдите в _Настройки → Сеть → Фильтрация трафика_, включите фильтрацию трафика и выберите _SockFilter (Экспериментально)_ из списка параметров.
 
-Since it’s experimental, there may be bugs. If you notice anything unusual, unexpected, or just plain broken, **you can switch back to TDI or WFP at any time** in the same section.
+Поскольку это экспериментальная функция, в ней могут быть ошибки. Если вы заметите что-либо необычное, неожиданное или просто неисправное, **вы можете в любой момент переключиться обратно на TDI или WFP** в том же разделе.
 
 ## Временное решение
 
@@ -57,7 +57,7 @@ Since it’s experimental, there may be bugs. If you notice anything unusual, un
 
 :::
 
-#### Using .reg files
+#### Использование файлов .reg
 
 Изменения в реестре можно применить автоматически, используя один из предварительно сгенерированных файлов .reg ниже. Каждый из этих файлов отключает изоляцию AppContainer/Network Service для конкретного браузера на основе Chromium:
 
@@ -68,16 +68,16 @@ Since it’s experimental, there may be bugs. If you notice anything unusual, un
 - [Скачать Vivaldi.reg](https://cdn.adtidy.org/distr/windows/reg/DisableAppContainer_Vivaldi.reg)
 - [Скачать YandexBrowser.reg](https://cdn.adtidy.org/distr/windows/reg/DisableAppContainer_YandexBrowser.reg)
 
-You can revert these changes using the undo .reg files provided below. These files remove the registry branches that were added by the direct version:
+Вы можете отменить эти изменения с помощью приведённых ниже файлов отмены с расширением .reg. Эти файлы удаляют ветви реестра, добавленные версией с прямым подключением:
 
-- [Undo Chrome.reg](https://cdn.adtidy.org/distr/windows/reg/Undo_DisableAppContainer_Chrome.reg)
-- [Undo Chromium.reg](https://cdn.adtidy.org/distr/windows/reg/Undo_DisableAppContainer_Chromium.reg)
-- [Undo Edge.reg](https://cdn.adtidy.org/distr/windows/reg/Undo_DisableAppContainer_Edge.reg)
-- [Undo Brave.reg](https://cdn.adtidy.org/distr/windows/reg/Undo_DisableAppContainer_Brave.reg)
-- [Undo Vivaldi.reg](https://cdn.adtidy.org/distr/windows/reg/Undo_DisableAppContainer_Vivaldi.reg)
-- [Undo YandexBrowser.reg](https://cdn.adtidy.org/distr/windows/reg/Undo_DisableAppContainer_YandexBrowser.reg)
+- [Отменить изменения Chrome.reg](https://cdn.adtidy.org/distr/windows/reg/Undo_DisableAppContainer_Chrome.reg)
+- [Отменить изменения Chromium.reg](https://cdn.adtidy.org/distr/windows/reg/Undo_DisableAppContainer_Chromium.reg)
+- [Отменить изменения Edge.reg](https://cdn.adtidy.org/distr/windows/reg/Undo_DisableAppContainer_Edge.reg)
+- [Отменить изменения Brave.reg](https://cdn.adtidy.org/distr/windows/reg/Undo_DisableAppContainer_Brave.reg)
+- [Отменить Vivaldi.reg](https://cdn.adtidy.org/distr/windows/reg/Undo_DisableAppContainer_Vivaldi.reg)
+- [Отменить изменения YandexBrowser.reg](https://cdn.adtidy.org/distr/windows/reg/Undo_DisableAppContainer_YandexBrowser.reg)
 
-#### Explicit registry editing
+#### Явное редактирование реестра
 
 Если вашего браузера нет в списке, следуйте приведённой ниже инструкции, чтобы создать записи в реестре:
 
@@ -109,7 +109,7 @@ You can revert these changes using the undo .reg files provided below. These fil
 - Щёлкните правой кнопкой мыши _Policies_ → _New_ → _Key_ и назовите его `Google`
 - Внутри `Google` создайте ещё один ключ с именем `Chrome`
 
-Повторите ту же логику для Chromium, Edge, Brave, Vivaldi, Yandex Browser и т. д. В итоге у вас должен получиться ключ, выглядящий как `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\<Vendor>\<Product>\`.
+Повторите ту же логику для Chromium, Edge, Brave, Vivaldi, Yandex Browser и т. д. You should end up with a key that looks like `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\<Vendor>\<Product>`.
 
 1. Добавьте необходимые значения реестра:
 

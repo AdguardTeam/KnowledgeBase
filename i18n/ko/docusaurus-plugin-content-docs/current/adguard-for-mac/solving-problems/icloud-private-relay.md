@@ -1,6 +1,6 @@
 ---
 title: iCloud Private Relay 및 AdGuard
-sidebar_position: 7
+sidebar_position: 8
 ---
 
 :::정보

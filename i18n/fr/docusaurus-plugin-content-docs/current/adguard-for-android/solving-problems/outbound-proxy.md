@@ -69,7 +69,7 @@ Dans cet article, nous donnons des exemples de la façon de configurer certains 
 
 ### How to use AdGuard with TorGuard
 
-*Here we presume that you are already a TorGuard client and have it installed on your device.*
+*Ici, nous présumons que vous êtes déjà un client TorGuard et que vous l'avez installé sur votre appareil.*
 
 1. Ouvrez AdGuard et accédez à **Paramètres** → **Filtrage** → **Réseau** → **Proxy** → **Serveur proxy**.
 
@@ -78,54 +78,54 @@ Dans cet article, nous donnons des exemples de la façon de configurer certains 
     | Champ         | Valeur                                      |
     | ------------- | ------------------------------------------- |
     | Type de proxy | *SOCKS5*                                    |
-    | Host du proxy | *proxy.torguard.org* or *proxy.torguard.io* |
-    | Port du proxy | *1080* or *1085* or *1090*                  |
+    | Host du proxy | *proxy.torguard.org* ou *proxy.torguard.io* |
+    | Port du proxy | *1080* ou *1085* ou *1090*                  |
 
-1. For **Username** and **Password** fields, enter your proxy username and proxy password you have chosen at TorGuard signup.
+1. Pour les champs **Nom d'utilisateur** et **Mot de passe**, saisissez le nom d'utilisateur et le mot de passe proxy que vous avez choisi lors de votre inscription à TorGuard.
 
-1. Tap **Save and select**.
-
-1. Activez le commutateur Proxy principal et la protection AdGuard pour acheminer le trafic de votre appareil via le proxy.
-
-### How to use AdGuard with NordVPN
-
-1. Log in to your NordVPN account.
-
-1. Go to **Services** → **NordVPN** → **Manual setup** and set up your service credentials manually.
-
-1. You will receive a verification code on the email address you use for NordVPN. Use it on your NordVPN account as requested, then tap *Apply* and *OK* to save the changes.
-
-![Manual setup](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/outbound-proxy/nordvpn-manual-setup.png)
-
-1. Open the AdGuard app, go to **Settings** → **Filtering** → **Network** → **Proxy** → **Proxy server** → **Add proxy server**.
-
-1. Enter the following data:
-
-    | Champ         | Valeur                                                                                                                        |
-    | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-    | Type de proxy | *SOCKS5*                                                                                                                      |
-    | Host du proxy | Any server from [this list](https://support.nordvpn.com/hc/en-us/articles/20195967385745-NordVPN-proxy-setup-for-qBittorrent) |
-    | Port du proxy | *1080*                                                                                                                        |
-
-1. Enter your NordVPN credentials in the **Username** and **Password** fields.
-
-1. Tap **Save and select**.
+1. Appuyez sur **Enregistrer et sélectionner**.
 
 1. Activez le commutateur Proxy principal et la protection AdGuard pour acheminer le trafic de votre appareil via le proxy.
 
-### How to use AdGuard with Shadowsocks
+### Comment utiliser AdGuard avec NordVPN
 
-*Here we presume that you have already configured a Shadowsocks server and a client on your device.*
+1. Connectez-vous à votre compte NordVPN.
+
+1. Accédez à **Services** → **NordVPN** → **Configuration manuelle** et configurez manuellement vos identifiants de service.
+
+1. Vous recevrez un code de vérification sur l'adresse email que vous utilisez pour NordVPN. Utilisez-le dans votre compte NordVPN comme demandé, puis appuyez sur *Appliquer* et *OK* pour enregistrer les modifications.
+
+![Configuration manuelle](https://cdn.adtidy.org/content/kb/ad_blocker/android/solving_problems/outbound-proxy/nordvpn-manual-setup.png)
+
+1. Ouvrez l’application AdGuard, puis accédez à **Paramètres** → **Filtrage** → **Réseau** → **Proxy** → **Serveur proxy** → **Ajouter un serveur proxy**.
+
+1. Saisissez les données suivantes :
+
+    | Champ         | Valeur                                                                                                                              |
+    | ------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+    | Type de proxy | *SOCKS5*                                                                                                                            |
+    | Host du proxy | Tout serveur depuis [Cette liste](https://support.nordvpn.com/hc/en-us/articles/20195967385745-NordVPN-proxy-setup-for-qBittorrent) |
+    | Port du proxy | *1080*                                                                                                                              |
+
+1. Saisissez vos identifiants NordVPN dans les champs **Nom d'utilisateur** et **Mot de passe**.
+
+1. Appuyez sur **Enregistrer et sélectionner**.
+
+1. Activez le commutateur Proxy principal et la protection AdGuard pour acheminer le trafic de votre appareil via le proxy.
+
+### Comment utiliser AdGuard avec Shadowsocks
+
+*Nous supposons ici que vous avez déjà configuré un serveur Shadowsocks et un client sur votre appareil.*
 
 :::note
 
-You should remove Shadowsocks app from filtering before setting up the process (**App management** → **Shadowsocks** → **Route traffic through AdGuard**) to avoid infinite loops and drops.
+Vous devez exclure l’application Shadowsocks du filtrage avant de configurer le processus (**Gestion des applications** → **Shadowsocks** → **Acheminer le trafic via AdGuard**) afin d’éviter les boucles infinies et les interruptions de connexion.
 
 :::
 
 1. Ouvrez AdGuard et accédez à **Paramètres** → **Filtrage** → **Réseau** → **Proxy** → **Serveur proxy**.
 
-1. Tap the **Add proxy server** and fill in the fields:
+1. Appuyez sur **Ajouter un serveur proxy** et remplissez les champs :
 
     | Champ         | Valeur      |
     | ------------- | ----------- |
@@ -133,21 +133,21 @@ You should remove Shadowsocks app from filtering before setting up the process (
     | Host du proxy | *127.0.0.1* |
     | Port du proxy | *1080*      |
 
-1. Tap **Save and select**.
+1. Appuyez sur **Enregistrer et sélectionner**.
 
 1. Activez le commutateur Proxy principal et la protection AdGuard pour acheminer le trafic de votre appareil via le proxy.
 
-### How to use AdGuard with Clash
+### Comment utiliser AdGuard avec Clash
 
-*Here we presume that you are already a Clash client and have it installed on your device.*
+*Ici, nous présumons que vous êtes déjà un client Clash et que vous l'avez installé sur votre appareil.*
 
-1. Open Clash and go to **Settings** → **Network** → **Route System Traffic** and toggle the switch on. This will set Clash to proxy mode.
+1. Ouvrez Clash et accédez à **Paramètres** → **Réseau** → **Acheminer le trafic système**, puis activez l’interrupteur. Ceci configurera Clash en mode proxy.
 
-1. Ouvrez AdGuard et accédez à **Gestion des applications**. Choose **Clash For Android** and disable **Route traffic through AdGuard**. This will eliminate traffic looping.
+1. Ouvrez AdGuard et accédez à **Gestion des applications**. Choisissez **Clash pour Android** et désactivez **Acheminer le trafic via AdGuard**. Cela éliminera les boucles de trafic.
 
-1. Then go to **Settings** → **Filtering** → **Network** → **Proxy** → **Proxy server**.
+1. Accédez ensuite à **Paramètres** → **Filtrage** → **Réseau** → **Proxy** → **Serveur proxy**.
 
-1. Tap **Add proxy server** and fill in the fields:
+1. Appuyez sur **Ajouter un serveur proxy** et remplissez les champs :
 
     | Champ         | Valeur      |
     | ------------- | ----------- |
@@ -155,17 +155,17 @@ You should remove Shadowsocks app from filtering before setting up the process (
     | Host du proxy | *127.0.0.1* |
     | Port du proxy | *7891*      |
 
-### How to use AdGuard with WG Tunnel
+### Comment utiliser AdGuard avec WG Tunnel
 
-*The proxy mode was added in version 4.0. We presume that you already have WG Tunnel installed on your device and have added the WireGuard configuration.*
+*Le mode proxy a été ajouté dans la version 4.0. Nous supposons que vous avez déjà un tunnel WG installé sur votre appareil et avez ajouté la configuration WireGuard.*
 
-1. Open WG Tunnel and go to **Settings** (the cog wheel at the bottom) → **App Mode** → **Proxy (experimental)**. This will set WG Tunnel to proxy mode.
+1. Ouvrez le tunnel WG et accédez à **Paramètres** (la roue dentée en bas) → **Mode de l’application** → **Proxy (expérimental)**. Ceci configurera WG tunnel en mode proxy.
 
-1. Ouvrez AdGuard et accédez à **Gestion des applications**. Choose **WG Tunnel** and disable **Route traffic through AdGuard**. This will eliminate traffic looping.
+1. Ouvrez AdGuard et accédez à **Gestion des applications**. Choisissez **WG Tunnel** et désactivez **Acheminer le trafic via AdGuard**. Cela éliminera les boucles de trafic.
 
-1. Then go to **Settings** → **Filtering** → **Network** → **Proxy** → **Proxy server**.
+1. Accédez ensuite à **Paramètres** → **Filtrage** → **Réseau** → **Proxy** → **Serveur proxy**.
 
-1. Tap **Add proxy server** and fill in the fields:
+1. Appuyez sur **Ajouter un serveur proxy** et remplissez les champs :
 
     | Champ         | Valeur      |
     | ------------- | ----------- |
@@ -173,10 +173,10 @@ You should remove Shadowsocks app from filtering before setting up the process (
     | Host du proxy | *127.0.0.1* |
     | Port du proxy | *25344*     |
 
-1. Tap **Save and select**.
+1. Appuyez sur **Enregistrer et sélectionner**.
 
-1. Enable the main proxy switch and AdGuard protection to route your device’s traffic through the proxy.
+1. Activez le commutateur proxy principal et la protection AdGuard pour acheminer le trafic de votre appareil via le proxy.
 
 ## Limitations
 
-However, at least one factor may prevent certain traffic from being routed through the outbound proxy, even after configuring the AdGuard proxy settings. That would be if the app itself isn't configured to send its traffic through AdGuard. To do it, you need to proceed to **App management**, choose the app, and turn on **Route traffic through AdGuard**.
+Cependant, au moins un facteur peut empêcher certains flux de trafic d'être acheminés via le proxy sortant, même après avoir configuré les paramètres du proxy AdGuard. Ce serait le cas si l'application elle-même n'était pas configurée pour acheminer son trafic via AdGuard. Pour ce faire, rendez-vous dans la section **Gestion des applications**, sélectionnez l'application souhaitée, puis activez l'option **Acheminer le trafic via AdGuard**.

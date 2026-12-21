@@ -11,15 +11,15 @@ sidebar_position: 4
 
 :::note
 
-All contributors must follow the **AdGuard filter policy** when creating rules. By participating, you agree to comply with the Policy and ensure your rules adhere to its requirements. Also contributors must not create rules intended to deliberately block websites or services that do not meet the criteria for blocking or that fall under exceptions described in the Policy.
+При создании правил все участники должны соблюдать **политику фильтров AdGuard**. Участвуя, вы соглашаетесь соблюдать Политику и гарантируете, что ваши правила соответствуют её требованиям. Кроме того, участники не должны создавать правила, предназначенные для намеренной блокировки веб-сайтов или сервисов, которые не соответствуют критериям блокировки или подпадают под исключения, описанные в Политике.
 
 :::
 
 ### С чего начать {#how-to-start}
 
-Работа с фильтрами, блокирующими рекламу, требует специальных навыков. Если они у вас есть, и вы знаете, как создавать правила, то направляйтесь прямо в наш репозиторий [AdGuard Filters](https://github.com/AdguardTeam/AdguardFilters) на GitHub. Before you start contributing, we recommend reviewing the [guidelines](https://github.com/AdguardTeam/AdguardFilters/blob/master/CONTRIBUTING.md).
+Работа с фильтрами, блокирующими рекламу, требует специальных навыков. Если они у вас есть, и вы знаете, как создавать правила, то направляйтесь прямо в наш репозиторий [AdGuard Filters](https://github.com/AdguardTeam/AdguardFilters) на GitHub. Прежде чем вносить свой вклад, рекомендуем ознакомиться с [рекомендациями](https://github.com/AdguardTeam/AdguardFilters/blob/master/CONTRIBUTING.md).
 
-In the repository, you will find a lot of open issues, each one referencing a problem with some website problem — a missed ad, a false positive, etc. Выбирайте любой и предлагайте свои правила в комментариях. Инженеры фильтров AdGuard рассмотрят ваше предложение и добавят правило в фильтры, если оно окажется корректным.
+В репозитории вы найдёте множество открытых задач, каждая из которых описывает проблему на каком-либо сайте — пропущенную рекламу, ложное срабатывание и т. д. Выбирайте любой и предлагайте свои правила в комментариях. Инженеры фильтров AdGuard рассмотрят ваше предложение и добавят правило в фильтры, если оно окажется корректным.
 
 Если вы ещё не знакомы с синтаксисом наших правил фильтрации или просто хотите освежить знания, то вам нужно обратиться к [нашей Базе знаний](/general/ad-filtering/create-own-filters).
 

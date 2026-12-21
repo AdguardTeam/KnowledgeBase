@@ -13,7 +13,7 @@ sidebar_position: 1
 
 - [Блокировка рекламы](/adguard-for-android/features/protection/ad-blocking.md)
 
-  Settings to block ads in browsers and apps
+  Настройки для блокировки рекламы в браузерах и приложениях
 
 - [Защита от трекинга](/adguard-for-android/features/protection/tracking-protection.md)
 

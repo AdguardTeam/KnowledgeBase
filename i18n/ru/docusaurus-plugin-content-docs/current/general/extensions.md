@@ -9,7 +9,7 @@ sidebar_position: 6
 
 :::note Поддерживаемые приложения
 
-AdGuard может значительно расширять функциональность сайтов, работая как менеджер пользовательских скриптов. Вы можете добавлять собственные скрипты или управлять существующими в наших трёх продуктах: [AdGuard для Windows](/adguard-for-windows/protection/extensions), [AdGuard для Android](/adguard-for-android/features/settings#userscripts) и [AdGuard для Mac](/adguard-for-mac/features/extensions).
+AdGuard может значительно расширять функциональность сайтов, работая как менеджер пользовательских скриптов. You can add your custom scripts or manage the existing ones in our three products: [AdGuard for Windows](/adguard-for-windows/protection/extensions), [AdGuard for Android](/adguard-for-android/features/settings#userscripts), and [AdGuard for Mac](/adguard-for-mac/features/extensions).
 
 :::
 
@@ -39,7 +39,7 @@ AdGuard может значительно расширять функциона�
 
 :::
 
-#### Disable AMP
+#### Отключить AMP
 
 Скрипт, который предустановлен только в AdGuard для Android. Он отключает AMP (Accelerated Mobile Pages или «ускоренные мобильные страницы») на странице результатов поиска Google. [На GitHub](https://github.com/AdguardTeam/DisableAMP) есть подробности об этом пользовательском скрипте и о том, как его установить.
 
@@ -75,7 +75,7 @@ SponsorBlock пропускает спонсорские сегменты в в�
 
 #### tinyShield
 
-Пользовательский скрипт для тех, кто посещает корейские и некоторые международные сайты. Скрипт блокирует рекламу Ad-Shield и программы, обходящие блокировщики рекламы. Этот пользовательский скрипт можно установить с помощью приложений AdGuard на основе CoreLibs, а также с помощью Violentmonkey, Tampermonkey и [quoid/userscripts](https://github.com/quoid/userscripts). [На GitHub](https://github.com/List-KR/tinyShield) есть подробности об этом пользовательском скрипте и о том, как его установить.
+tinyShield is primarily designed for Korean websites protected by Ad-Shield, but it also supports many international websites that use the same ad anti-adblocking technology. Этот пользовательский скрипт можно установить с помощью приложений AdGuard на основе CoreLibs, а также с помощью Violentmonkey, Tampermonkey и [quoid/userscripts](https://github.com/quoid/userscripts). [На GitHub](https://github.com/FilteringDev/tinyShield) есть подробности о tinyShield и о том, как его установить.
 
 ### Где взять больше пользовательских скриптов{#more-userscripts}
 
@@ -95,6 +95,14 @@ SponsorBlock пропускает спонсорские сегменты в в�
 
 [OpenUserJS.org](https://openuserjs.org/) — каталог пользовательских скриптов с открытым кодом, разработанный с использованием Node.js. Он не модерируется, поэтому проверяйте скрипты внимательно.
 
+#### NamuLink
+
+[NamuLink](https://github.com/FilteringDev/NamuLink) — это скрипт с открытым кодом, который удаляет рекламу Naver PowerLink из NamuWiki, обходя усовершенствованные механизмы защиты ссылок на сайте. Проект поддерживается командой AdGuard и широким сообществом разработчиков средств блокировки рекламы.
+
+#### Crackle
+
+[Crackle](https://github.com/FilteringDev/crackle/) — это пользовательский скрипт с открытым исходным кодом, предназначенный для удаления рекламы и обхода мер по противодействию блокировщикам рекламы на веб-платформе Chzzk. Он обнаруживает и заменяет ответы, связанные с рекламой, используемые рекламными системами Chzzk, на совместимые ответы без рекламы, а также отключает видеорекламу перед началом и в середине ролика.
+
 #### Сообщество
 
 Если вы хотите персонализировать браузер при помощи пользовательских скриптов и у вас есть вопросы на эту тему, задать их можно на любом из этих сайтов:
@@ -107,7 +115,7 @@ SponsorBlock пропускает спонсорские сегменты в в�
 
 #### Запросить лицензию
 
-Если вы разрабатываете собственный пользовательский скрипт и хотите протестировать, как он работает с AdGuard, вы можете запросить лицензию, заполнив [форму](https://surveys.adguard.com/ru/for_developers_request/form.html).
+If you are developing your own userscript and want to test how it works with AdGuard, you can request a license by filling in [the form](https://surveys.adguard.com/en/for_developers_request/form.html).
 
 #### Совместимость
 
@@ -202,6 +210,7 @@ AdGuard поддерживает как старые функции GM\_, так
 // @grant           GM_openInTab
 // @grant           GM_registerMenuCommand
 // @grant           GM_addElement
+// @grant           window.onurlchange
 // @run-at          document-start
 // ==/UserScript==
 !function(){(
@@ -217,7 +226,7 @@ AdGuard предоставляет экземпляр класса `PolicyApi`, 
 
 ##### Свойства
 
-- `name: string` — название политики (по умолчанию `AGPolicy`).
+- `name: string` — a name of the policy (Default is `"AGPolicy"`).
 - `isSupported: boolean` — флаг, указывающий, поддерживается ли API Trusted Types текущим браузером.
 
 ##### Методы с полифилом
@@ -340,7 +349,7 @@ function convertPropertyToTrusted(
 divElement.innerHTML = ADG_policyApi.convertPropertyToTrusted("div", "innerHTML", "<div></div>");
 ```
 
-#### Взаимодействие со SPA-сайтами
+#### Matching SPA sites
 
 :::info Совместимость
 
@@ -388,7 +397,7 @@ window.addEventListener('urlchange', (event) => {
 
 :::note
 
-API `window.onurlchange` и `window.addEventListener(\'urlchange\', ...)` являются нестандартными. Чтобы использовать их, вы должны явно предоставить разрешение в вашем польщовательском скрипте с помощью `@grant window.onurlchange`.
+The `window.onurlchange` and `window.addEventListener('urlchange', ...)` APIs are non-standard. Чтобы использовать их, вы должны явно предоставить разрешение в вашем польщовательском скрипте с помощью `@grant window.onurlchange`.
 
 :::
 

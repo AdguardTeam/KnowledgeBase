@@ -1,24 +1,18 @@
 ---
-title: Parental control
+title: Forældrekontrol
 sidebar_position: 6
 ---
 
-:::info
+Der er adskillige websteder, som børn ikke bør kunne tilgå. _Forældrekontrol_ hjælper med at løse dette problem.
 
-This article describes AdGuard for Windows v8.0, a comprehensive ad blocker that protects your device at the system level. This is a beta release that is still under development. To try it, download the [beta version of AdGuard for Windows](https://agrd.io/windows_beta).
+![Forældrekontrol \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/parental.png)
 
-:::
+Når _Forældrekontrol_ er slået til, skanner AdGuard indholdet på websider og blokerer dem, som kan være skadelige eller upassende for børn. Dette omfatter billeder og tekst for voksne, groft sprog, vold og narkotikarelateret indhold.
 
-There are several websites that children shouldn’t be able to access. _Parental control_ helps you solve this problem.
+_Sikker søgning_ kan også slås til for at fjerne upassende links fra søgeresultater.
 
-![Parental control](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/parental.png)
+For at forhindre børn i at downloade uønskede programmer, slå valgmuligheden _Blokér download af exe.filer_ til. Denne indstilling hindrer dem i at downloade og installere software.
 
-When _Parental control_ is enabled, AdGuard scans the content of webpages and blocks those that may be harmful or inappropriate for children. This includes adult images and text, crude language, violence, and drug-related content.
+Der kan håndteres _Sortliste_ og _Hvidliste_ for at afgøre, hvilke websteder, som skal blokeres, og hvilke som skal tillades.
 
-You can also turn on _Safe search_ to remove inappropriate links from search results.
-
-To prevent children from downloading unwanted programs, enable the _Block downloading exe.files_ option. This option blocks them from downloading and installing software.
-
-You can manage the _Blocklist_ and the _Allowlist_ to decide which websites should be blocked and which should be allowed.
-
-Finally, you can protect these settings with a password and choose which user accounts they apply to.
+Endelig kan disse indstillinger beskyttes med en adgangskode, og brugerkonti, de skal anvendes for, kan vælges.

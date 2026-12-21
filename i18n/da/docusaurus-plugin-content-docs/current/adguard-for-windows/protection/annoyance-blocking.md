@@ -1,26 +1,22 @@
 ---
-title: Annoyance blocking
+title: Irritationsblokering
 sidebar_position: 3
 ---
 
-:::info
+Irritationsfiltre er designet til at forbedre brugervenligheden på websteder ved at blokere ikke-reklameelementer, som distraherer fra eller forstyrrer webstedets interaktion eller indholdsforbrug. Disse elementer omfatter interaktionsvinduer og -formularer, cookiesamtykkenotifikationer og forespørgsler, mobil-app-bannere og diverse widgets.
 
-This article describes AdGuard for Windows v8.0, a comprehensive ad blocker that protects your device at the system level. This is a beta release that is still under development. To try it, download the [beta version of AdGuard for Windows](https://agrd.io/windows_beta).
+Annoyance filters may contain rules that are not suitable for all users. Regler tilføjes af filterudviklere på en regel for regel-basis.
 
-:::
+_Irritationsblokering_ er et afsnit af appen, hvor der kan vælges, hvilke kategorier af irriterende elementer som skal blokeres. Til/fra-knappen ved siden af dens navn slår dem alle til eller fra på én gang. Hver af nedenstående muligheder er et separat filter: Kun dem, der er behov for, kan aktiveres.
 
-Annoyance filters are designed to improve website usability by blocking non-advertisement elements that distract from or interfere with site interaction or content consumption. These elements include modal windows, interactive forms, cookie consent notifications and requests, mobile app banners, and various widgets.
+![Annoyance filters \*border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/annoyance_blocking.png)
 
-These filters may contain rules that are not suitable for all users. Sometimes it is recommended to disable them. Beslutninger om at føje regler til dette filter træffes af filterudviklere på en regel-for-regel basis.
+**Blokér cookie-meddelelser** fjerner cookie-samtykkebannere på websider.
 
-![Annoyance filters](https://cdn.adtidy.org/content/kb/ad_blocker/windows/version_8/protection/annoyance_blocking.png)
+**Blokér pop op-vinduer** fjerner alle slags pop op'er, som ikke kræves for websteders drift.
 
-**Block cookie notices** removes cookie consent banners on webpages.
+**Blokér mobil-app-bannere** fjerner bannere, som promoverer mobil-apps på websteder.
 
-**Block mobile app banners** removes banners that promote mobile apps on websites.
+**Blokér andre irritationer** fjerner elementer, som ikke falder ind under de populære irritationskategorier.
 
-**Block other annoyances** removes elements that do not fall under the popular categories of annoyances.
-
-**Block popups** removes all kinds of popups that are not necessary for websites’ operation.
-
-**Block widgets** removes online assistants, live support chats, and similar tools.
+**Blokér widgets** fjerner online-assistenter, live-support-chats o.lign. værktøjer.

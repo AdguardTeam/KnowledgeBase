@@ -11,7 +11,7 @@ sidebar_position: 2
 
 ## Системные требования
 
-**Operating system version:** macOS 12 or later
+**Версия операционной системы:** macOS 12 или более поздняя
 
 **Объём оперативной памяти**: от 2 ГБ
 
@@ -55,11 +55,11 @@ sidebar_position: 2
 
 Вот и всё, AdGuard установлен на вашем Mac!
 
-### Installation on older versions of macOS
+### Установка на более старых версиях macOS
 
-Users with older versions of macOS (Big Sur 11, Catalina 10.15, or earlier) won’t find a compatible app version on the AdGuard Ad Blocker website — these OS versions are no longer supported in the latest releases.
+Пользователи с более старыми версиями macOS (Big Sur 11, Catalina 10.15 или более ранними) не смогут найти совместимую версию приложения на сайте AdGuard Ad Blocker, так как эти версии ОС больше не поддерживаются в последних выпусках.
 
-However, you still can [download an older, compatible version](https://agrd.io/adguard_for_mac_v2-17)
+Однако вы все еще можете [загрузить более старую, совместимую версию](https://agrd.io/adguard_for_mac_v2-17)
 
 ## Удаление
 
