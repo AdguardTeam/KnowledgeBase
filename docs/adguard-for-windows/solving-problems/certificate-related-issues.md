@@ -15,9 +15,9 @@ Normally browsers trust the AdGuard certificate once it's added to the system ce
 
 Here are some common issues:
 
-* [Potential Security Risk error in Firefox-based browsers](https://adguard.com/kb/archive/adguard-for-windows/solving-problems/connection-not-trusted/#potential-security-risk-error-in-firefox-based-browsers)
-* [Yandex.Browser certificate warning](https://adguard.com/kb/archive/adguard-for-windows/solving-problems/connection-not-trusted/#yandexbrowser-certificate-warning)
-* [Non-official add-ons don’t update in Firefox-based browsers](https://adguard.com/kb/archive/adguard-for-windows/solving-problems/connection-not-trusted/#non-official-add-ons-dont-update-in-firefox-based-browsers)
+- [Potential Security Risk error in Firefox-based browsers](https://adguard.com/kb/archive/adguard-for-windows/solving-problems/connection-not-trusted/#potential-security-risk-error-in-firefox-based-browsers)
+- [Yandex.Browser certificate warning](https://adguard.com/kb/archive/adguard-for-windows/solving-problems/connection-not-trusted/#yandexbrowser-certificate-warning)
+- [Non-official add-ons don’t update in Firefox-based browsers](https://adguard.com/kb/archive/adguard-for-windows/solving-problems/connection-not-trusted/#non-official-add-ons-dont-update-in-firefox-based-browsers)
 
 ## Potential Security Risk error in Firefox-based browsers
 
