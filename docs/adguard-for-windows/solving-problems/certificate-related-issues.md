@@ -19,7 +19,7 @@ Here are some common issues:
 - [Yandex.Browser certificate warning](#yandexbrowser-certificate-warning)
 - [Non-official add-ons don’t update in Firefox-based browsers](#non-official-add-ons-dont-update-in-firefox-based-browsers)
 
-## Potential Security Risk error in Firefox-based browsers
+## *Potential Security Risk* error in Firefox-based browsers
 
 ![Security risk error](https://cdn.adtidy.org/public/Adguard/kb/en/certificate/cert_error_en.png)
 
