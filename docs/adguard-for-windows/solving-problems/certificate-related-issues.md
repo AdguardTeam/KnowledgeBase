@@ -1,6 +1,6 @@
 ---
 title: Certificate-related issues
-sidebar_position: 14
+sidebar_position: 15
 ---
 
 :::Info
@@ -15,9 +15,9 @@ Normally browsers trust the AdGuard certificate once it's added to the system ce
 
 Here are some common issues:
 
-- [Potential Security Risk error in Firefox-based browsers](https://adguard.com/kb/archive/adguard-for-windows/solving-problems/connection-not-trusted/#potential-security-risk-error-in-firefox-based-browsers)
-- [Yandex.Browser certificate warning](https://adguard.com/kb/archive/adguard-for-windows/solving-problems/connection-not-trusted/#yandexbrowser-certificate-warning)
-- [Non-official add-ons don’t update in Firefox-based browsers](https://adguard.com/kb/archive/adguard-for-windows/solving-problems/connection-not-trusted/#non-official-add-ons-dont-update-in-firefox-based-browsers)
+- [Potential Security Risk error in Firefox-based browsers](#potential-security-risk-error-in-firefox-based-browsers)
+- [Yandex.Browser certificate warning](#yandexbrowser-certificate-warning)
+- [Non-official add-ons don’t update in Firefox-based browsers](#non-official-add-ons-dont-update-in-firefox-based-browsers)
 
 ## Potential Security Risk error in Firefox-based browsers
 
@@ -34,29 +34,29 @@ This instruction is for Firefox browser. Names of buttons and menu items may dif
 1. Run AdGuard.
 1. Go to https://local.adguard.org/cert and click the *Download* button. The browser should start downloading **cert.cer** file.
 
-:::Note
+    :::note
 
-You can also open the download page by clicking the link in the AdGuard app via *Settings → Network → HTTPS filtering*.
+    You can also open the download page by clicking the link in the AdGuard app via *Settings → App settings → Network → HTTPS filtering*.
 
-:::
+    :::
 
-![Certificate settings](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/download-certificate.png)
+    ![Certificate settings](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/download-certificate.png)
 
 1. Open your browser and then open *Settings*.
 1. Go to the *Privacy & Security* tab.
 1. Scroll down to *Certificates* and click the *View Certificates* button.
 
-![View certificates window](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/import1.jpeg)
+    ![View certificates window](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/import1.jpeg)
 
 1. Select the *Authorities* tab.
 1. Click *Import....*
 
-![Certificate settings — import](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/import2.jpeg)
+    ![Certificate settings — import](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/import2.jpeg)
 
 1. Browse the downloaded **cert.cer** file and click *Open*.
 1. Check the *Trust this CA to identify websites* box and then click *OK*.
 
-![Certificate settings — checkbox](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/cert_checkbox.jpg)
+    ![Certificate settings — checkbox](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/cert_checkbox.jpg)
 
 You've successfully installed AdGuard certificate. Restart the browser and the error should go away.
 
