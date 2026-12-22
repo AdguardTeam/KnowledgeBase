@@ -68,7 +68,7 @@ If you are a user of both AdGuard for Windows and Yandex Browser, you may have c
 
 ### Why is this happening
 
-Both AdGuard and Yandex take users' security on the Internet very seriously. Current Yandex policy is to warn their users about any certificate that is not recognized by the browser. This is not unsubstantiated, because sometimes malicious apps can inject their own certificates and use this to harm the system and steal private data.
+Both AdGuard and Yandex take users’ security on the Internet very seriously. Current Yandex policy is to warn their users about any certificate that is not recognized by the browser. This is not unsubstantiated, because sometimes malicious apps can inject their own certificates and use this to harm the system and steal private data.
 
 However, AdGuard also adds its certificate to the trusted ones. This leads to the warning message you have encountered.
 
