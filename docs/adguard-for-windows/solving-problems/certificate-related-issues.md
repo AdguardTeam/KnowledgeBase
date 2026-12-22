@@ -27,7 +27,7 @@ Old Firefox versions, as well as browsers based on them, do not trust certificat
 
 ![Reinstall Certificate](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/reinstall-certificate.png)
 
-If that doesn't help, follow the instructions for manually adding the AdGuard certificate to the FireFox storage.
+If that doesn’t help, follow the instructions for manually adding the AdGuard certificate to the Firefox storage.
 
 This instruction is for Firefox browser. Names of buttons and menu items may differ in other Firefox-based browsers.
 
