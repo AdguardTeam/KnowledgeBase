@@ -60,7 +60,7 @@ This instruction is for Firefox browser. Names of buttons and menu items may dif
 
 You’ve successfully installed AdGuard certificate. Restart the browser and the error should go away.
 
-## Yandex.Browser certificate warning
+## Yandex Browser certificate warning
 
 If you are a user of both AdGuard for Windows and Yandex Browser, you may have come across this warning:
 
