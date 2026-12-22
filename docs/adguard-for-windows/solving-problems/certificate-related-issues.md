@@ -58,7 +58,7 @@ This instruction is for Firefox browser. Names of buttons and menu items may dif
 
     ![Certificate settings — checkbox](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/cert_checkbox.jpg)
 
-You've successfully installed AdGuard certificate. Restart the browser and the error should go away.
+You’ve successfully installed AdGuard certificate. Restart the browser and the error should go away.
 
 ## Yandex.Browser certificate warning
 
