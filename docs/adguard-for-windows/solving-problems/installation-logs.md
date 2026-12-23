@@ -15,7 +15,7 @@ Data and/or files provided in system logs are processed in accordance with [the 
 
 :::
 
-If any problems occur during the installation or an update of AdGuard, the support team might ask you to collect and send them installation logs. 
+If any problems occur during the installation or an update of AdGuard, the support team might ask you to collect and send them installation logs.
 
 >Logs have to be collected immediately after a failed installation or update attempt. Logs older than 3 days get deleted on the next run of the installer.
 
@@ -47,7 +47,7 @@ If you followed the in-app prompt to update AdGuard, the path to get the logs wi
 
 1. Select the *Run* command in Start menu or press *Win + R* on the keyboard.
 
-1. Type in *C:\Windows\Temp*, or *C:\Windows\Temp\Adguard* and click *OK*. 
+1. Type in *C:\Windows\Temp*, or *C:\Windows\Temp\Adguard* and click *OK*.
 
 1. In the opened folder select files named `AdGuard_<date>.log` and (if applicable) the whole folder titled `AdGuard`, then archive them.
 
