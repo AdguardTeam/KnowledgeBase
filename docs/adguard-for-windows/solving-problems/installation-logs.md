@@ -27,8 +27,6 @@ If you installed or updated the app using the AdGuard Installer program, you nee
 
     ![Open temp folder *mobile](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/install-logs-1.png)
 
->If logs were successfully installed or uninstalled, they will be transferred to a sub-directory and can be found if you type %TEMP%\Adguard\
-
 1. In the opened folder select files named `AdGuard_<date>.log` and (if applicable) the whole folder titled `AdGuard`, then archive them (using WinRAR or any other archiving software).
 
     ![AdGuard installation log files *border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/install-logs-2.png)
