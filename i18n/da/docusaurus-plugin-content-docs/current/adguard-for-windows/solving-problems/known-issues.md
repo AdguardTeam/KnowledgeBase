@@ -1,6 +1,6 @@
 ---
 title: Kendte problemer med AdGuard til Windows
-sidebar_position: 10
+sidebar_position: 9
 ---
 
 :::info

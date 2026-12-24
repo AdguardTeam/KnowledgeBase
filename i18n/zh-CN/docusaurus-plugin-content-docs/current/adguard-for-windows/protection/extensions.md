@@ -13,12 +13,11 @@ AdGuard 可作为[用户脚本管理器](/general/extensions.md)，用于扩展�
 
 ## 预装用户脚本
 
-AdGuard 预装了四个用户脚本：
+AdGuard comes with three pre-installed userscripts:
 
 - AdGuard 助手（Beta）
 - AdGuard Extra（Beta）
 - AdGuard 弹窗拦截器（Beta）
-- Web of Trust（Beta）
 
 ### AdGuard 助手（Beta）
 
@@ -37,9 +36,3 @@ AdGuard Extra 通过修改页面加载方式来运作，使网站更难利用这
 此扩展可在您浏览时阻止不需要的弹窗打开。某些弹窗可能是有用的，例如网站管理设置或点击链接后出现的额外参考信息。如有需要，您可以关闭「弹窗拦截器」。
 
 此扩展在允许列表中的网站上不起作用。
-
-### Web of Trust（Beta）
-
-Web of Trust 让用户根据用户评价查看网站的信誉。网站会根据信任度、安全性等多个标准进行评估。
-
-此扩展默认关闭。请注意，它由第三方开发，并非 AdGuard。

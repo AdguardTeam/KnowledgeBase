@@ -34,7 +34,3 @@ AdGuard Extra est essentiellement un miniprogramme qui modifie le fonctionnement
 **Bloqueur AdGuard de fenêtres pop-up**
 
 Cette extension empêche l'ouverture de fenêtres pop-up lorsque vous consultez des pages web. Certaines fenêtres pop-up sont considérées comme utiles — elles peuvent contenir des paramètres pour l'administration du site ou des informations de référence supplémentaires affichées lorsque l'on clique sur un lien. C'est pourquoi vous pouvez désactiver le Bloqueur si nécessaire. Cette extension ne fonctionne pas non plus sur les sites web ajoutés à la liste d'exceptions d'AdGuard. Elle est désactivée par défaut, mais vous pouvez l'activer dans les paramètres de l'application.
-
-**Web of Trust**
-
-Web of Trust vous permet de voir la réputation de chaque site web en fonction des opinions de ses utilisateurs. Le site web est noté selon un certain nombre de critères précis : confiance, sécurité, etc. Cette extension est désactivée par défaut, mais vous pouvez l'activer dans les paramètres de l'application. Veuillez noter qu'AdGuard n'est pas le développeur de cette extension.

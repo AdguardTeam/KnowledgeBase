@@ -13,12 +13,11 @@ Cuando esta opción está activada, AdGuard detecta automáticamente cuando tu n
 
 ## Scripts de usuario preinstalados
 
-AdGuard viene con cuatro scripts de usuario preinstalados:
+AdGuard comes with three pre-installed userscripts:
 
 - AdGuard Assistant (Beta)
 - AdGuard Extra (Beta)
 - Bloqueador de Popups AdGuard (Beta)
-- Web of Trust (Beta)
 
 ### AdGuard Assistant (Beta)
 
@@ -37,9 +36,3 @@ AdGuard Extra funciona modificando la forma en que se cargan las páginas, dific
 Esta extensión impide que se abran ventanas emergentes no deseadas mientras navegas. Algunas ventanas emergentes pueden ser útiles — por ejemplo, configuraciones para la gestión de sitios web o información de referencia adicional que aparece tras hacer clic en un enlace. Si es necesario, puedes desactivar el bloqueador de ventanas emergente.
 
 Esta extensión no funciona en los sitios web permitidos.
-
-### Web of Trust (Beta)
-
-Web of Trust te permite ver la reputación de los sitios web basada en las valoraciones de los usuarios. Los sitios web se revisan según varios criterios, incluyendo la confianza y la seguridad.
-
-Esta extensión está desactivada de forma predeterminada. Ten en cuenta que lo desarrolla un tercero, no AdGuard.

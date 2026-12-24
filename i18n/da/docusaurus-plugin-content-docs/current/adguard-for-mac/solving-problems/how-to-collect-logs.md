@@ -17,75 +17,75 @@ Data og filer indeholdt i logfiler behandles i overensstemmelse med [AdGuard For
 
 For at diagnosticere problemer, som måtte opleves på under brugen af AdGuard til Mac, kan vores kundesupport få behov for appens logfiler. Disse filer indeholder poster over fejl og andre hændelser, som opstår med softwaren. Denne artikel forklarer, hvordan man ændrer logningsniveauet, indsamler logfilerne og indsender dem til supporten.
 
-AdGuard til Mac tilbyder to logningsniveauer: _Standard_ og _Fejlfinding_. Default logs are usually sufficient and easy to collect, but sometimes our support team needs debug logs to track down and fix a problem. Debug logging slows the app down, so only enable it while reproducing the issue.
+AdGuard til Mac tilbyder to logningsniveauer: _Standard_ og _Fejlfinding_. Standardlogfiler er som regel tilstrækkelige og nemme at indsamle, men nogle gange har vores supportteam brug for fejlfindingslogfiler til at opspore og rette et problem. Fejlfindingslogning gør appen langsommere, så aktivér den kun, mens problemet forsøges genskabt.
 
-![Logging level](https://cdn.adtidy.org/content/kb/ad_blocker/mac/logging-level.png)
+![Logningsniveau](https://cdn.adtidy.org/content/kb/ad_blocker/mac/logging-level.png)
 
 :::note
 
-All logging controls are on the _Advanced_ tab of the AdGuard settings. Don’t confuse it with the _Advanced Settings_ button on the same tab — the _Logging level_ selector, _Export logs and system info_, and _Reset logs_ are on the tab itself.
+Alle logningskontroller er på fanen _Avanceret_ i AdGuard-indstillingerne. Forveksl det ikke med knappen _Avancerede indstillinger_ på samme fane — vælgeren _Logningsniveau_, _Eksportér logfiler og systemoplysninger_ og _Nulstil logfiler_ er på selve fanen.
 
 :::
 
-## Collecting default logs {#default-logs}
+## Indsamling af standardlogfiler {#default-logs}
 
-If the support team hasn’t asked you for debug logs, the logs the app collects at the default level may be enough:
+Har supportteamet ikke anmodet om fejlfindingslogfiler, kan de logfiler, appen indsamler på standardniveauet, være nok:
 
-1. Open AdGuard, click the gear icon, and select _Advanced_.
+1. Åbn AdGuard, klik på tandhjulsikonet, og vælg _Avanceret_.
 
-2. Click _Export logs and system info_.
+2. Klik på _Eksportér logfiler og systeminfo_.
 
-    ![Export logs and system info](https://cdn.adtidy.org/content/kb/ad_blocker/mac/export-logs.png)
+    ![Eksportér logfiler og systeminfo](https://cdn.adtidy.org/content/kb/ad_blocker/mac/export-logs.png)
 
-3. Save the archive and send it to [support@adguard.com](mailto:support@adguard.com), describing the problem.
+3. Gem arkivet og indsend det til [support@adguard.com](mailto:support@adguard.com) med en beskrivelse af problemet.
 
-    ![Save logs](https://cdn.adtidy.org/content/kb/ad_blocker/mac/export-logs-save.png)
+    ![Gem logfiler](https://cdn.adtidy.org/content/kb/ad_blocker/mac/export-logs-save.png)
 
-## Collecting debug logs {#debug-logs}
+## Indsamling af fejlfindingslogfiler {#debug-logs}
 
-1. Open AdGuard, click the gear icon, and select _Advanced_.
+1. Åbn AdGuard, klik på tandhjulsikonet, og vælg _Avanceret_.
 
-2. In the _Logging level_ section, select _Debug_.
+2. I afsnittet _Logningsniveau_, vælg _Fejlfinding_.
 
-3. If you want the archive to contain only the events around the issue, click _Reset logs_. This deletes the log entries collected so far.
+3. Skal arkivet kun indeholde hændelserne vedr. problemet, klik på _Nulstil logfiler_. Dette sletter de logposter, som indtil videre er indsamlet.
 
 4. Genskab problematikken. Notér det nøjagtige tidspunkt — det hjælper vores supportteam med at finde de relevante logposter og løse problemet hurtigere.
 
-5. Click _Export logs and system info_.
+5. Klik på _Eksportér logfiler og systeminfo_.
 
-6. In the system dialog, choose the folder where you want to save the archive and click _Save_.
+6. I systemdialogboksen, vælg den mappe, hvori arkivet ønskes gemt, og klik på _Gem_.
 
-7. Once the export is complete, set the logging level back to _Default_.
+7. Når eksporten er fuldført, skift logningsniveauet tilbage til _Standard_.
 
     :::note
 
-    The _Debug_ level slows down the application and produces much larger log files, so don’t leave it on after exporting the logs.
+    _Fejlfinding_-niveauet gør appen langsommere og producerer meget større logfiler, så lad det ikke være slået til efter eksport af logfilerne.
 
     :::
 
-8. Send the archive to [support@adguard.com](mailto:support@adguard.com), describe the problem, and mention the time you reproduced the issue.
+8. Indsend arkivet til [support@adguard.com](mailto:support@adguard.com), beskriv problemet og angiv det klokkeslæt, hvor problemet blev genskabt.
 
-**If you’d rather track your issue on GitHub:**
+**Hvis problemet i stedet ønskes sporet på GitHub:**
 
-Go to the [AdGuard for Mac GitHub repo](https://github.com/AdguardTeam/AdguardForMac/issues) and click _New issue_. Then send the archive to [devteam@adguard.com](mailto:devteam@adguard.com). Include the time of the bug and a link to your issue (or its number). Alternatively, upload the archive to Google Drive and add the link to your issue.
+Gå til [AdGuard til Mac GitHub-repo'et](https://github.com/AdguardTeam/AdguardForMac/issues) og klik på _Ny problematik_. Indsend dernæst arkivet til [devteam@adguard.com](mailto:devteam@adguard.com). Inkludér klokkeslættet for fejlen og et link til problematikken (eller dens nummer). Alternativt kan arkivet uploades til Google Drive og linket føjes til problematikken.
 
-## Collecting logs when AdGuard app is not responding {#crash-logs}
+## Indsamling af logfiler, når AdGuard-appen ikke svarer {#crash-logs}
 
-In cases when you need to collect logs, but AdGuard is not responding, it is possible to use the Terminal. Open **Terminal** and run the following command:
+I tilfælde med behov for at indsamle logfiler, men AdGuard ikke svarer, kan Terminal benyttes. Åbn **Terminal** og eksekvér flg. kommando:
 
 ```text
 log show --style compact --predicate '(subsystem == "com.adguard.mac.adguard") || (subsystem == "com.adguard.mac.adguard.network-extension")' --info --debug --last 1d > ~/Desktop/adguard-log.log
 ```
 
-This will save the last day’s logs to a file named _log.log_ in the directory, where the terminal was launched.
+Dette gemmer den seneste dags logfiler i en fil ved navn _log.log_ i mappen, hvorfra terminalen blev startet.
 
-If the app stops working completely, run the following command in Terminal before trying to reproduce the issue:
+Ophører appen helt med at fungere, kør flg. kommando i Terminal, inden problemet forsøges reproduceret:
 
 ```text
 defaults write com.adguard.mac.adguard LogStartWithDebug -bool YES
 ```
 
-This will enable debug logging at startup, so the app starts writing logs from launch and up to the crash. After you collect the logs, turn startup debug logging off:
+Dette aktiverer fejlfindingslogning ved opstart, så appen begynder at skrive logfiler fra start og op til nedbruddet. Efter indsamling af logfilerne, slå fejlfindingslogning ved opstart fra:
 
 ```text
 defaults delete com.adguard.mac.adguard LogStartWithDebug
@@ -93,6 +93,6 @@ defaults delete com.adguard.mac.adguard LogStartWithDebug
 
 :::note
 
-AdGuard er dedikeret til beskyttelse af brugerfortrolighed. We strictly follow our [Privacy Policy](https://adguard.com/privacy/mac.html) and do not collect any private information about users. Før indsendelse af logfiler til supportteamet, bedes filen gennemgået, da den også kan indeholde oplysninger, som muligvis ikke ønskes delt. Indeholder den sådanne uønskede oplysninger, anbefaler disse slettet først.
+AdGuard er dedikeret til beskyttelse af brugerfortrolighed. Vi følger strikst vores [Fortrolighedspolitik](https://adguard.com/privacy/mac.html) og indsamler ingen private oplysninger om brugere. Før indsendelse af logfiler til supportteamet, bedes filen gennemgået, da den også kan indeholde oplysninger, som muligvis ikke ønskes delt. Indeholder den sådanne uønskede oplysninger, anbefaler disse slettet først.
 
 :::

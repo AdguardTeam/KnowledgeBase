@@ -13,12 +13,11 @@ Lorsque cette option est activée, AdGuard détecte automatiquement lorsque votr
 
 ## Scripts utilisateur préinstallés
 
-AdGuard possède quatre userscripts préinstallés :
+AdGuard comes with three pre-installed userscripts:
 
 - AdGuard Assistant (Beta)
 - AdGuard Extra (Beta)
 - AdGuard Popup blocker (Beta)
-- Web of Trust (Beta)
 
 ### AdGuard Assistant (Beta)
 
@@ -37,9 +36,3 @@ AdGuard Extra fonctionne en modifiant la façon dont les pages sont chargées, c
 Cette extension empêche l'ouverture de fenêtres pop-up indésirables pendant que vous êtes en ligne. Certains popups peuvent être utiles — par exemple, les paramètres pour la gestion du site Web ou des informations de référence supplémentaires qui apparaissent après avoir cliqué sur un lien. Si nécessaire, vous pouvez désactiver le bloqueur de fenêtres publicitaires.
 
 Cette extension ne fonctionne pas sur les sites Web autorisés.
-
-### Web of Trust (Beta)
-
-Web of Trust vous permet de voir la réputation des sites Web basée sur les évaluations des utilisateurs. Les sites Web sont évalués selon plusieurs critères, notamment la confiance et la sécurité.
-
-Cette extension est désactivée par défaut. N'oubliez pas que ce logiciel est développé par un tiers, et non par AdGuard.
