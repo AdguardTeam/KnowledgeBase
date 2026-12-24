@@ -1,6 +1,6 @@
 ---
 title: Installation af AdGuard i ældre OS-versioner
-sidebar_position: 10
+sidebar_position: 9
 ---
 
 Kører enheden et ældre operativsystem, kan den seneste version af AdGuard muligvis ikke installeres. Er dette tilfældet, kan en tidligere, kompatibel version af appen downloades via linkene nedenfor.

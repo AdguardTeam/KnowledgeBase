@@ -13,12 +13,11 @@ Når denne indstilling er slået til, detekterer AdGuard automatisk, når webbro
 
 ## Præinstallerede userscripts
 
-AdGuard leveres med fire præinstallerede userscripts:
+AdGuard comes with three pre-installed userscripts:
 
 - AdGuard Assistent (Beta)
 - AdGuard Extra (Beta)
 - AdGuard Popup Blocker (Beta)
-- Web of Trust (Beta)
 
 ### AdGuard Assistent (Beta)
 
@@ -37,9 +36,3 @@ AdGuard Extra fungerer ved at ændre måden, sider indlæses på, hvilket gør d
 Denne udvidelse stopper uønskede pop op-vinduer i at åbne, mens der surfes. Nogle pop op-vinduer kan være nyttige — f.eks. indstillinger til webstedshåndtering eller ekstra referenceinformation, som vises efter et klik på et link. Hvis nødvendigt, kan Popup Blocker slås fra.
 
 Denne udvidelse fungerer ikke på de hvidlistede websteder.
-
-### Web of Trust (Beta)
-
-Web of Trust muliggør at se websteders omdømme baseret på brugervurderinger. Websteder vurderes efter flere kriterier, herunder tillid og sikkerhed.
-
-Denne udvidelse er slået fra som standard. Husk, at den er udviklet af en tredjepart, ikke af AdGuard.

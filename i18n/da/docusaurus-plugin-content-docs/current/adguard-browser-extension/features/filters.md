@@ -68,7 +68,7 @@ Når et websted føjes til _Hvidliste_, eller Assistentværktøjet bruges til at
 
 ## Hvidliste {#allowlist}
 
-_Hvidiste_ bruges til at undtage bestemte websteder fra filtrering. Ingen af blokeringsreglerne vil gælde for webstederne på denne liste. The extension applies the allowlist as a document-wide [`$document`](/general/ad-filtering/create-own-filters#document-modifier) exception, equivalent to `@@||example.com^$document`. As a result, it also disables `$removeparam` and `$removeheader` rules for the websites on the list.
+_Hvidiste_ bruges til at undtage bestemte websteder fra filtrering. Ingen af blokeringsreglerne vil gælde for webstederne på denne liste. Udvidelsen anvender hvidlisten som en dokumentniveau [`$document`](/general/ad-filtering/create-own-filters#document-modifier) undtagelse, svarende til `@@||example.com^$document`. Som følge heraf deaktiverer den også `$removeparam`- og `$removeheader`-regler for webstederne på listen.
 
 ![Hvidliste \*border](https://cdn.adtidy.org/content/Kb/ad_blocker/browser_extension/allowlist.png)
 

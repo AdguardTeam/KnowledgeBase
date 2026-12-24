@@ -24,3 +24,4 @@ Here are some problems you may encounter and workarounds, as well as guides and 
 - [How to collect network dump with WireShark](/adguard-for-windows/solving-problems/network-dump.md)
 - [How to switch back to v7 after updating to v8.0](/adguard-for-windows/solving-problems/switch-back-to-v7.md)
 - [Web of Trust is no longer supported](/adguard-for-windows/solving-problems/web-of-trust.md)
+- [Certificate-related issues](/adguard-for-windows/solving-problems/certificate-related-issues.md)

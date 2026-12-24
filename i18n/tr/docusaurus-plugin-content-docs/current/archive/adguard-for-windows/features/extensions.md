@@ -34,7 +34,3 @@ AdGuard Extra is essentially a miniprogram that changes the way pages work in su
 **AdGuard Açılır Pencere Engelleyici**
 
 Bu uzantı, web sayfalarını görüntülediğinizde açılır pencerelerin açılmasını engeller. Some popups are considered useful — they may contain settings for site administering or additional reference information demonstrated upon clicking a link. Bu nedenle gerekirse Engelleyiciyi kapatabilirsiniz. Bu uzantı, AdGuard istisnalar listesine eklenen sitelerde de çalışmaz. Varsayılan olarak kapalıdır, ancak uygulama ayarlarından açabilirsiniz.
-
-**Web of Trust**
-
-Web of Trust, kullanıcılarının görüşlerine dayanarak her sitenin itibarını görmenizi sağlar. Site bir dizi özel kritere göre derecelendirilir: güven, güvenlik, vb. Bu uzantı varsayılan olarak kapalıdır, ancak uygulama ayarlarından açabilirsiniz. Lütfen AdGuard'ın bu uzantının geliştiricisi olmadığını unutmayın.

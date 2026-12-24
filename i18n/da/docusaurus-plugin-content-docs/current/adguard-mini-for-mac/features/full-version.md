@@ -1,6 +1,6 @@
 ---
 title: Fuld version
-sidebar_position: 10
+sidebar_position: 9
 ---
 
 Den fulde version af AdGuard Mini til Mac oplåser avancerede funktioner, som giver ekstra filtreringshastighed og -kraft.

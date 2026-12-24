@@ -13,12 +13,11 @@ Když je tato možnost zapnutá, AdGuard automaticky zjistí, když váš prohl�
 
 ## Předinstalované uživatelské skripty
 
-AdGuard obsahuje čtyři předinstalované uživatelské skripty:
+AdGuard comes with three pre-installed userscripts:
 
 - Asistent AdGuard (Beta)
 - AdGuard Extra (Beta)
 - AdGuard Popup blocker
-- Web of Trust
 
 ### Asistent AdGuard (Beta)
 
@@ -37,9 +36,3 @@ AdGuard Extra funguje tak, že mění způsob načítání stránek, čímž web
 Toto rozšíření zabraňuje otevírání nežádoucích vyskakovacích oken při prohlížení. Některá vyskakovací okna mohou být užitečná — například nastavení pro správu webových stránek nebo doplňkové referenční informace, které se zobrazí po kliknutí na odkaz. V případě potřeby můžete blokování vyskakovacích oken vypnout.
 
 Toto rozšíření nefunguje na webových stránkách zařazených na seznam povolených.
-
-### Web of Trust
-
-Web of Trust umožňuje zobrazit reputaci webových stránek na základě hodnocení uživatelů. Webové stránky jsou posuzovány podle několika kritérií, včetně důvěryhodnosti a bezpečnosti.
-
-Toto rozšíření je ve výchozím nastavení vypnuto. Mějte na paměti, že je vyvinut třetí stranou, nikoli AdGuardem.

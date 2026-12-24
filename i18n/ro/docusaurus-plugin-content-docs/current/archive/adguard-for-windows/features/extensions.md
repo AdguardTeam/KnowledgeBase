@@ -34,7 +34,3 @@ AdGuard Extra este practic un mini-program care schimbă modul în care funcțio
 **AdGuard Popup Blocker**
 
 Această extensie împiedică deschiderea ferestrelor pop-up atunci când vizualizați pagini web. Some popups are considered useful — they may contain settings for site administering or additional reference information demonstrated upon clicking a link. De aceea, puteți dezactiva Blocantul dacă este necesar. Această extensie nu funcționează nici pe site-urile adăugate pe lista de excepții AdGuard. Este dezactivată implicit, dar o puteți activa în setările aplicației.
-
-**Web of Trust**
-
-Web of Trust vă permite să vedeți reputația fiecărui site bazându-se pe părerile utilizatorilor săi. Site-ul este evaluat pe baza unui număr de criterii specifice: încredere, securitate, etc. Această extensie este dezactivată implicit, dar o puteți activa în setările aplicației. Vă rugăm, rețineți că AdGuard nu este dezvoltatorul acestei extensii.

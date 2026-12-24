@@ -1,6 +1,6 @@
 ---
 title: Netværk
-sidebar_position: 10
+sidebar_position: 9
 ---
 
 :::info

@@ -34,7 +34,3 @@ AdGuard Ekstra er reelt et miniprogram, der ændrer en sides funktionsadfærd p�
 **AdGuard Popup Blocker**
 
 Denne udvidelse forhindrer pop op-vinduer i at åbne, når websider vises. Nogle pop op-vinduer anses for at være nyttige — de kan indeholde indstillinger for webstedshåndtering eller yderligere referenceoplysninger, som vises ved klik på et link. Derfor kan Blocker'en slås fra, hvis det ønskes. Denne udvidelse fungerer heller ikke på websteder føjet til AdGuard-undtagelseslisten. Den er slået fra som standard, men den kan slås til i app-indstillingerne.
-
-**Web of Trust**
-
-Web of Trust muliggør at se hvert websteds omdømme baseret på brugernes meninger. Webstedet bedømmes efter en række bestemte kriterier: Tillid, sikkerhed mv. Udvidelsen er slået fra som standard, men den kan slås til i app-indstillingerne. Bemærk også, at AdGuard ikke er udvikleren af denne udvidelse.
