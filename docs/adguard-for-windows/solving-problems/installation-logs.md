@@ -15,7 +15,11 @@ Data and/or files provided in system logs are processed in accordance with [the 
 
 :::
 
-If any problems occur during the installation of AdGuard, the support team might ask you to collect and send them AdGuard installation logs. In this case you need to:
+If any problems occur during the installation or an update of AdGuard, the support team might ask you to collect and send them installation logs.
+
+>Logs have to be collected immediately after a failed installation or update attempt. Logs older than 3 days get deleted on the next run of the installer.
+
+If you installed or updated the app using the AdGuard Installer program, you need to do the following in order to get installation logs:
 
 1. Select the *Run* command in Start menu or press *Win + R* on the keyboard.
 
@@ -23,8 +27,26 @@ If any problems occur during the installation of AdGuard, the support team might
 
     ![Open temp folder *mobile](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/install-logs-1.png)
 
-1. In the opened folder select all files starting with `Adguard` and add them to archive (using WinRAR or any other archiving software).
+1. In the opened folder select files named `AdGuard_<date>.log` and (if applicable) the whole folder titled `AdGuard`, then archive them (using WinRAR or any other archiving software).
 
     ![AdGuard installation log files *border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/install-logs-2.png)
 
 1. Send this archive to AdGuard tech support at **support@adguard.com**.
+
+:::note
+
+Other things to be noted concerning logs allocation:
+
+When the logs are successfully installed or uninstalled, they are transferred to *%TEMP%\Adguard\* which means you won't find them in *temp* directory. If the installation fails (or is cancelled), the transfer doesn't take place and the log remains in the root of the corresponding *temp* directory — which also means support will be looking in the wrong place.
+
+:::
+
+If you followed the in-app prompt to update AdGuard, the path to get the logs will be different:
+
+1. Select the *Run* command in Start menu or press *Win + R* on the keyboard.
+
+1. Type in *C:\Windows\Temp*, or *C:\Windows\Temp\Adguard* and click *OK*.
+
+1. In the opened folder select files named `AdGuard_<date>.log` and (if applicable) the whole folder titled `AdGuard`, then archive them.
+
+1. Send the archive to AdGuard tech support at **support@adguard.com**.
