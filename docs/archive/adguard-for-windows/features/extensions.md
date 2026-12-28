@@ -34,7 +34,3 @@ AdGuard Extra is essentially a miniprogram that changes the way pages work in su
 **AdGuard Popup Blocker**
 
 This extension prevents popup windows from opening when you view web pages. Some popups are considered useful — they may contain settings for site administering or additional reference information demonstrated upon clicking a link. That is why you can turn off the Blocker if needed. This extension doesn’t work on websites added to the AdGuard exceptions list either. It is turned off by default, but you can turn it on in the application settings.
-
-**Web of Trust**
-
-Web of Trust lets you see the reputation of each website based on its users’ opinions. The site is rated by a number of specific criteria: trust, security, etc. This extension is turned off by default, but you can turn it on in the application settings. Please, note that AdGuard is not the developer of this extension.
