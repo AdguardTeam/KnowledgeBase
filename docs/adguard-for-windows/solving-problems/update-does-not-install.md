@@ -1,5 +1,5 @@
 ---
-title: How to reinstall AdGuard for Windows when updates don’t install
+title: How to reinstall AdGuard when updates don’t install
 sidebar_position: 16
 ---
 
