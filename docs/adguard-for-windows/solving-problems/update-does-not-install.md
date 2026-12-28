@@ -13,7 +13,7 @@ This article covers AdGuard for Windows, a multifunctional ad blocker that prote
 
 When you update AdGuard for Windows, the installer finishes without an error message, but the version in *Settings* → *About* stays the same. If you run the installer again, it closes right away and changes nothing.
 
-This is a rare case caused by an unusual Windows Installer state left after a previous installation. The updater records the new version, while the app files stay old. After that, the installer treats every next attempt as already completed.
+This is a rare case caused by an unusual Windows Installer state left after a previous installation. The updater records the new version, while the app files aren’t updated. After that, the installer treats subsequent attempts as already completed.
 
 ## How to reinstall AdGuard
 
@@ -27,7 +27,7 @@ Remove AdGuard with the uninstaller tool, then install the latest version again.
 
     :::note
 
-    The uninstaller saves a backup of your settings in `C:\ProgramData\Adguard\Backups`. After reinstalling, you can [restore your settings](/adguard-for-windows/solving-problems/backup-and-restore).
+    The uninstaller saves a backup of your settings in `C:\ProgramData\Adguard\Backups`. Copy the backup ZIP file to another folder (for example, your Desktop) before reinstalling, then [restore your settings](/adguard-for-windows/solving-problems/backup-and-restore#reinstall-v8).
 
     :::
 
@@ -35,8 +35,8 @@ Remove AdGuard with the uninstaller tool, then install the latest version again.
 
 ## Avoid repair commands
 
-Skip Windows Installer repair commands from forums, especially `msiexec` commands that use the `ADDLOCAL=ALL` parameter. When run on an installed copy of AdGuard, they delete the `C:\Program Files\AdGuard` folder and remove the app registration, so AdGuard disappears from your computer. They can’t fix this update issue.
+Avoid Windows Installer repair commands from forums, especially `msiexec` commands that use the `ADDLOCAL=ALL` parameter. When run on an installed copy of AdGuard, they delete the `C:\Program Files\AdGuard` folder and remove the app registration, so AdGuard disappears from your computer. They can’t fix this update issue.
 
 ## If updates still fail
 
-Contact support at **support@adguard.com**. Right after a failed update attempt, [collect installation logs](/adguard-for-windows/solving-problems/installation-logs) and attach them to your email — installer logs older than three days are deleted on the next installer run.
+Contact support at **support@adguard.com**. Right after a failed update attempt, before running the installer again, [collect installation logs](/adguard-for-windows/solving-problems/installation-logs) and attach them to your email — installer logs older than three days are deleted on the next installer run.
