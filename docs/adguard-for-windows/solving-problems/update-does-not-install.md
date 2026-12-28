@@ -31,7 +31,7 @@ Remove AdGuard with the uninstaller tool, then install the latest version again.
 
     :::
 
-1. Download the latest version of AdGuard for Windows from the [official website](https://adguard.com) and install it.
+1. [Download the latest version of AdGuard for Windows](https://adguard.com/download.html) and install it.
 
 ## Avoid repair commands
 
