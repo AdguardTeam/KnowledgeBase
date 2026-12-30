@@ -51,7 +51,7 @@ If the update started from the Adguard app, the path to get the logs will be dif
 
 Where the logs are stored
 
-If the manual installation or uninstallation completes successfully, the logs are moved to `*%TEMP%*` or `*%TEMP%\Adguard*`, which means you won't find them in the temp folder. If the installation fails or is canceled, the transfer doesn't happen and the log stays in the temp folder root — look for it there.
+If the manual installation or uninstallation completes successfully, the logs are moved to `*%TEMP%*` or `*%TEMP%\Adguard*`, which means you won’t find them in the temp folder. If the installation fails or is canceled, the transfer doesn’t happen and the log stays in the temp folder root — look for it there.
 If the installation/uninstallation was done from the app, the path to the logs will be in `*C:\Windows\Temp*` or `*C:\Windows\Temp\Adguard*`. Similarly, the log stays in the temp folder root if the installation/uninstallation doesn’t succeed.
 
 :::
