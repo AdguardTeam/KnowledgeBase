@@ -17,11 +17,7 @@ Data and/or files provided in system logs are processed in accordance with [the 
 
 If any problems occur during installation, update, or uninstallation of AdGuard, the support team may ask you to collect and send installation logs.
 
-:::note
-
 Please collect the logs right after a failed installation or update attempt. Log files matching `AdGuard_*.log` in the temp folder root that are older than 3 days get deleted.
-
-:::
 
 Depending on how the installer was started, the logs go to one of two folders:
 
