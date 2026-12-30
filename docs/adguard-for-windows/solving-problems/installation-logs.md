@@ -30,11 +30,11 @@ Check both folders and do the following for each of them:
 
 1. Enter the folder path and click *OK*.
 
-    ![Open temp folder *mobile](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/install-logs-1.png)
+    ![Open temp folder *mobile](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/installation-logs-1.png)
 
 1. Select **all** files named `AdGuard_*.log` and the entire `Adguard` folder (if present), then archive them.
 
-    ![AdGuard installation log files *border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/install-logs-2.png)
+    ![AdGuard installation log files *border](https://cdn.adtidy.org/content/kb/ad_blocker/windows/solving-problems/installation-logs-2.png)
 
 1. Send the archive to AdGuard tech support at **support@adguard.com**.
 
